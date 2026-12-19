@@ -109,7 +109,7 @@ function setupWorld(){state.trees=[];state.buildings=[
 {x:930,y:945,w:120,h:95,name:'창고',color:'#8b785b'},
 {x:1190,y:1190,w:110,h:90,name:'작은 집',color:'#897b5d'}];
 state.npcs=[{id:'guide',name:'마을 안내자',x:1190,y:830,icon:'🧙',color:'#d6bd83'},{id:'merchant',name:'상인',x:1410,y:825,icon:'🧑‍🌾',color:'#d9aa73'},{id:'smith',name:'대장장이',x:1535,y:1080,icon:'🧔',color:'#9c9c9c'}];state.shrines=[{id:'shadowblade',name:'그림자 제단',x:410,y:410,icon:'☾',hint:'북서쪽 안개 숲에서 발견된 검은 제단'},{id:'druid',name:'고대 샘',x:2180,y:360,icon:'❀',hint:'북동쪽 숲속에 숨은 오래된 샘'},{id:'paladin',name:'잊힌 성소',x:2225,y:1320,icon:'✧',hint:'남동쪽 바위숲의 부서진 성소'}];
-for(let i=0;i<245;i++){let x=ri(45,WORLD_W-45),y=ri(45,WORLD_H-45);if(Math.hypot(x-1300,y-900)<390)continue;if(state.buildings.some(b=>x>b.x-30&&x<b.x+b.w+30&&y>b.y-30&&y<b.y+b.h+30))continue;state.trees.push({x,y,r:ri(16,27),tone:ri(0,3)})}
+for(let i=0;i<245;i++){let x=45+((i*977+241)%(WORLD_W-90)),y=45+((i*541+419)%(WORLD_H-90));if(Math.hypot(x-1300,y-900)<390)continue;if(state.shrines.some(s=>Math.hypot(x-s.x,y-s.y)<105))continue;if(state.buildings.some(b=>x>b.x-30&&x<b.x+b.w+30&&y>b.y-30&&y<b.y+b.h+30))continue;state.trees.push({x,y,r:16+((i*7)%12),tone:i%4})}
 }
 function blocked(x,y,r){if(x<r||y<r||x>WORLD_W-r||y>WORLD_H-r)return true;for(let b of state.buildings)if(x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h)return true;for(let t of state.trees)if(Math.hypot(x-t.x,y-t.y)<r+t.r*.5)return true;return false}
 function spawnMob(type,x,y){let def=mobsDef[type];state.mobs.push({id:'m'+Math.random().toString(36).slice(2,9),type,x,y,hp:def.hp,maxHp:def.hp,atk:def.atk,speed:def.speed,r:def.r,cool:rand(.1,1),hit:0,alive:true})}
