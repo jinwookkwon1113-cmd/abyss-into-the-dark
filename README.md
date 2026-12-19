@@ -33,3 +33,8 @@ All game logic, visuals, styles, and interface are embedded in `index.html`. The
 ## Other project
 
 - [Play ETERNIA](./eternia/) — cooperative fantasy RPG prototype (up to six players).
+
+
+### ETERNIA update
+
+See [ETERNIA accounts and class progression](./eternia/README.md) for the local account, level-five class awakening, and hidden class shrine systems.
