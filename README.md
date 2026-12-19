@@ -1,46 +1,30 @@
 # ABYSS — Into the Dark
 
-A browser-based 2D dark-fantasy roguelike prototype. No build step or external game engine is required.
+A self-contained browser-based 2D dark-fantasy roguelike. The game is implemented in a single `index.html` file: no build step, package install, or game engine is required.
 
-## Run locally
+## Play
 
-Open `index.html` in a modern browser. To run the automated smoke checks, run `npm test` (Node.js 18+; no dependencies).
-
-For a local web server, run:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit <http://localhost:8000>.
+Open `index.html` in a modern browser, or enable GitHub Pages for this repository and visit the published site.
 
 ## Controls
 
 - `W A S D` / arrow keys: move
-- Mouse click or `SPACE`: attack toward the cursor / facing direction
-- `E`: open nearby chest or enter an unlocked exit
+- Mouse click or `SPACE`: attack
+- `E`: open a nearby chest or enter an unlocked exit
 - `Q`: drink a health potion
-- `ESC`: pause
-- Touch screens: on-screen directional pad, attack, potion, and interact controls
-- `1`, `2`, `3`: choose a level-up upgrade
+- `ESC`: pause or resume
+- Touch devices: on-screen movement, attack, potion, and interaction controls
 
-## Included in v0.1
+## v0.1 features
 
-- Procedurally assembled, connected room-and-corridor dungeons
+- Randomly assembled, connected dungeon rooms and corridors
 - Five floors with increasing enemy difficulty
-- Three enemy archetypes and a final-floor boss
-- Real-time melee combat, enemy projectiles, hit feedback, and invulnerability frames
+- Slimes, archers, brutes, and a final-floor boss
+- Real-time melee combat and enemy projectiles
 - XP, level-ups, three-choice upgrades, gold, potions, chests, and five relics
 - Exit unlock condition, minimap, combat log, pause, defeat, and victory states
-- Responsive layout for desktop and mobile screens
+- Responsive desktop and mobile layout
 
-## Project structure
+## Project notes
 
-- `index.html` — game shell and HUD
-- `styles.css` — visual layout and responsive styling
-- `game.js` — procedural generation, simulation, combat, progression, and rendering
-- `tests/smoke.test.cjs` — automated gameplay smoke checks
-
-## Notes
-
-This is the first playable vertical slice. The game intentionally uses procedural canvas artwork so it runs without downloaded art assets. Google Fonts are optional; the page falls back to system fonts if they are unavailable.
+All game logic, visuals, styles, and interface are embedded in `index.html`. The canvas uses procedural artwork, so no external image assets are required. Google Fonts are optional and fall back to system fonts when unavailable.
