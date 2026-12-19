@@ -28,3 +28,8 @@ Open `index.html` in a modern browser, or enable GitHub Pages for this repositor
 ## Project notes
 
 All game logic, visuals, styles, and interface are embedded in `index.html`. The canvas uses procedural artwork, so no external image assets are required. Google Fonts are optional and fall back to system fonts when unavailable.
+
+
+## Other project
+
+- [Play ETERNIA](./eternia/) — cooperative fantasy RPG prototype (up to six players).
