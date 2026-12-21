@@ -209,7 +209,7 @@ function render(){
  $('status').textContent=room.status==='lobby'?'대기 중':room.status==='playing'?'진행 중':'종료';
  $('host').classList.toggle('hidden',!isHost||room.status!=='lobby');$('start').disabled=room.players.length<2;
  updateTimer();$('durationLabel').textContent=((room.durationMs||DEFAULT_DURATION_MS)/60000)+'분';if(isHost&&room.status==='lobby'&&document.activeElement!==$('duration'))$('duration').value=String(room.durationMs||DEFAULT_DURATION_MS);$('event').classList.toggle('hidden',!room.lastEvent);
- if(room.lastEvent)$('event').innerHTML='<b>📢 '+escapeHtml(room.lastEvent.title)+'</b><div class="small">'+escapeHtml(room.lastEvent.detail)+' · '+escapeHtml(room.lastEvent.asset)+'</div>';
+ if(room.lastEvent)$('event').innerHTML='<b>📢 '+escapeHtml(room.lastEvent.title)+'</b><div class="small">'+escapeHtml(room.lastEvent.detail)+' · '+escapeHtml(room.lastEvent.target||room.lastEvent.asset||'시장 전체')+' · 영향 '+((room.lastEvent.impact||0)>0?'+':'')+(room.lastEvent.impact||0).toFixed(2)+'%</div>';
  const sorted=[...room.players].sort((a,b)=>totalOf(b)-totalOf(a));
  $('assets').innerHTML=room.assets.map(a=>{
   const old=a.history&&a.history.length>1?a.history[a.history.length-2]:a.price;
