@@ -1,40 +1,22 @@
-# ABYSS — Into the Dark
+# MONEY WARS
 
-A self-contained browser-based 2D dark-fantasy roguelike. The game is implemented in a single `index.html` file: no build step, package install, or game engine is required.
+친구 2~8명이 30분 동안 가상 자산에 투자해 최종 자산을 겨루는 실시간 멀티플레이 웹게임입니다.
 
-## Play
+## 실행
+- Node.js 18 이상 설치
+- `npm install`
+- `npm start`
+- 브라우저에서 `http://localhost:3000`
 
-Open `index.html` in a modern browser, or enable GitHub Pages for this repository and visit the published site.
+## 규칙
+- 2~8명, 시작 자금 100,000 M
+- 한 판 30분
+- 가상 자산 6종의 가격이 2.5초마다 변동
+- 방장이 2명 이상 모이면 시작
+- 매수·매도 가능
+- 종료 시 현금 + 보유 자산 평가액으로 순위 결정
 
-## Controls
+## 친구와 온라인 플레이
+이 프로젝트는 Socket.IO 서버가 필요합니다. GitHub Pages만으로는 실시간 서버가 실행되지 않습니다. Render, Railway 등 Node.js 호스팅에 배포한 뒤 친구들과 서버 주소로 접속해야 합니다.
 
-- `W A S D` / arrow keys: move
-- Mouse click or `SPACE`: attack
-- `E`: open a nearby chest or enter an unlocked exit
-- `Q`: drink a health potion
-- `ESC`: pause or resume
-- Touch devices: on-screen movement, attack, potion, and interaction controls
-
-## v0.1 features
-
-- Randomly assembled, connected dungeon rooms and corridors
-- Five floors with increasing enemy difficulty
-- Slimes, archers, brutes, and a final-floor boss
-- Real-time melee combat and enemy projectiles
-- XP, level-ups, three-choice upgrades, gold, potions, chests, and five relics
-- Exit unlock condition, minimap, combat log, pause, defeat, and victory states
-- Responsive desktop and mobile layout
-
-## Project notes
-
-All game logic, visuals, styles, and interface are embedded in `index.html`. The canvas uses procedural artwork, so no external image assets are required. Google Fonts are optional and fall back to system fonts when unavailable.
-
-
-## Other project
-
-- [Play ETERNIA](./eternia/) — cooperative fantasy RPG prototype (up to six players).
-
-
-### ETERNIA update
-
-See [ETERNIA accounts and class progression](./eternia/README.md) for the local account, level-five class awakening, and hidden class shrine systems.
+모든 가격과 자산은 게임용 가상 데이터이며 실제 금융시장과 무관합니다.
