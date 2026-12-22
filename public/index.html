@@ -281,7 +281,8 @@ function processServiceAction(playerId,action,data){
   return {ok:true,message:money(amount)+' 은행 출금 완료'};
  }
  if(action==='work'){
-  const job=WORK_JOBS[data.job];if(!job)return {ok:false,message:'알바 종류를 확인해 주세요.'};
+  if(!Object.prototype.hasOwnProperty.call(WORK_JOBS,data.job))return {ok:false,message:'알바 종류를 확인해 주세요.'};
+  const job=WORK_JOBS[data.job];
   if(now<(player.workReadyAt||0))return {ok:false,message:'아직 알바 대기시간이 남았습니다.'};
   player.cash+=job.pay;player.workReadyAt=now+WORK_COOLDOWN_MS;
   return {ok:true,message:job.name+' 완료! '+money(job.pay)+' 지급'};
@@ -400,7 +401,9 @@ function updateServiceControls(){
  const active=room.status==='playing',now=Date.now();
  const workLeft=Math.max(0,(player.workReadyAt||0)-now),lotteryLeft=Math.max(0,(player.lotteryReadyAt||0)-now);
  $('bankAmount').disabled=!active;
- document.querySelectorAll('[data-service="bankDeposit"],[data-service="bankWithdraw"],[data-service="depositAll"],[data-service="withdrawAll"]').forEach(button=>button.disabled=!active);
+ document.querySelectorAll('[data-service="bankDeposit"],[data-service="bankWithdraw"]').forEach(button=>button.disabled=!active);
+ $('[data-service="depositAll"]').disabled=!active||(player.cash||0)<1;
+ $('[data-service="withdrawAll"]').disabled=!active||(player.bankBalance||0)<1;
  document.querySelectorAll('[data-service="work"]').forEach(button=>button.disabled=!active||workLeft>0);
  $('lotteryButton').disabled=!active||lotteryLeft>0;
  $('lotteryButton').textContent=lotteryLeft>0?'다음 추첨까지 '+formatCountdown(lotteryLeft):'무료 복권 추첨';
