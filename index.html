@@ -81,7 +81,7 @@ const say = (message, target='entryMsg') => { $(target).textContent = message ||
 const cleanName = value => String(value || '플레이어').trim().slice(0,14) || '플레이어';
 try{const saved=localStorage.getItem('mw_player_name');if(saved)$('name').value=saved;}catch(_){}
 $('name').addEventListener('input',()=>{try{localStorage.setItem('mw_player_name',$('name').value.slice(0,14));}catch(_){}});
-$('code').addEventListener('input',()=>{$('code').value=$('code').value.toUpperCase().replace(/\\s+/g,'');});
+$('code').addEventListener('input',()=>{$('code').value=$('code').value.toUpperCase().replace(/\s+/g,'');});
 $('code').addEventListener('keydown',event=>{if(event.key==='Enter')$('join').click();});
 function makeCode(){
  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let out='MW';
