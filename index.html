@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MONEY WARS</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#eef3ff;font:15px system-ui,'Noto Sans KR',sans-serif}.wrap{max-width:1100px;margin:auto;padding:20px}.panel{background:#151f34;border:1px solid #2b3a58;border-radius:16px;padding:17px;margin-bottom:14px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:950;font-size:23px;letter-spacing:2px}.muted{color:#9aabc7}.small{font-size:12px}.big{font-size:30px;font-weight:900}input{background:#0c1528;color:white;border:1px solid #3a4b6b;border-radius:9px;padding:10px;width:100%;margin:6px 0}button{border:0;border-radius:9px;background:#4778ed;color:white;font-weight:800;padding:10px 14px;cursor:pointer;margin:3px}button.alt{background:#2b3b58}button:disabled{opacity:.45;cursor:not-allowed}.entry{max-width:430px;margin:8vh auto}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.asset,.rank{padding:12px 0;border-bottom:1px solid #2a3855}.asset:last-child,.rank:last-child{border:0}.trade{display:flex;align-items:center;gap:5px}.trade input{width:75px}.green{color:#39d98a}.red{color:#ff647c}.hidden{display:none}.event{background:#292342;padding:12px;border-radius:10px;margin-top:12px}.notice{color:#ffd18a;min-height:20px;white-space:pre-wrap}.code{font-size:17px;letter-spacing:1px;font-weight:900;color:#9fc0ff;overflow-wrap:anywhere}select{background:#0c1528;color:#eef3ff;border:1px solid #3a4b6b;border-radius:9px;padding:9px;margin:5px}.marketTools{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:7px;margin:10px 0}.marketTools input,.marketTools select{width:100%;min-width:0;margin:0}.heldFilter{display:flex;align-items:center;gap:6px}.heldFilter input{width:auto;margin:0}.quickRow{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:7px 0}.quickRow button{font-size:12px;padding:7px 9px;margin:0}.quickRow .quickLabel{font-size:11px;color:#9aabc7}.estimate{margin:5px 0 2px;font-size:12px;color:#9aabc7}.asset{padding:14px 0}.assetName{display:flex;align-items:center;gap:7px}.assetCode{font-size:11px;color:#9aabc7}.trade button{white-space:nowrap}.rank.me{color:#9fc0ff}.spark{display:block;width:100%;height:52px;margin:7px 0;background:#101a2c;border-radius:8px}.spark .gridline{stroke:#30415d;stroke-width:1;stroke-dasharray:3 4}.spark .line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spark .line.up{stroke:#39d98a}.spark .line.down{stroke:#ff647c}.spark .last{stroke:#eef3ff;stroke-width:2;fill:#eef3ff}.newsItem{padding:11px 0;border-bottom:1px solid #2a3855}.newsItem:last-child{border:0}.newsMeta{display:flex;justify-content:space-between;gap:8px;margin-top:4px}.durationCtl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}@media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding:12px}.top{align-items:flex-start}.marketTools{grid-template-columns:1fr 1fr}.marketTools input{grid-column:1/-1}.trade{flex-wrap:wrap}.trade input{flex:1;min-width:90px}.quickRow button{flex:1}.row{gap:7px;flex-wrap:wrap}}
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#eef3ff;font:15px system-ui,'Noto Sans KR',sans-serif}.wrap{max-width:1100px;margin:auto;padding:20px}.panel{background:#151f34;border:1px solid #2b3a58;border-radius:16px;padding:17px;margin-bottom:14px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:950;font-size:23px;letter-spacing:2px}.muted{color:#9aabc7}.small{font-size:12px}.big{font-size:30px;font-weight:900}input{background:#0c1528;color:white;border:1px solid #3a4b6b;border-radius:9px;padding:10px;width:100%;margin:6px 0}button{border:0;border-radius:9px;background:#4778ed;color:white;font-weight:800;padding:10px 14px;cursor:pointer;margin:3px}button.alt{background:#2b3b58}button:disabled{opacity:.45;cursor:not-allowed}.entry{max-width:430px;margin:8vh auto}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.asset,.rank{padding:12px 0;border-bottom:1px solid #2a3855}.asset:last-child,.rank:last-child{border:0}.trade{display:flex;align-items:center;gap:5px}.trade input{width:75px}.green{color:#39d98a}.red{color:#ff647c}.hidden{display:none}.event{background:#292342;padding:12px;border-radius:10px;margin-top:12px}.notice{color:#ffd18a;min-height:20px;white-space:pre-wrap}.code{font-size:17px;letter-spacing:1px;font-weight:900;color:#9fc0ff;overflow-wrap:anywhere}select{background:#0c1528;color:#eef3ff;border:1px solid #3a4b6b;border-radius:9px;padding:9px;margin:5px}.serviceGrid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px}.serviceGrid .panel{margin-bottom:14px}.serviceStat{display:flex;justify-content:space-between;gap:8px;padding:5px 0}.serviceActions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.serviceActions button{flex:1;min-width:95px}.servicePanel input{margin:7px 0}.serviceNote{min-height:18px}.lotteryOdds{line-height:1.8}.serviceTag{font-size:11px;color:#9aabc7}.marketTools{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:7px;margin:10px 0}.marketTools input,.marketTools select{width:100%;min-width:0;margin:0}.heldFilter{display:flex;align-items:center;gap:6px}.heldFilter input{width:auto;margin:0}.quickRow{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:7px 0}.quickRow button{font-size:12px;padding:7px 9px;margin:0}.quickRow .quickLabel{font-size:11px;color:#9aabc7}.estimate{margin:5px 0 2px;font-size:12px;color:#9aabc7}.asset{padding:14px 0}.assetName{display:flex;align-items:center;gap:7px}.assetCode{font-size:11px;color:#9aabc7}.trade button{white-space:nowrap}.rank.me{color:#9fc0ff}.spark{display:block;width:100%;height:52px;margin:7px 0;background:#101a2c;border-radius:8px}.spark .gridline{stroke:#30415d;stroke-width:1;stroke-dasharray:3 4}.spark .line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spark .line.up{stroke:#39d98a}.spark .line.down{stroke:#ff647c}.spark .last{stroke:#eef3ff;stroke-width:2;fill:#eef3ff}.newsItem{padding:11px 0;border-bottom:1px solid #2a3855}.newsItem:last-child{border:0}.newsMeta{display:flex;justify-content:space-between;gap:8px;margin-top:4px}.durationCtl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}@media(max-width:700px){.grid{grid-template-columns:1fr}.serviceGrid{grid-template-columns:1fr}.wrap{padding:12px}.top{align-items:flex-start}.marketTools{grid-template-columns:1fr 1fr}.marketTools input{grid-column:1/-1}.trade{flex-wrap:wrap}.trade input{flex:1;min-width:90px}.quickRow button{flex:1}.row{gap:7px;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -28,6 +28,35 @@
    <div id="host"><div class="durationCtl"><label for="duration" class="small muted">경기 시간</label><select id="duration"><option value="600000">10분</option><option value="1800000" selected>30분</option><option value="3600000">1시간</option></select><button id="start">게임 시작</button></div></div>
    <div id="event" class="event hidden"></div><div id="gameMsg" class="notice" role="status" aria-live="polite"></div>
   </div>
+  <div class="serviceGrid" id="serviceGrid">
+   <div class="panel servicePanel">
+    <h2>은행</h2>
+    <div class="serviceStat"><span class="muted">예금 잔액</span><b id="bankBalance">0 M</b></div>
+    <div class="serviceStat"><span class="muted">누적 이자</span><b id="bankInterestEarned">0 M</b></div>
+    <div class="small muted">예금 잔액에 게임 시간 5분마다 0.1% 이자가 붙음.</div>
+    <input id="bankAmount" type="number" min="1" step="1" value="1000" placeholder="금액 입력" aria-label="은행 거래 금액">
+    <div class="serviceActions"><button data-service="bankDeposit">입금</button><button class="alt" data-service="bankWithdraw">출금</button></div>
+    <div class="serviceActions"><button class="alt" data-service="depositAll">전액 입금</button><button class="alt" data-service="withdrawAll">전액 출금</button></div>
+   </div>
+   <div class="panel servicePanel">
+    <h2>아르바이트</h2>
+    <div class="small muted">한 번 일하면 2분 뒤 다시 신청할 수 있음.</div>
+    <div id="workStatus" class="serviceNote small">게임 시작 후 이용 가능</div>
+    <div class="serviceActions">
+     <button data-service="work" data-job="store">편의점<br>+400 M</button>
+     <button data-service="work" data-job="cafe">카페 보조<br>+550 M</button>
+     <button data-service="work" data-job="delivery">배달 보조<br>+700 M</button>
+     <button data-service="work" data-job="technician">설비 점검<br>+900 M</button>
+    </div>
+   </div>
+   <div class="panel servicePanel">
+    <h2>무료 복권</h2>
+    <div class="small muted">게임 머니를 내지 않고 5분마다 한 번 추첨할 수 있음.</div>
+    <div id="lotteryStatus" class="serviceNote small">게임 시작 후 무료 추첨 가능</div>
+    <button id="lotteryButton" data-service="lottery" disabled>무료 복권 추첨</button>
+    <div class="lotteryOdds small muted">당첨 확률 공개<br>꽝 70% · 100 M 25%<br>500 M 4% · 2,000 M 1%</div>
+   </div>
+  </div>
   <div class="grid"><div class="panel"><h2>시장</h2><div class="marketTools"><input id="assetSearch" type="search" placeholder="종목명 또는 코드 검색" aria-label="종목 검색"><select id="assetTypeFilter" aria-label="업종 필터"><option value="">모든 업종</option><option>기술주</option><option>에너지</option><option>가상자산</option><option>금</option><option>바이오</option><option>운송</option><option>금융</option><option>소비재</option><option>자동차</option><option>반도체</option><option>부동산</option><option>친환경</option><option>통신</option><option>산업재</option><option>게임</option><option>원자재</option></select><select id="assetSort" aria-label="종목 정렬"><option value="default">기본 순서</option><option value="up">상승률 높은 순</option><option value="down">하락률 큰 순</option><option value="priceLow">낮은 가격순</option><option value="priceHigh">높은 가격순</option></select><label class="small muted heldFilter"><input id="heldOnly" type="checkbox"> 보유 종목만</label></div><div id="marketSummary" class="small muted"></div><div id="assets"></div></div><div class="panel"><h2>실시간 순위</h2><div id="players"></div></div></div><div class="panel"><h2>시장 뉴스</h2><div id="newsFeed" class="muted small">게임 시작 후 시장 뉴스가 표시됩니다.</div></div>
  </section>
 </div>
@@ -36,6 +65,8 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const START_CASH = 100000, DEFAULT_DURATION_MS = 30 * 60 * 1000, TICK_MS = 2500;
+const WORK_COOLDOWN_MS = 120000, LOTTERY_COOLDOWN_MS = 300000, BANK_INTEREST_INTERVAL_MS = 300000, BANK_INTEREST_RATE = 0.001;
+const WORK_JOBS = {store:{name:'편의점 정리',pay:400},cafe:{name:'카페 보조',pay:550},delivery:{name:'배달 보조',pay:700},technician:{name:'설비 점검',pay:900}};
 const BASE_ASSETS = [
  {id:'NBL',name:'네뷸라 테크',type:'기술주',price:1250,vol:.0038},
  {id:'ORB',name:'오르빗 에너지',type:'에너지',price:840,vol:.0034},
@@ -106,8 +137,8 @@ function makePeer(id){
  });
 }
 function createInitialRoom(code,name){
- const players=[{id:me,name:cleanName(name),cash:START_CASH,holdings:{}}];
- return {id:code,hostId:me,status:'lobby',startedAt:null,endsAt:null,durationMs:Number($('duration').value)||DEFAULT_DURATION_MS,assets:BASE_ASSETS.map(a=>({...a,anchor:a.price,momentum:0,history:[a.price]})),players,lastEvent:null,news:[]};
+ const players=[{id:me,name:cleanName(name),cash:START_CASH,bankBalance:0,bankInterestEarned:0,workReadyAt:0,lotteryReadyAt:0,holdings:{}}];
+ return {id:code,hostId:me,status:'lobby',startedAt:null,endsAt:null,nextBankInterestAt:null,durationMs:Number($('duration').value)||DEFAULT_DURATION_MS,assets:BASE_ASSETS.map(a=>({...a,anchor:a.price,momentum:0,history:[a.price]})),players,lastEvent:null,news:[]};
 }
 function enterGame(){
  $('entry').classList.add('hidden');$('game').classList.remove('hidden');$('roomId').textContent=roomId;render();
@@ -118,7 +149,7 @@ function sendState(){
  for(const [id,conn] of connections){if(conn.open){try{conn.send({type:'state',state});}catch(_){}}}
  render();
 }
-function totalOf(player){return player.cash+room.assets.reduce((sum,a)=>sum+(player.holdings[a.id]||0)*a.price,0);}
+function totalOf(player){return player.cash+(player.bankBalance||0)+room.assets.reduce((sum,a)=>sum+(player.holdings[a.id]||0)*a.price,0);}
 function addIncomingHandlers(conn){
  conn.on('data',msg=>{
   if(!isHost||!room||!msg||typeof msg!=='object')return;
@@ -126,13 +157,18 @@ function addIncomingHandlers(conn){
    if(room.status!=='lobby'){conn.send({type:'error',message:'이미 시작된 방입니다.'});conn.close();return;}
    if(room.players.some(p=>p.id===conn.peer))return;
    if(room.players.length>=8){conn.send({type:'error',message:'방이 가득 찼습니다. (최대 8명)'});conn.close();return;}
-   room.players.push({id:conn.peer,name:cleanName(msg.name),cash:START_CASH,holdings:{}});
+   room.players.push({id:conn.peer,name:cleanName(msg.name),cash:START_CASH,bankBalance:0,bankInterestEarned:0,workReadyAt:0,lotteryReadyAt:0,holdings:{}});
    connections.set(conn.peer,conn);sendState();return;
   }
   if(!room.players.some(p=>p.id===conn.peer))return;
   if(msg.type==='trade'){
    const result=doTrade(conn.peer,msg.assetId,msg.side,msg.quantity);
    conn.send({type:'tradeResult',ok:result.ok,message:result.message});
+   if(result.ok)sendState();
+  }
+  if(msg.type==='serviceAction'){
+   const result=processServiceAction(conn.peer,msg.action,msg.data||{});
+   conn.send({type:'serviceResult',ok:result.ok,message:result.message});
    if(result.ok)sendState();
   }
  });
@@ -167,7 +203,7 @@ function handleGuestMessage(msg){
   if($('game').classList.contains('hidden'))enterGame();else render();
  }
  if(msg.type==='error'){say(msg.message,'entryMsg');if(hostConn){hostConn.close();hostConn=null;}}
- if(msg.type==='tradeResult')say(msg.message,'gameMsg');
+ if(msg.type==='tradeResult'||msg.type==='serviceResult')say(msg.message,'gameMsg');
 }
 $('create').addEventListener('click',async()=>{
  const button=$('create');button.disabled=true;button.textContent='방 만드는 중…';say('방을 만들고 연결 중입니다...');
@@ -225,9 +261,74 @@ $('start').addEventListener('click',()=>{
  if(!isHost||!room)return;
  if(room.players.length<2){say('친구가 1명 이상 참가해야 시작할 수 있습니다.','gameMsg');return;}
  if(room.status!=='lobby')return;
- room.durationMs=Number($('duration').value)||room.durationMs||DEFAULT_DURATION_MS;room.status='playing';room.startedAt=Date.now();room.endsAt=room.startedAt+room.durationMs;room.lastEvent={title:'시장이 열렸습니다!',detail:(room.durationMs/60000)+'분 투자 경쟁 시작',asset:'전체 시장',time:Date.now(),impact:0,target:'시장 전체'};room.news=room.news||[];room.news.unshift(room.lastEvent);sendState();
+ room.durationMs=Number($('duration').value)||room.durationMs||DEFAULT_DURATION_MS;room.status='playing';room.startedAt=Date.now();room.endsAt=room.startedAt+room.durationMs;room.nextBankInterestAt=room.startedAt+BANK_INTEREST_INTERVAL_MS;room.lastEvent={title:'시장이 열렸습니다!',detail:(room.durationMs/60000)+'분 투자 경쟁 시작',asset:'전체 시장',time:Date.now(),impact:0,target:'시장 전체'};room.news=room.news||[];room.news.unshift(room.lastEvent);sendState();
 });
 function sessionChange(asset){const base=asset.history&&asset.history.length?asset.history[0]:asset.price;return base?(asset.price/base-1)*100:0;}
+function processServiceAction(playerId,action,data){
+ if(!room||room.status!=='playing')return {ok:false,message:'게임 중에만 이용할 수 있습니다.'};
+ const player=room.players.find(p=>p.id===playerId);if(!player)return {ok:false,message:'플레이어 정보를 찾을 수 없습니다.'};
+ const now=Date.now();
+ if(action==='bankDeposit'||action==='bankWithdraw'){
+  const amount=Number(data.amount);
+  if(!Number.isSafeInteger(amount)||amount<1)return {ok:false,message:'금액은 1 M 이상 정수로 입력해 주세요.'};
+  if(action==='bankDeposit'){
+   if(amount>player.cash)return {ok:false,message:'현금 잔액이 부족합니다.'};
+   player.cash-=amount;player.bankBalance=(player.bankBalance||0)+amount;
+   return {ok:true,message:money(amount)+' 은행 입금 완료'};
+  }
+  if(amount>(player.bankBalance||0))return {ok:false,message:'은행 예금 잔액이 부족합니다.'};
+  player.bankBalance-=amount;player.cash+=amount;
+  return {ok:true,message:money(amount)+' 은행 출금 완료'};
+ }
+ if(action==='work'){
+  const job=WORK_JOBS[data.job];if(!job)return {ok:false,message:'알바 종류를 확인해 주세요.'};
+  if(now<(player.workReadyAt||0))return {ok:false,message:'아직 알바 대기시간이 남았습니다.'};
+  player.cash+=job.pay;player.workReadyAt=now+WORK_COOLDOWN_MS;
+  return {ok:true,message:job.name+' 완료! '+money(job.pay)+' 지급'};
+ }
+ if(action==='lottery'){
+  if(now<(player.lotteryReadyAt||0))return {ok:false,message:'무료 추첨 대기시간이 남았습니다.'};
+  const roll=Math.random();let prize=0;
+  if(roll<0.01)prize=2000;else if(roll<0.05)prize=500;else if(roll<0.30)prize=100;
+  player.cash+=prize;player.lotteryReadyAt=now+LOTTERY_COOLDOWN_MS;
+  return {ok:true,message:prize>0?'무료 추첨 당첨! '+money(prize)+' 획득':'이번 무료 추첨은 꽝! 다음 기회를 기다려 주세요.'};
+ }
+ return {ok:false,message:'알 수 없는 서비스 요청입니다.'};
+}
+function applyBankInterest(){
+ if(!room||room.status!=='playing'||!room.nextBankInterestAt)return;
+ const now=Date.now();let applied=0;
+ while(now>=room.nextBankInterestAt&&applied<20){
+  for(const player of room.players){
+   const interest=Math.floor((player.bankBalance||0)*BANK_INTEREST_RATE);
+   if(interest>0){player.bankBalance+=interest;player.bankInterestEarned=(player.bankInterestEarned||0)+interest;}
+  }
+  room.nextBankInterestAt+=BANK_INTEREST_INTERVAL_MS;applied++;
+ }
+}
+function submitServiceAction(action,data={}){
+ if(!room||room.status!=='playing'){say('게임 시작 후 이용할 수 있습니다.','gameMsg');return;}
+ if(isHost){
+  const result=processServiceAction(me,action,data);say(result.message,'gameMsg');
+  if(result.ok)sendState();else updateServiceControls();
+ }else if(hostConn&&hostConn.open){
+  hostConn.send({type:'serviceAction',action,data});say('요청 처리 중…','gameMsg');
+ }else say('방장과 연결되어 있지 않습니다.','gameMsg');
+}
+$('serviceGrid').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-service]');if(!button||button.disabled)return;
+ const action=button.dataset.service;
+ if(action==='work'){submitServiceAction('work',{job:button.dataset.job});return;}
+ if(action==='lottery'){submitServiceAction('lottery');return;}
+ const player=room&&room.players.find(p=>p.id===me);if(!player)return;
+ const amount=action==='depositAll'?(player.cash||0):action==='withdrawAll'?(player.bankBalance||0):Number($('bankAmount').value);
+ if(action==='depositAll'||action==='withdrawAll'){
+  if(amount<1){say('이동할 잔액이 없습니다.','gameMsg');return;}
+  $('bankAmount').value=amount;
+  submitServiceAction(action==='depositAll'?'bankDeposit':'bankWithdraw',{amount});return;
+ }
+ submitServiceAction(action,{amount});
+});
 function updateEstimate(assetId){
  const a=room&&room.assets.find(item=>item.id===assetId),input=$('q-'+assetId),label=$('est-'+assetId);
  if(!a||!input||!label)return;
@@ -248,6 +349,7 @@ function render(){
  if(!mePlayer)return;
  $('total').textContent=money(totalOf(mePlayer));$('cash').textContent=money(mePlayer.cash);$('count').textContent=room.players.length+'/8';
  const holdingValue=room.assets.reduce((sum,a)=>sum+(mePlayer.holdings[a.id]||0)*a.price,0);
+ $('bankBalance').textContent=money(mePlayer.bankBalance||0);$('bankInterestEarned').textContent=money(mePlayer.bankInterestEarned||0);
  $('holdValue').textContent=money(holdingValue);$('cashWeight').textContent=(totalOf(mePlayer)>0?(mePlayer.cash/totalOf(mePlayer)*100):0).toFixed(1)+'%';
  $('status').textContent=room.status==='lobby'?'대기 중':room.status==='playing'?'진행 중':'종료';
  $('host').classList.toggle('hidden',!isHost||room.status!=='lobby');$('start').disabled=room.players.length<2;
@@ -288,8 +390,26 @@ function trade(assetId,side){
  else if(hostConn&&hostConn.open)hostConn.send({type:'trade',assetId,side,quantity});
  else say('방장과 연결되어 있지 않습니다.','gameMsg');
 }
+function formatCountdown(ms){
+ const seconds=Math.max(0,Math.ceil(ms/1000));
+ return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+function updateServiceControls(){
+ if(!room)return;
+ const player=room.players.find(p=>p.id===me);if(!player)return;
+ const active=room.status==='playing',now=Date.now();
+ const workLeft=Math.max(0,(player.workReadyAt||0)-now),lotteryLeft=Math.max(0,(player.lotteryReadyAt||0)-now);
+ $('bankAmount').disabled=!active;
+ document.querySelectorAll('[data-service="bankDeposit"],[data-service="bankWithdraw"],[data-service="depositAll"],[data-service="withdrawAll"]').forEach(button=>button.disabled=!active);
+ document.querySelectorAll('[data-service="work"]').forEach(button=>button.disabled=!active||workLeft>0);
+ $('lotteryButton').disabled=!active||lotteryLeft>0;
+ $('lotteryButton').textContent=lotteryLeft>0?'다음 추첨까지 '+formatCountdown(lotteryLeft):'무료 복권 추첨';
+ $('workStatus').textContent=!active?'게임 시작 후 이용 가능':workLeft>0?'다음 근무까지 '+formatCountdown(workLeft):'지금 근무 신청 가능';
+ $('lotteryStatus').textContent=!active?'게임 시작 후 무료 추첨 가능':lotteryLeft>0?'다음 무료 추첨까지 '+formatCountdown(lotteryLeft):'무료 추첨권을 사용할 수 있음';
+}
 function updateTimer(){
  if(!room)return;
+ updateServiceControls();
  if(room.status==='playing'||room.status==='finished'){
   const left=Math.max(0,(room.endsAt||Date.now())-Date.now());
   $('timer').textContent=String(Math.floor(left/60000)).padStart(2,'0')+':'+String(Math.floor(left/1000)%60).padStart(2,'0');
@@ -345,6 +465,7 @@ function publishNews(){
 }
 setInterval(()=>{
  if(!isHost||!room||room.status!=='playing')return;
+ applyBankInterest();
  room.lastEvent=null;
  moveMarket();
  if(Math.random()<0.055)publishNews();
