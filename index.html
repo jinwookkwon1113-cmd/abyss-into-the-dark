@@ -194,6 +194,7 @@ function loadMeta(){
 }
 let META=loadMeta();
 function saveMeta(){try{localStorage.setItem(META_KEY,JSON.stringify(META))}catch(e){}}
+saveMeta();
 function getCharacter(id){return CHARACTERS.find(c=>c.id===id)||CHARACTERS[0]}
 function grantRecruitTickets(amount){
  META.tickets+=amount;saveMeta();
