@@ -104,6 +104,16 @@ button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:not-allo
 body.auth-locked .top-actions{display:none}
 @media(max-width:560px){.auth-card{padding:20px}.auth-wrap{margin:16px auto}.account-bar{justify-content:space-between}}
 
+
+.bgm-backdrop{position:fixed;inset:0;z-index:100;background:#07070de8;display:grid;place-items:center;padding:14px}
+.bgm-panel{width:min(560px,100%);max-height:90vh;overflow:auto;padding:22px}
+.bgm-label{display:grid;gap:8px;font-size:12px;font-weight:800;margin:16px 0}
+.bgm-label select{width:100%;padding:11px;border:1px solid #55516c;border-radius:10px;background:#171725;color:var(--text);font:inherit}
+.bgm-label input[type=range]{width:100%;accent-color:var(--gold)}
+.bgm-track-info{display:grid;gap:5px;background:#151522;border:1px solid #434056;border-radius:12px;padding:13px;margin-top:12px}
+.bgm-track-info b{color:#f5d88f}.bgm-track-info span,.bgm-track-info small{color:var(--muted);font-size:11px}
+.update-list{display:grid;gap:12px;margin-top:16px}.update-entry ul{margin:10px 0 0;padding-left:19px;color:#c9c4d5;font-size:12px;line-height:1.8}.update-entry .row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.bgm-panel{padding:17px}.bgm-panel .section-head h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -184,9 +194,10 @@ const CARD={
  madeInHeaven:{name:"메이드 인 헤븐",cost:1,type:"공격",rarity:"전용",effect:"madeInHeaven",val:13,energy:1,draw:3,desc:"13 피해. 에너지 1 획득, 카드 3장 드로우."},
  bitesDust:{name:"바이츠 더 더스트",cost:1,type:"공격",rarity:"전용",effect:"bitesDust",val:9,bomb:20,desc:"9 피해. 시한폭탄 20 설치. 치명타를 받으면 체력 35%로 시간 역행."},
  creamStarter:{name:"크림 스타터",cost:1,type:"스킬",rarity:"전용",effect:"cream",val:7,heal:6,desc:"7 피해를 주고 체력 6 회복."},
- mandom:{name:"맨덤",cost:1,type:"공격",rarity:"전용",effect:"time",val:10,weak:2,block:6,desc:"10 피해. 적 약화 2, 방어도 6 획득."}
+ mandom:{name:"맨덤",cost:1,type:"공격",rarity:"전용",effect:"time",val:10,weak:2,block:6,desc:"10 피해. 적 약화 2, 방어도 6 획득."},
+ kingCrimson:{name:"시간 삭제",cost:2,type:"공격",rarity:"전용",effect:"eraseTime",val:12,weak:2,block:7,draw:1,desc:"12 피해. 적 약화 2, 방어도 7, 카드 1장 획득. 적의 다음 공격을 1회 회피한다."}
 };
-const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:1,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1,starPlatinum:2,theWorld:1,silverChariot:1,ger:3,scr:2,hierophant:2,crazyDiamond:3,theHand:3,heavensDoor:1,goldExperience:3,stickyFingers:2,sexPistols:1,stoneFree:2,weatherReport:2,kiss:1,tusk:2,tusk2:2,tusk3:3,tusk4:4,gyroSpin:1,scaryMonsters:1,hermitPurple:1,magicianRed:1,theFool:2,echoAct1:1,echoAct2:2,echoAct3:2,killerQueen:2,aerosmith:1,purpleHaze:1,diverDown:2,whiteSnake:1,cMoon:2,madeInHeaven:3,bitesDust:2,creamStarter:1,mandom:1};
+const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:1,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1,starPlatinum:2,theWorld:1,silverChariot:1,ger:3,scr:2,hierophant:2,crazyDiamond:3,theHand:3,heavensDoor:1,goldExperience:3,stickyFingers:2,sexPistols:1,stoneFree:2,weatherReport:2,kiss:1,tusk:2,tusk2:2,tusk3:3,tusk4:4,gyroSpin:1,scaryMonsters:1,hermitPurple:1,magicianRed:1,theFool:2,echoAct1:1,echoAct2:2,echoAct3:2,killerQueen:2,aerosmith:1,purpleHaze:1,diverDown:2,whiteSnake:1,cMoon:2,madeInHeaven:3,bitesDust:2,creamStarter:1,mandom:1,kingCrimson:2};
 const CARD_UPGRADED_DESC={
  strike:"적에게 9 피해.",guard:"방어도 8 획득.",impact:"적에게 18 피해.",read:"카드 3장을 뽑는다.",
  feint:"적에게 취약 3을 부여하고 6 피해.",weaken:"적에게 약화 3을 부여하고 7 피해.",
@@ -224,6 +235,7 @@ const STARTER_CHARACTERS=["jotaro","josuke","giorno","jolyne","johnny"];
 const CHARACTERS=[
  {id:"jotaro",name:"쿠죠 죠타로",stand:"스타 플래티나",part:0,rarity:0,starter:true,skill:"starPlatinum",skillName:"스타 핑거"},
  {id:"dio",name:"DIO",stand:"더 월드",part:0,rarity:5,skill:"theWorld",skillName:"더 월드"},
+ {id:"diavolo",name:"디아볼로",stand:"킹 크림슨",part:2,rarity:5,skill:"kingCrimson",skillName:"시간 삭제"},
  {id:"polnareff",name:"장 피에르 폴나레프",stand:"실버 채리엇",part:0,rarity:3,skill:"silverChariot",skillName:"실버 채리엇"},
  {id:"kakyoin",name:"카쿄인 노리아키",stand:"하이에로펀트 그린",part:0,rarity:4,skill:"hierophant",skillName:"에메랄드 스플래시"},
  {id:"josuke",name:"히가시카타 죠스케",stand:"크레이지 다이아몬드",part:1,rarity:0,starter:true,skill:"crazyDiamond",skillName:"도라아!"},
@@ -479,6 +491,7 @@ function cardText(id){
   case"spinAttack":return v+" 피해. 보유한 회전 충전마다 추가 피해 4.";
   case"horse":return "말의 체력 "+v+" 회복하고 카드 1장 뽑는다.";
   case"zipper":return v+" 피해를 주고 카드 "+((c.draw??1)+level)+"장을 뽑는다.";
+  case"eraseTime":return v+" 피해. 적 약화 "+((c.weak??2)+level)+", 방어도 "+((c.block??7)+level)+", 카드 "+((c.draw??1)+level)+"장 획득. 다음 공격 1회 회피.";
   case"returnZero":return "적에게 "+v+" 피해. 다음 공격을 1회 무효화하고 카드 1장을 뽑는다.";
   case"requiem":return v+" 피해를 "+(c.hits||3)+"회 준다. 적 약화 "+((c.weak??2)+level)+" 및 방어도 "+((c.block??8)+level)+" 획득.";
   case"tusk":return v+" 피해를 주고 스핀 충전 "+Math.min(3,(c.spin??1)+level)+" 획득.";
@@ -564,7 +577,7 @@ function progressKira(ref){
  return nextRef;
 }
 function transformSignature(from,to){const keys=["deck","hand","draw","discard","exhaust"];let found=null;for(const key of keys){const list=S[key]||[];const ref=list.find(card=>baseCardId(card)===from);if(ref){found=ref;break}}if(!found)return false;const next=to+"@"+String(found).split("@").slice(1).join("@");keys.forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===found?next:card)});if(S.upgrades&&S.upgrades[found]){S.upgrades[next]=S.upgrades[found];delete S.upgrades[found]}return true}
-function awardStandArrow(){S.arrowFound=true;if(S.selectedCharacter==="giorno"&&!S.requiemAwakened&&transformSignature("goldExperience","ger")){S.requiemAwakened=true;S.requiemForm="GER";recordCodex("requiem_ger",true);say("스탠드 화살이 반응했다! 골드 익스피리언스가 레퀴엠으로 각성했다.")}else if(S.selectedCharacter==="polnareff"&&!S.requiemAwakened&&transformSignature("silverChariot","scr")){S.requiemAwakened=true;S.requiemForm="SCR";recordCodex("requiem_scr",true);say("스탠드 화살이 반응했다! 실버 채리엇이 레퀴엠으로 각성했다.")}else if(!S.relics.includes("arrow")){S.relics.push("arrow");say("화살의 힘을 얻었다. 매 턴 카드 1장을 추가로 뽑는다.")}else{addGold(35);say("이미 화살촉을 가지고 있다. 대신 골드 35를 얻었다.")}}
+function awardStandArrow(){S.hp=Math.max(1,S.hp-12);S.arrowFound=true;say("화살의 대가로 체력 12를 잃었다.");if(S.selectedCharacter==="giorno"&&!S.requiemAwakened&&transformSignature("goldExperience","ger")){S.requiemAwakened=true;S.requiemForm="GER";recordCodex("requiem_ger",true);say("스탠드 화살이 반응했다! 골드 익스피리언스가 레퀴엠으로 각성했다.")}else if(S.selectedCharacter==="polnareff"&&!S.requiemAwakened&&transformSignature("silverChariot","scr")){S.requiemAwakened=true;S.requiemForm="SCR";recordCodex("requiem_scr",true);say("스탠드 화살이 반응했다! 실버 채리엇이 레퀴엠으로 각성했다.")}else if(!S.relics.includes("arrow")){S.relics.push("arrow");say("화살의 힘을 얻었다. 매 턴 카드 1장을 추가로 뽑는다.")}else{addGold(35);say("이미 화살촉을 가지고 있다. 대신 골드 35를 얻었다.")}}
 function playCard(index){
  if(S.screen!=="battle"||!S.hand[index])return;
  let ref=S.hand[index];const base=baseCardId(ref),c=getCard(ref);
@@ -585,6 +598,7 @@ function playCard(index){
  case"thorns":S.block+=v;S.player.thorns+=(c.thorns??2)+level;say("방어도 "+v+" 및 반격 "+((c.thorns??2)+level)+" 획득.");break;
  case"poison":hitEnemy(v);let poison=(c.poison||4)+level;if(S.enemy&&S.enemy.hp>0)S.enemy.poison+=poison;say("적에게 독 "+poison+" 부여.");break;
  case"energy":S.energy+=v;drawCards(1);say("에너지 "+v+" 획득.");break;
+ case"eraseTime":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??2)+level);S.block+=(c.block??7)+level;drawCards((c.draw??1)+level);S.player.zeroCounter=1;say("킹 크림슨! 시간을 삭제해 다음 공격을 회피하고 흐름을 장악했다.")}break;
  case"returnZero":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.player.zeroCounter=1;drawCards(1);say("적의 다음 공격을 0으로 되돌릴 준비를 마쳤다.")}break;
  case"requiem":for(let k=0;k<(c.hits||3)&&S.screen==="battle"&&S.enemy&&S.enemy.hp>0;k++)hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??2)+level);S.block+=(c.block??8)+level;say("레퀴엠의 빛이 적을 약화시키고 방어도 "+((c.block??8)+level)+"을 만들었다.")}break;
  case"thread":hitEnemy(v);if(S.enemy&&S.enemy.hp>0)S.enemy.weak=(c.weak??2)+level;S.player.thread=(S.player.thread||0)+1;if(S.player.thread>=3){S.player.thread=0;S.block+=6;say("세 가닥의 실이 연결됐다. 방어도 6 획득.")}break;
@@ -627,7 +641,7 @@ function openEvent(){let events=[
  {title:"낡은 여행자의 가방",text:"길가에 놓인 가방에서 낡은 기록과 동전 몇 개를 발견했다.",a:"기록을 읽는다",b:"동전을 챙긴다",fx:"heal",fy:"gold"},
  {title:"수상한 점술가",text:"점술가는 운명의 대가로 무언가를 요구한다. 거래를 받아들일까?",a:"미래를 묻는다 (체력 6 소모, 유물)",b:"거절하고 떠난다 (골드 12)",fx:"relic",fy:"gold"},
  {title:"길 위의 휴식",text:"잠시 숨을 돌릴 수 있는 안전한 장소다.",a:"잠시 쉰다 (체력 10 회복)",b:"주변을 수색한다 (골드 20)",fx:"heal2",fy:"gold2"}
-];if(!S.arrowFound)events.push({title:"스탠드 화살",text:"빛나는 화살이 길가에 놓여 있다. 화살은 선택한 인물의 정신과 스탠드에 반응하는 듯하다.",a:"화살을 손에 쥔다",b:"화살을 봉인하고 골드 28을 받는다",fx:"arrow",fy:"gold28"});if(!S.secretEventSeen&&!S.hiddenBossDefeated&&S.mapRow>=5)events.push({title:"차원의 균열",text:"현실의 틈 사이로 낯선 생명체의 기척이 느껴진다. 들어가면 돌아오지 못할 수도 있다.",a:"균열 속으로 들어간다",b:"균열을 닫고 체력 12 회복",fx:"secretBoss",fy:"healSecret"});S.event=pick(events);if(S.event.fx==="secretBoss")S.secretEventSeen=true;S.screen="event";render()}
+];if(!S.arrowFound&&S.mapRow>=7&&Math.random()<.28)events.push({title:"스탠드 화살",text:"깊은 여정 끝에 드물게 나타나는 스탠드 화살이다. 화살을 손에 쥐려면 체력 12를 대가로 바쳐야 한다.",a:"체력 12를 바치고 화살을 얻는다",b:"화살을 봉인하고 골드 28을 받는다",fx:"arrow",fy:"gold28"});if(!S.secretEventSeen&&!S.hiddenBossDefeated&&S.mapRow>=5)events.push({title:"차원의 균열",text:"현실의 틈 사이로 낯선 생명체의 기척이 느껴진다. 들어가면 돌아오지 못할 수도 있다.",a:"균열 속으로 들어간다",b:"균열을 닫고 체력 12 회복",fx:"secretBoss",fy:"healSecret"});S.event=pick(events);if(S.event.fx==="secretBoss")S.secretEventSeen=true;S.screen="event";render()}
 function eventChoice(which){let fx=which==="a"?S.event.fx:S.event.fy;if(fx==="secretBoss"){startBattle("hiddenBoss");return}if(fx==="arrow")awardStandArrow();if(fx==="heal")heal(12);if(fx==="gold")addGold(18);if(fx==="relic"){if(S.hp>6){S.hp-=6;gainRelic()}else addGold(12)}if(fx==="heal2")heal(10);if(fx==="gold2")addGold(20);if(fx==="gold28")addGold(28);if(fx==="healSecret")heal(12);finishNode()}
 function openShop(){S.shopCards=[randomCard(),randomCard(),randomCard()];S.screen="shop";render()}
 function buyCard(i){let id=S.shopCards[i];if(!id||S.gold<35)return;S.gold-=35;S.deck.push(newCardRef(id));S.shopCards[i]=null;render()}
@@ -676,11 +690,110 @@ function renderSummon(){
  const roster=CHARACTERS.map(c=>'<span class="collection-chip '+(META.unlocked.includes(c.id)?'owned':'')+'">'+(META.unlocked.includes(c.id)?esc(c.name):'???')+'</span>').join("");
  return '<section class="panel choice-panel"><div class="eyebrow">FATE RECRUITMENT</div><h2>운명의 인물 소환</h2><p>운명 티켓으로 다른 부의 인물도 영입할 수 있다. 영입한 인물은 해당 부의 주인공 선택 화면에서 사용할 수 있으며, 각 인물은 고유 기술 카드 1장을 가지고 시작한다.</p><div class="stats"><div class="stat"><label>운명 티켓</label><strong>'+META.tickets+'</strong></div><div class="stat"><label>인물 조각</label><strong>'+META.shards+' / 100</strong></div><div class="stat"><label>영입 인물</label><strong>'+META.unlocked.length+' / '+CHARACTERS.length+'</strong></div><div class="stat"><label>천장</label><strong>'+Math.max(0,10-META.pity)+'회 이내</strong></div></div><div class="panel" style="margin:14px 0;padding:14px"><b>시크릿 코드</b><p class="small muted">코드를 입력해 특별 보상을 받을 수 있다. 계정당 한 번만 사용 가능.</p><div class="choice-actions"><input id="redeemCodeInput" maxlength="24" autocomplete="off" placeholder="코드 입력" style="min-width:180px"><button class="btn gold" onclick="window.redeemCode()">코드 사용</button></div><p class="small muted" id="redeemCodeMessage"></p></div><div class="choice-actions"><button class="btn primary" '+(META.tickets<1?'disabled':'')+' onclick="window.summonCharacters(1)">1회 소환 · 티켓 1장</button><button class="btn gold" '+(META.tickets<10?'disabled':'')+' onclick="window.summonCharacters(10)">10회 소환 · 티켓 10장</button><button class="btn" '+(META.shards<100?'disabled':'')+' onclick="window.exchangeShards()">조각 100개로 티켓 1장 교환</button><button class="btn ghost" onclick="window.closeSummon()">돌아가기</button></div>'+(latest?'<h3 class="summon-subtitle">이번 소환 결과</h3><div class="summon-results">'+latest+'</div>':'')+'<h3 class="summon-subtitle">인물 도감</h3><div class="collection-list">'+roster+'</div><p class="small muted">소환 확률: 3성 65% · 4성 25% · 5성 10%. 9회 연속 3성일 경우 다음 소환은 4성 이상 확정. 중복 영입은 조각 25개로 변환된다.</p></section>';
 }
+
+const BGM_TRACKS=[
+ {name:"황금의 결의",mood:"영웅적인 전진 · 펄스 신스",bpm:126,root:55,scale:[0,2,4,7,9],melody:[0,2,4,2,1,3,4,1,0,2,4,6,4,3,2,1],bass:[0,-1,0,-1,3,-1,2,-1,0,-1,4,-1,3,-1,2,-1]},
+ {name:"청명한 작전",mood:"밝은 모험 · 경쾌한 전자음",bpm:136,root:57,scale:[0,2,4,5,7,9,11],melody:[0,2,4,6,4,2,1,3,5,4,2,6,5,3,1,2],bass:[0,-1,4,-1,2,-1,5,-1,0,-1,4,-1,2,-1,5,-1]},
+ {name:"추격 신호",mood:"긴박한 추적 · 단속적인 신스",bpm:148,root:52,scale:[0,1,3,5,7,8,10],melody:[0,3,5,3,1,4,6,4,0,2,5,6,4,2,1,3],bass:[0,-1,0,2,-1,2,3,-1,0,-1,4,2,-1,3,2,-1]},
+ {name:"황금 바람의 작전",mood:"세련된 전투 · 재즈풍 전자 펄스",bpm:122,root:50,scale:[0,2,3,7,9],melody:[0,3,4,2,1,4,3,1,0,2,4,3,1,2,3,4],bass:[0,-1,3,-1,1,-1,4,-1,0,-1,3,-1,2,-1,4,-1]},
+ {name:"중력의 궤도",mood:"우주적 긴장감 · 차가운 기계음",bpm:112,root:48,scale:[0,2,3,5,7,8,11],melody:[0,4,6,4,2,5,3,1,0,3,5,6,4,2,1,5],bass:[0,-1,-1,3,-1,2,-1,4,0,-1,3,-1,2,-1,5,-1]},
+ {name:"강철의 질주",mood:"광활한 여정 · 추진력 있는 신스",bpm:132,root:53,scale:[0,2,4,6,7,9,11],melody:[0,2,5,4,2,6,5,3,0,3,5,6,4,2,3,1],bass:[0,-1,3,-1,4,-1,2,-1,0,-1,3,-1,5,-1,2,-1]},
+ {name:"무한 회전",mood:"반복되는 회전 · 아르페지오 기계음",bpm:140,root:50,scale:[0,2,5,7,9],melody:[0,2,4,2,0,3,4,3,1,3,4,2,0,2,3,4],bass:[0,2,-1,2,0,3,-1,3,1,3,-1,3,0,2,-1,2]}
+];
+function loadBgmPrefs(){
+ try{const x=JSON.parse(localStorage.getItem("standChronicleBgmV1:"+(CURRENT_USER?.id||"guest"))||"{}");return{track:Number.isInteger(x.track)&&x.track>=0&&x.track<BGM_TRACKS.length?x.track:0,volume:typeof x.volume==="number"?clamp(x.volume,0,0.35):0.16}}catch(e){return{track:0,volume:0.16}}
+}
+let BGM_PREFS=loadBgmPrefs(),BGM_SETTINGS_OPEN=false;
+const BGM_AUDIO={ctx:null,master:null,timer:null,step:0,active:false,error:""};
+function saveBgmPrefs(){try{localStorage.setItem("standChronicleBgmV1:"+(CURRENT_USER?.id||"guest"),JSON.stringify(BGM_PREFS))}catch(e){}}
+function bgmHz(note){return 440*Math.pow(2,(note-69)/12)}
+function bgmTone(note,duration,wave,level){
+ const ctx=BGM_AUDIO.ctx,master=BGM_AUDIO.master;if(!ctx||!master)return;
+ const start=ctx.currentTime,osc=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+ osc.type=wave||"square";osc.frequency.setValueAtTime(bgmHz(note),start);
+ filter.type="lowpass";filter.frequency.setValueAtTime(wave==="sawtooth"?2100:3400,start);filter.Q.value=.7;
+ gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,level||.06),start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+Math.max(.04,duration));
+ osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+Math.max(.05,duration)+.02);
+}
+function bgmNoise(duration,level,cutoff){
+ const ctx=BGM_AUDIO.ctx,master=BGM_AUDIO.master;if(!ctx||!master)return;
+ const length=Math.max(1,Math.floor(ctx.sampleRate*duration)),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+ for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
+ const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+ src.buffer=buffer;filter.type="highpass";filter.frequency.value=cutoff||1800;
+ gain.gain.setValueAtTime(Math.max(.0001,level),ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);
+ src.connect(filter);filter.connect(gain);gain.connect(master);src.start();src.stop(ctx.currentTime+duration);
+}
+function bgmKick(){
+ const ctx=BGM_AUDIO.ctx,master=BGM_AUDIO.master;if(!ctx||!master)return;
+ const osc=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;
+ osc.type="sine";osc.frequency.setValueAtTime(105,now);osc.frequency.exponentialRampToValueAtTime(42,now+.13);
+ gain.gain.setValueAtTime(.13,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.15);
+ osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+.16);
+}
+function bgmSnare(){bgmNoise(.105,.045,900);bgmTone(48,.075,"triangle",.025)}
+function bgmHat(){bgmNoise(.035,.016,5200)}
+function bgmStep(){
+ const track=BGM_TRACKS[BGM_PREFS.track]||BGM_TRACKS[0],i=BGM_AUDIO.step%16,scale=track.scale,stepMs=60000/track.bpm/2;
+ const degree=track.melody[i],bass=track.bass[i];
+ if(degree>=0){const note=track.root+12+scale[degree%scale.length]+(degree>=scale.length?12:0);bgmTone(note,stepMs*.78,i%4===0?"sawtooth":"square",.052)}
+ if(i%4===2&&degree>=0)bgmTone(track.root+19+scale[(degree+2)%scale.length],stepMs*.42,"triangle",.018);
+ if(bass>=0)bgmTone(track.root-12+scale[bass%scale.length],stepMs*.9,"triangle",.065);
+ if(i%8===0)bgmKick();else if(i%8===4)bgmSnare();
+ if(i%2===1)bgmHat();
+ BGM_AUDIO.step++;
+}
+async function startBgm(){
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx){BGM_AUDIO.error="이 브라우저는 Web Audio를 지원하지 않음.";render();return}
+ try{
+  if(!BGM_AUDIO.ctx){BGM_AUDIO.ctx=new AudioCtx();BGM_AUDIO.master=BGM_AUDIO.ctx.createGain();BGM_AUDIO.master.connect(BGM_AUDIO.ctx.destination)}
+  await BGM_AUDIO.ctx.resume();BGM_AUDIO.master.gain.setTargetAtTime(BGM_PREFS.volume,BGM_AUDIO.ctx.currentTime,.04);
+  if(BGM_AUDIO.timer)clearInterval(BGM_AUDIO.timer);
+  BGM_AUDIO.step=0;BGM_AUDIO.error="";BGM_AUDIO.active=true;bgmStep();
+  BGM_AUDIO.timer=setInterval(bgmStep,60000/(BGM_TRACKS[BGM_PREFS.track].bpm)/2);
+ }catch(e){BGM_AUDIO.error="BGM을 시작하지 못했음. 브라우저의 오디오 설정을 확인해야 함.";BGM_AUDIO.active=false}
+ render();
+}
+function stopBgm(){
+ if(BGM_AUDIO.timer)clearInterval(BGM_AUDIO.timer);
+ BGM_AUDIO.timer=null;BGM_AUDIO.active=false;
+ if(BGM_AUDIO.master&&BGM_AUDIO.ctx)BGM_AUDIO.master.gain.setTargetAtTime(0,BGM_AUDIO.ctx.currentTime,.035);
+}
+async function toggleBgm(){if(BGM_AUDIO.active){stopBgm();render()}else await startBgm()}
+function chooseBgmTrack(value){
+ const n=Number(value);if(!Number.isInteger(n)||!BGM_TRACKS[n])return;
+ BGM_PREFS.track=n;saveBgmPrefs();
+ if(BGM_AUDIO.active)startBgm();else render();
+}
+function setBgmVolume(value){
+ BGM_PREFS.volume=clamp(Number(value)/100,0,.35);saveBgmPrefs();
+ if(BGM_AUDIO.master&&BGM_AUDIO.ctx)BGM_AUDIO.master.gain.setTargetAtTime(BGM_PREFS.volume,BGM_AUDIO.ctx.currentTime,.04);
+ const label=$("bgmVolumeValue");if(label)label.textContent=Math.round(BGM_PREFS.volume*100)+"%";
+}
+function openBgmSettings(){BGM_SETTINGS_OPEN=true;render()}
+function closeBgmSettings(){BGM_SETTINGS_OPEN=false;render()}
+function renderBgmSettings(){
+ const options=BGM_TRACKS.map((t,i)=>'<option value="'+i+'" '+(BGM_PREFS.track===i?'selected':'')+'>'+esc(t.name)+' · '+t.bpm+' BPM</option>').join("");
+ const track=BGM_TRACKS[BGM_PREFS.track];
+ return '<div class="bgm-backdrop" onclick="window.closeBgmSettings()"><section class="panel bgm-panel" role="dialog" aria-modal="true" aria-label="BGM 설정" onclick="event.stopPropagation()"><div class="section-head"><div><div class="eyebrow">SYNTH MUSIC PLAYER</div><h2>BGM 설정</h2></div><button class="mini-btn" onclick="window.closeBgmSettings()">닫기</button></div><p class="muted small">보컬 없는 오리지널 기계음 트랙 7종. 원곡 멜로디를 복제하지 않고 각 곡이 떠올리게 하는 분위기를 새롭게 구성함.</p><label class="bgm-label">재생할 트랙<select id="bgmTrackSelect" onchange="window.chooseBgmTrack(this.value)">'+options+'</select></label><div class="bgm-track-info"><b>'+esc(track.name)+'</b><span>'+esc(track.mood)+'</span><small>'+track.bpm+' BPM · 기계음 신스 · 보컬 없음</small></div><label class="bgm-label">음량 <span id="bgmVolumeValue">'+Math.round(BGM_PREFS.volume*100)+'%</span><input type="range" min="0" max="35" value="'+Math.round(BGM_PREFS.volume*100)+'" oninput="window.setBgmVolume(this.value)"></label><div class="choice-actions"><button class="btn primary" onclick="window.toggleBgm()">'+(BGM_AUDIO.active?'■ 재생 중지':'▶ 재생')+'</button><button class="btn ghost" onclick="window.closeBgmSettings()">닫기</button></div><p class="small muted">'+(BGM_AUDIO.error?esc(BGM_AUDIO.error):BGM_AUDIO.active?'현재 재생 중 · 화면을 이동해도 음악이 계속 재생됨':'재생 버튼을 누르면 음악이 시작됨')+'</p></section></div>';
+}
+const UPDATE_LOG=[
+ {version:"1.5.0",date:"2026.12.23",title:"기계의 잔향",items:["업데이트 로그 화면 추가.","스탠드 화살 이벤트의 등장 시점과 출현 확률을 낮추고, 획득 시 체력 대가를 추가.","디아볼로와 킹 크림슨 전용 기술 카드 추가.","BGM 설정 추가: 오리지널 기계음 연주 7종, 음량 조절 및 재생/정지 지원."]},
+ {version:"1.4.0",date:"2026.12.23",title:"운명의 재조정",items:["DIO를 제외한 캐릭터 전용 기술 및 공용 카드 밸런스 상향.","카드 강화 단계의 설명과 실제 효과가 일치하도록 수정."]}
+];
+function renderUpdates(){
+ const entries=UPDATE_LOG.map(v=>'<article class="feature update-entry"><div class="row" style="justify-content:space-between;align-items:center"><b>'+esc(v.version)+' · '+esc(v.title)+'</b><span class="muted small">'+esc(v.date)+'</span></div><ul>'+v.items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></article>').join("");
+ return '<section class="panel choice-panel"><div class="eyebrow">STAND CHRONICLE · PATCH NOTES</div><h2>업데이트 로그</h2><p>게임에 적용된 변경 사항과 추가된 기능을 확인할 수 있다.</p><div class="update-list">'+entries+'</div><div class="choice-actions"><button class="btn primary" onclick="window.closeUpdates()">돌아가기</button></div></section>';
+}
+function openUpdates(){S.updatesReturn=S.screen;S.screen="updates";render()}
+function closeUpdates(){S.screen=S.updatesReturn||"title";S.updatesReturn=null;render()}
+
 function renderTitle(){
  let saved=loadAvailable();
  const partCards=chapters.map((c,i)=>'<article class="part-card part-'+i+'"><div class="part-art">'+c.symbol+'</div><div class="eyebrow">'+c.part+'</div><h3>'+c.title+'</h3><p>'+c.place+'</p><div class="part-meta"><span>주인공 · '+c.hero+'</span><span>스탠드 · '+c.stand+'</span><span>최종 보스 · '+c.boss+'</span>'+(c.partner?'<span>동행자 · '+c.partner+'</span><span>경주마 · '+c.horse+'</span>':'')+'</div><button class="btn primary" onclick="window.startRun('+i+')">캐릭터 선택 후 시작</button></article>').join("");
  const diffButtons=DIFFICULTIES.map((d,i)=>'<button class="btn '+(META.difficultySelected===i?'gold':'')+'" '+(META.difficultyUnlocked.includes(i)?'onclick="window.setDifficulty('+i+')"' :'disabled')+' >'+d.name+(META.difficultyUnlocked.includes(i)?'':' · 잠김')+'</button>').join("");
- return '<section class="panel hero"><div class="eyebrow">A JOJO-INSPIRED DECKBUILDING ROGUELIKE</div><h2>운명을 뚫고 나아가라.<br><span>STAND CHRONICLE</span></h2><p>원하는 부를 골라 독립된 모험을 시작하라. 각 인물의 전용 기술을 활용하고, 카드를 조합하며 최종 보스를 향해 나아가라.</p><div class="hero-actions">'+(saved?'<button class="btn" onclick="window.continueRun()">저장된 모험 이어하기</button>':'')+'<button class="btn gold" onclick="window.openSummon()">캐릭터 뽑기 · 티켓 '+META.tickets+'장</button><button class="btn" onclick="window.openCodex()">스탠드 도감</button></div></section><div class="quick-tools" style="margin-top:14px"><b>난이도 선택</b><span class="muted small">'+DIFFICULTIES[META.difficultySelected||0].desc+'</span>'+diffButtons+'</div><div class="section-head part-select-head"><div><div class="eyebrow">CHOOSE YOUR OWN STORY</div><h2>모험할 부를 선택하라</h2><div class="muted small">각 부는 독립 캠페인이다. 캠페인을 고른 다음 해당 부에서 영입한 인물을 선택한다.</div></div></div><div class="part-grid">'+partCards+'</div><div class="feature-grid"><div class="feature"><div class="ic">🃏</div><b>캐릭터 전용 기술</b><p>선택한 인물의 고유 기술 카드 한 장을 시작 덱에 추가.</p></div><div class="feature"><div class="ic">✦</div><b>인물 소환</b><p>전투 보상으로 운명 티켓을 모아 다른 인물을 영입.</p></div><div class="feature"><div class="ic">🏆</div><b>영입 도감</b><p>영입한 인물은 계정에 저장되어 다음 모험에서도 사용 가능.</p></div></div><p class="footer-note">비공식 팬메이드 게임 · 진행 상황과 영입 인물은 이 브라우저에 저장됨</p>';
+ return '<section class="panel hero"><div class="eyebrow">A JOJO-INSPIRED DECKBUILDING ROGUELIKE</div><h2>운명을 뚫고 나아가라.<br><span>STAND CHRONICLE</span></h2><p>원하는 부를 골라 독립된 모험을 시작하라. 각 인물의 전용 기술을 활용하고, 카드를 조합하며 최종 보스를 향해 나아가라.</p><div class="hero-actions">'+(saved?'<button class="btn" onclick="window.continueRun()">저장된 모험 이어하기</button>':'')+'<button class="btn gold" onclick="window.openSummon()">캐릭터 뽑기 · 티켓 '+META.tickets+'장</button><button class="btn" onclick="window.openCodex()">스탠드 도감</button><button class="btn" onclick="window.openUpdates()">업데이트 로그</button></div></section><div class="quick-tools" style="margin-top:14px"><b>난이도 선택</b><span class="muted small">'+DIFFICULTIES[META.difficultySelected||0].desc+'</span>'+diffButtons+'</div><div class="section-head part-select-head"><div><div class="eyebrow">CHOOSE YOUR OWN STORY</div><h2>모험할 부를 선택하라</h2><div class="muted small">각 부는 독립 캠페인이다. 캠페인을 고른 다음 해당 부에서 영입한 인물을 선택한다.</div></div></div><div class="part-grid">'+partCards+'</div><div class="feature-grid"><div class="feature"><div class="ic">🃏</div><b>캐릭터 전용 기술</b><p>선택한 인물의 고유 기술 카드 한 장을 시작 덱에 추가.</p></div><div class="feature"><div class="ic">✦</div><b>인물 소환</b><p>전투 보상으로 운명 티켓을 모아 다른 인물을 영입.</p></div><div class="feature"><div class="ic">🏆</div><b>영입 도감</b><p>영입한 인물은 계정에 저장되어 다음 모험에서도 사용 가능.</p></div></div><p class="footer-note">비공식 팬메이드 게임 · 진행 상황과 영입 인물은 이 브라우저에 저장됨</p>';
 }
 function deckModalHTML(){
  let order=S.deck.slice().sort((a,b)=>{const x=["공격","스킬","파워"].indexOf(getCard(a).type),y=["공격","스킬","파워"].indexOf(getCard(b).type);return x-y||getCard(a).name.localeCompare(getCard(b).name,"ko")||String(a).localeCompare(String(b))});
@@ -759,8 +872,8 @@ function renderUpgrade(remove){
  }).join("");
  return renderStats()+renderChapter()+'<section class="panel choice-panel"><div class="eyebrow">'+(remove?"DECK TRIM":"STAND FORGE · CARD UPGRADE")+'</div><h2>'+title+'</h2><p>'+(remove?"선택한 카드를 덱에서 영구히 제거한다.":"카드 사본마다 최대 3회까지 강화할 수 있다. 강화할 때마다 해당 카드의 효과가 조금씩 강해진다.")+'</p><div class="reward-grid">'+deckCards+'</div><div class="choice-actions"><button class="btn ghost" onclick="window.finishNode()">이번에는 건너뛰기</button></div></section>';
 }
-function render(){let app=$("app");if(!app)return;if(!CURRENT_USER){document.body.classList.add("auth-locked");app.innerHTML=renderAuth();return}document.body.classList.remove("auth-locked");let body="";switch(S.screen){case"title":body=renderTitle();break;case"codex":body=renderCodex();break;case"characterSelect":body=renderCharacterSelect();break;case"summon":body=renderSummon();break;case"map":body=renderMap();break;case"race":body=renderRace();break;case"battle":body=renderBattle();break;case"reward":body=renderReward();break;case"chapterClear":body=renderChapterClear();break;case"victory":body=renderVictory();break;case"defeat":body=renderDefeat();break;case"event":body=renderEvent();break;case"shop":body=renderShop();break;case"rest":body=renderRest();break;case"upgrade":body=renderUpgrade(false);break;case"remove":body=renderUpgrade(true);break;default:body=renderTitle()}app.innerHTML='<div class="account-bar"><span class="account-pill">로그인 계정 · '+esc(CURRENT_USER.username)+'</span><button class="mini-btn" onclick="window.logoutAccount()">로그아웃</button></div>'+body;save();if(S.screen==="map"){const sc=$("mapScroll"),board=$("mapBoard"),cur=$("current-position");if(sc&&board&&cur)sc.scrollTop=Math.max(0,board.offsetTop+cur.offsetTop-sc.clientHeight/2)}}
-window.authRegister=authRegister;window.authLogin=authLogin;window.setAuthMode=setAuthMode;window.setDifficulty=setDifficulty;window.openCodex=openCodex;window.closeCodex=closeCodex;window.logoutAccount=logoutAccount;window.startRun=startRun;window.newRun=newRun;window.goTitle=goTitle;window.selectCharacter=selectCharacter;window.confirmCharacter=confirmCharacter;window.openSummon=openSummon;window.closeSummon=closeSummon;window.summonCharacters=summonCharacters;window.redeemCode=redeemCode;window.exchangeShards=exchangeShards;window.restartPart=restartPart;window.continueRun=continueRun;window.saveNow=()=>{save();showToast("진행 상황을 저장했어.")};window.openDeck=()=>{const el=$("deckModal");if(el){el.classList.add("open");el.setAttribute("aria-hidden","false")}};window.closeDeck=()=>{const el=$("deckModal");if(el){el.classList.remove("open");el.setAttribute("aria-hidden","true")}};window.deckBackdrop=e=>{if(e&&e.target&&e.target.id==="deckModal")window.closeDeck()};window.chooseNode=chooseNode;window.playCard=playCard;window.endTurn=endTurn;window.takeCard=takeCard;window.skipReward=skipReward;window.chapterContinue=chapterContinue;window.eventChoice=eventChoice;window.buyCard=buyCard;window.shopHeal=shopHeal;window.shopRemove=shopRemove;window.removeCard=removeCard;window.finishNode=finishNode;window.restHeal=restHeal;window.restUpgrade=restUpgrade;window.upgradeCard=upgradeCard;window.raceChoice=raceChoice;
+function render(){let app=$("app");if(!app)return;if(!CURRENT_USER){document.body.classList.add("auth-locked");app.innerHTML=renderAuth();return}document.body.classList.remove("auth-locked");let body="";switch(S.screen){case"title":body=renderTitle();break;case"codex":body=renderCodex();break;case"updates":body=renderUpdates();break;case"characterSelect":body=renderCharacterSelect();break;case"summon":body=renderSummon();break;case"map":body=renderMap();break;case"race":body=renderRace();break;case"battle":body=renderBattle();break;case"reward":body=renderReward();break;case"chapterClear":body=renderChapterClear();break;case"victory":body=renderVictory();break;case"defeat":body=renderDefeat();break;case"event":body=renderEvent();break;case"shop":body=renderShop();break;case"rest":body=renderRest();break;case"upgrade":body=renderUpgrade(false);break;case"remove":body=renderUpgrade(true);break;default:body=renderTitle()}app.innerHTML='<div class="account-bar"><span class="account-pill">로그인 계정 · '+esc(CURRENT_USER.username)+'</span><button class="mini-btn" onclick="window.openBgmSettings()">♪ BGM 설정</button><button class="mini-btn" onclick="window.openUpdates()">업데이트 로그</button><button class="mini-btn" onclick="window.logoutAccount()">로그아웃</button></div>'+body+(BGM_SETTINGS_OPEN?renderBgmSettings():"");if(S.screen!=="updates")save();if(S.screen==="map"){const sc=$("mapScroll"),board=$("mapBoard"),cur=$("current-position");if(sc&&board&&cur)sc.scrollTop=Math.max(0,board.offsetTop+cur.offsetTop-sc.clientHeight/2)}}
+window.openBgmSettings=openBgmSettings;window.closeBgmSettings=closeBgmSettings;window.toggleBgm=toggleBgm;window.chooseBgmTrack=chooseBgmTrack;window.setBgmVolume=setBgmVolume;window.openUpdates=openUpdates;window.closeUpdates=closeUpdates;window.authRegister=authRegister;window.authLogin=authLogin;window.setAuthMode=setAuthMode;window.setDifficulty=setDifficulty;window.openCodex=openCodex;window.closeCodex=closeCodex;window.logoutAccount=logoutAccount;window.startRun=startRun;window.newRun=newRun;window.goTitle=goTitle;window.selectCharacter=selectCharacter;window.confirmCharacter=confirmCharacter;window.openSummon=openSummon;window.closeSummon=closeSummon;window.summonCharacters=summonCharacters;window.redeemCode=redeemCode;window.exchangeShards=exchangeShards;window.restartPart=restartPart;window.continueRun=continueRun;window.saveNow=()=>{save();showToast("진행 상황을 저장했어.")};window.openDeck=()=>{const el=$("deckModal");if(el){el.classList.add("open");el.setAttribute("aria-hidden","false")}};window.closeDeck=()=>{const el=$("deckModal");if(el){el.classList.remove("open");el.setAttribute("aria-hidden","true")}};window.deckBackdrop=e=>{if(e&&e.target&&e.target.id==="deckModal")window.closeDeck()};window.chooseNode=chooseNode;window.playCard=playCard;window.endTurn=endTurn;window.takeCard=takeCard;window.skipReward=skipReward;window.chapterContinue=chapterContinue;window.eventChoice=eventChoice;window.buyCard=buyCard;window.shopHeal=shopHeal;window.shopRemove=shopRemove;window.removeCard=removeCard;window.finishNode=finishNode;window.restHeal=restHeal;window.restUpgrade=restUpgrade;window.upgradeCard=upgradeCard;window.raceChoice=raceChoice;
 render();
 })();
 </script>
