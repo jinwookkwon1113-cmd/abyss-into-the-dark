@@ -202,12 +202,12 @@ function grantRecruitTickets(amount){
 }
 function selectCharacter(id){
  const c=getCharacter(id);
- if(c.part!==S.chapter||!META.unlocked.includes(id))return;
+ if(!c||!META.unlocked.includes(id))return;
  S.selectedCharacter=id;render();
 }
 function confirmCharacter(){
  const c=getCharacter(S.selectedCharacter);
- if(c.part!==S.chapter||!META.unlocked.includes(c.id))return;
+ if(!c||!META.unlocked.includes(c.id))return;
  S.deck.push(newCardRef(c.skill));S.characterSkillGranted=true;
  if(S.chapter===4){S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};S.spinMastery=0}
  initializeMap();enterMap();
@@ -262,7 +262,7 @@ function migrateCardInstances(){
 const save=()=>{try{if(["title","characterSelect","chapterClear","victory","defeat"].includes(S.screen)||(S.screen==="summon"&&S.returnScreen==="title"))return;localStorage.setItem("standChronicleSave",JSON.stringify(S))}catch(e){}};
 function enterMap(){S.screen="map";render()}
 function newRun(){if(S.screen!=="title"&&!confirm("현재 진행 상황을 종료하고 부 선택 화면으로 돌아갈까?"))return;S=fresh();render()}
-function continueRun(){try{const raw=localStorage.getItem("standChronicleSave");if(!raw){alert("저장된 모험이 없어.");return}S=Object.assign(fresh(),JSON.parse(raw));migrateCardInstances();if(!S.selectedCharacter||getCharacter(S.selectedCharacter).part!==S.chapter)S.selectedCharacter=STARTER_CHARACTERS[clamp(S.chapter,0,4)];if(!S.characterSkillGranted){const starter=getCharacter(S.selectedCharacter);if(!S.deck.some(ref=>baseCardId(ref)===starter.skill))S.deck.push(newCardRef(starter.skill));S.characterSkillGranted=true}if(S.chapter===4&&!S.horse)S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};if(S.spinMastery==null)S.spinMastery=0;if(S.mapVersion!==4||!Array.isArray(S.mapNodes)||S.mapNodes.length<38){initializeMap();S.screen="map";S.enemy=null;S.activeNode=null;S.hand=[];S.draw=[];S.discard=[];S.exhaust=[];S.rewardCards=[]}render()}catch(e){alert("저장 데이터를 불러오지 못했어.")}}
+function continueRun(){try{const raw=localStorage.getItem("standChronicleSave");if(!raw){alert("저장된 모험이 없어.");return}S=Object.assign(fresh(),JSON.parse(raw));migrateCardInstances();if(!S.selectedCharacter||!META.unlocked.includes(S.selectedCharacter))S.selectedCharacter=STARTER_CHARACTERS[clamp(S.chapter,0,4)];if(!S.characterSkillGranted){const starter=getCharacter(S.selectedCharacter);if(!S.deck.some(ref=>baseCardId(ref)===starter.skill))S.deck.push(newCardRef(starter.skill));S.characterSkillGranted=true}if(S.chapter===4&&!S.horse)S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};if(S.spinMastery==null)S.spinMastery=0;if(S.mapVersion!==4||!Array.isArray(S.mapNodes)||S.mapNodes.length<38){initializeMap();S.screen="map";S.enemy=null;S.activeNode=null;S.hand=[];S.draw=[];S.discard=[];S.exhaust=[];S.rewardCards=[]}render()}catch(e){alert("저장 데이터를 불러오지 못했어.")}}
 function startRun(partIndex){if(S.screen!=="title"&&S.screen!=="victory"&&S.screen!=="defeat"&&S.screen!=="chapterClear"&&!confirm("현재 진행 상황을 종료하고 새 부를 시작할까?"))return;S=fresh();S.chapter=clamp(Number(partIndex)||0,0,chapters.length-1);S.selectedCharacter=STARTER_CHARACTERS[S.chapter];S.screen="characterSelect";render()}
 function seededMapRandom(seed){
  let a=seed>>>0;
@@ -399,14 +399,14 @@ function relicHTML(){return S.relics.map(id=>{let r=RELICS.find(x=>x.id===id);re
 function statusHTML(){let p=S.player||{},e=S.enemy||{};let a=[];if(p.strength)a.push('<span class="tag good">힘 '+p.strength+'</span>');if(p.weak)a.push('<span class="tag bad">약화 '+p.weak+'</span>');if(p.vulnerable)a.push('<span class="tag bad">취약 '+p.vulnerable+'</span>');if(p.thorns)a.push('<span class="tag good">반격 '+p.thorns+'</span>');if(p.thread)a.push('<span class="tag good">실 매듭 '+p.thread+'/3</span>');if(p.spin)a.push('<span class="tag good">회전 '+p.spin+'/3</span>');if(e.weak)a.push('<span class="tag bad">적 약화 '+e.weak+'</span>');if(e.vulnerable)a.push('<span class="tag bad">적 취약 '+e.vulnerable+'</span>');if(e.poison)a.push('<span class="tag good">독 '+e.poison+'</span>');return a.join("")}
 function rarityLabel(r){return r===5?"5성":r===4?"4성":r===3?"3성":"기본"}
 function renderCharacterSelect(){
- const chapter=chapters[S.chapter],owned=CHARACTERS.filter(c=>c.part===S.chapter&&META.unlocked.includes(c.id));
- const candidates=CHARACTERS.filter(c=>c.part===S.chapter);
+ const chapter=chapters[S.chapter],owned=CHARACTERS.filter(c=>META.unlocked.includes(c.id));
+ const candidates=CHARACTERS;
  const cards=candidates.map(c=>{
   const unlocked=META.unlocked.includes(c.id),selected=S.selectedCharacter===c.id;
-  return '<button class="character-choice '+(selected?'selected':'')+(unlocked?'':' locked')+'" '+(unlocked?'onclick="window.selectCharacter(\''+c.id+'\')"':'disabled')+'><span class="character-rarity">'+(c.starter?'기본':rarityLabel(c.rarity))+'</span><strong>'+esc(c.name)+'</strong><span>'+esc(c.stand)+'</span><small>전용 기술 · '+esc(c.skillName)+'</small><em>'+(unlocked?(selected?'선택 중':'선택 가능'):'뽑기에서 영입')+'</em></button>';
+  return '<button class="character-choice '+(selected?'selected':'')+(unlocked?'':' locked')+'" '+(unlocked?'onclick="window.selectCharacter(\''+c.id+'\')"':'disabled')+'><span class="character-rarity">'+(c.starter?'기본 주인공':rarityLabel(c.rarity))+' · '+chapters[c.part].part+'</span><strong>'+esc(c.name)+'</strong><span>'+esc(c.stand)+'</span><small>전용 기술 · '+esc(c.skillName)+'</small><em>'+(unlocked?(selected?'선택 중':'선택 가능'):'뽑기에서 영입')+'</em></button>';
  }).join("");
  const selected=getCharacter(S.selectedCharacter);
- return '<div class="section-head"><div><div class="eyebrow">'+chapter.part+' · CHARACTER SELECT</div><h2>이번 여정의 주인공</h2><div class="muted small">영입한 캐릭터 중 한 명을 선택한다. 선택한 캐릭터는 전용 기술 카드 1장을 시작 덱에 가져온다.</div></div><div class="map-progress">영입 '+owned.length+' / '+candidates.length+'</div></div><section class="panel choice-panel"><div class="character-grid">'+cards+'</div><div class="character-selected"><div><b>'+esc(selected.name)+'</b><div class="muted small">'+esc(selected.stand)+' · 시작 전용 기술: '+esc(selected.skillName)+'</div></div><button class="btn primary" onclick="window.confirmCharacter()">이 캐릭터로 여정 시작</button></div><div class="choice-actions"><button class="btn" onclick="window.openSummon()">다른 캐릭터 뽑기 · 티켓 '+META.tickets+'장</button><button class="btn ghost" onclick="window.goTitle()">부 선택 화면으로</button></div></section>';
+ return '<div class="section-head"><div><div class="eyebrow">'+chapter.part+' · CHARACTER SELECT</div><h2>이번 여정의 주인공</h2><div class="muted small">출신 부와 관계없이 영입한 모든 인물을 선택할 수 있다. 선택한 인물의 전용 기술 카드 1장이 시작 덱에 추가된다.</div></div><div class="map-progress">영입 '+owned.length+' / '+CHARACTERS.length+'</div></div><section class="panel choice-panel"><div class="character-grid">'+cards+'</div><div class="character-selected"><div><b>'+esc(selected.name)+'</b><div class="muted small">'+esc(selected.stand)+' · 시작 전용 기술: '+esc(selected.skillName)+'</div></div><button class="btn primary" onclick="window.confirmCharacter()">이 캐릭터로 여정 시작</button></div><div class="choice-actions"><button class="btn" onclick="window.openSummon()">다른 캐릭터 뽑기 · 티켓 '+META.tickets+'장</button><button class="btn ghost" onclick="window.goTitle()">부 선택 화면으로</button></div></section>';
 }
 function renderSummon(){
  const latest=(S.lastSummons||[]).map(result=>{
