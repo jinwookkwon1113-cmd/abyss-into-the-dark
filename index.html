@@ -422,12 +422,12 @@ function redeemCode(){
  const input=$("redeemCodeInput"),message=$("redeemCodeMessage");
  const code=String(input?.value||"").trim().toUpperCase();
  if(!code){if(message)message.textContent="코드를 입력해라.";return}
- if(code!=="DIO777"){if(message)message.textContent="유효하지 않은 코드다.";return}
+ if(code!=="JOJO777"){if(message)message.textContent="유효하지 않은 코드다.";return}
  if(!Array.isArray(META.redeemedCodes))META.redeemedCodes=[];
  if(META.redeemedCodes.includes(code)){if(message)message.textContent="이미 사용한 코드다.";return}
  META.redeemedCodes.push(code);META.tickets+=50;saveMeta();
  if(message)message.textContent="코드 보상 지급 완료! 운명 티켓 50장을 획득했다.";
- say("시크릿 코드 DIO777 보상: 운명 티켓 50장!");
+ say("시크릿 코드 JOJO777 보상: 운명 티켓 50장!");
  render();
 }
 function exchangeShards(){
