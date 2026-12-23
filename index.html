@@ -130,7 +130,7 @@ const RELICS=[
  {id:"heart",name:"황금 심장",desc:"최대 체력 8 증가, 체력 8 회복.",icon:"💛"},
  {id:"coin",name:"운명의 동전",desc:"전투 승리 보상이 8골드 증가한다.",icon:"🪙"}
 ];
-const fresh=()=>({screen:"title",chapter:0,progress:0,mapVersion:3,cardSchema:2,nextCardUid:10,mapNodes:[],mapEdges:[],mapRow:0,lastNode:"start",activeNode:null,route:["start"],hp:72,maxHp:72,gold:55,deck:["strike@1","strike@2","strike@3","strike@4","guard@5","guard@6","guard@7","guard@8","barrage@9","mend@10"],relics:[],upgrades:{},wins:0,turn:1,energy:3,block:0,hand:[],draw:[],discard:[],exhaust:[],enemy:null,player:{strength:0,weak:0,vulnerable:0,thorns:0,spin:0,thread:0},horse:null,spinMastery:0,log:[],mapChoices:[],rewardCards:[],shopCards:[],event:null,stageKind:"battle",bossFight:false,runSeed:Math.floor(Math.random()*900000+100000)});
+const fresh=()=>({screen:"title",chapter:0,progress:0,mapVersion:4,cardSchema:2,nextCardUid:10,mapNodes:[],mapEdges:[],mapRow:0,lastNode:"start",activeNode:null,route:["start"],hp:72,maxHp:72,gold:55,deck:["strike@1","strike@2","strike@3","strike@4","guard@5","guard@6","guard@7","guard@8","barrage@9","mend@10"],relics:[],upgrades:{},wins:0,turn:1,energy:3,block:0,hand:[],draw:[],discard:[],exhaust:[],enemy:null,player:{strength:0,weak:0,vulnerable:0,thorns:0,spin:0,thread:0},horse:null,spinMastery:0,log:[],mapChoices:[],rewardCards:[],shopCards:[],event:null,stageKind:"battle",bossFight:false,runSeed:Math.floor(Math.random()*900000+100000)});
 let S=fresh();
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -156,7 +156,7 @@ function migrateCardInstances(){
 const save=()=>{try{if(!["title","chapterClear","victory","defeat"].includes(S.screen))localStorage.setItem("standChronicleSave",JSON.stringify(S))}catch(e){}};
 function enterMap(){S.screen="map";render()}
 function newRun(){if(S.screen!=="title"&&!confirm("현재 진행 상황을 종료하고 부 선택 화면으로 돌아갈까?"))return;S=fresh();render()}
-function continueRun(){try{const raw=localStorage.getItem("standChronicleSave");if(!raw){alert("저장된 모험이 없어.");return}S=Object.assign(fresh(),JSON.parse(raw));migrateCardInstances();if(S.chapter===4&&!S.horse)S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};if(S.spinMastery==null)S.spinMastery=0;if(S.mapVersion!==3||!Array.isArray(S.mapNodes)||S.mapNodes.length<38)initializeMap();render()}catch(e){alert("저장 데이터를 불러오지 못했어.")}}
+function continueRun(){try{const raw=localStorage.getItem("standChronicleSave");if(!raw){alert("저장된 모험이 없어.");return}S=Object.assign(fresh(),JSON.parse(raw));migrateCardInstances();if(S.chapter===4&&!S.horse)S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};if(S.spinMastery==null)S.spinMastery=0;if(S.mapVersion!==4||!Array.isArray(S.mapNodes)||S.mapNodes.length<38){initializeMap();S.screen="map";S.enemy=null;S.activeNode=null;S.hand=[];S.draw=[];S.discard=[];S.exhaust=[];S.rewardCards=[]}render()}catch(e){alert("저장 데이터를 불러오지 못했어.")}}
 function startRun(partIndex){if(S.screen!=="title"&&S.screen!=="victory"&&S.screen!=="defeat"&&S.screen!=="chapterClear"&&!confirm("현재 진행 상황을 종료하고 새 부를 시작할까?"))return;S=fresh();S.chapter=clamp(Number(partIndex)||0,0,chapters.length-1);if(S.chapter===4){S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};S.spinMastery=0}initializeMap();enterMap()}
 function seededMapRandom(seed){
  let a=seed>>>0;
@@ -186,7 +186,7 @@ function initializeMap(){
   next.forEach(to=>{if(!S.mapEdges.some(e=>e.to===to.id)){const nearest=prev.slice().sort((x,y)=>Math.abs(x.x-to.x)-Math.abs(y.x-to.x))[0];addEdge(nearest.id,to.id)}});
  }
  rows[floors].forEach(n=>addEdge(n.id,"boss"));
- S.mapVersion=3;S.mapRow=0;S.lastNode="start";S.activeNode=null;S.route=["start"];S.progress=0;
+ S.mapVersion=4;S.mapRow=0;S.lastNode="start";S.activeNode=null;S.route=["start"];S.progress=0;
 }
 function availableNodeIds(){return S.mapEdges.filter(e=>e.from===S.lastNode).map(e=>e.to)}
 
@@ -265,7 +265,7 @@ function openShop(){S.shopCards=[randomCard(),randomCard(),randomCard()];S.scree
 function buyCard(i){let id=S.shopCards[i];if(!id||S.gold<35)return;S.gold-=35;S.deck.push(newCardRef(id));S.shopCards[i]=null;render()}
 function shopHeal(){if(S.gold>=25&&S.hp<S.maxHp){S.gold-=25;heal(15);render()}}
 function shopRemove(){if(S.gold>=50&&S.deck.length>5){S.gold-=50;S.screen="remove";render()}}
-function removeCard(i){if(S.deck.length<=5)return;S.deck.splice(i,1);finishNode()}
+function removeCard(i){if(S.deck.length<=5)return;const ref=S.deck[i];delete S.upgrades[ref];S.deck.splice(i,1);finishNode()}
 function restHeal(){heal(18);finishNode()}
 function restUpgrade(){S.screen="upgrade";render()}
 function upgradeCard(i){let ref=S.deck[i];if(!ref||S.upgrades[ref])return;S.upgrades[ref]=1;finishNode()}
