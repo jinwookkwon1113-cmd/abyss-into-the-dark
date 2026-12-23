@@ -438,7 +438,7 @@ function playCard(index){
  case"zipper":hitEnemy(v);if(S.screen==="battle")drawCards(1);say("지퍼를 열어 공격 후 카드를 1장 뽑았다.");break;
  case"tusk":hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+1+level);ref=progressTusk(ref);break;case"tusk2":if(S.enemy&&S.enemy.hp>0)S.enemy.weak=Math.max(S.enemy.weak||0,1+level);hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+1+level);ref=progressTusk(ref);break;case"tusk3":if(S.enemy&&S.enemy.hp>0)S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,1+level);hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+2+level);ref=progressTusk(ref);break;case"tusk4":if(S.enemy&&S.enemy.hp>0){S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,2+level);S.enemy.weak=Math.max(S.enemy.weak||0,2+level)}hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+3);break;
  }
- if(S.screen==="battle"){S.discard.push(ref);render()}
+ if(S.screen==="battle"){S.discard.push(ref);render()}else{save()}
 }
 function endTurn(){if(S.screen!=="battle")return;S.discard.push(...S.hand);S.hand=[];let e=S.enemy;if(e.poison>0){let p=e.poison;e.hp=Math.max(0,e.hp-p);e.poison=Math.max(0,e.poison-2);say("독 피해 "+p+".");if(e.hp<=0){winBattle();return}}
 if(e.hp<=0){winBattle();return}
