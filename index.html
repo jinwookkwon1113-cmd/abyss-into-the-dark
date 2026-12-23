@@ -932,7 +932,7 @@ function migrateCardInstances(){
 const save=()=>{try{if(["title","characterSelect","chapterClear","victory","defeat"].includes(S.screen)||(S.screen==="summon"&&S.returnScreen==="title"))return;localStorage.setItem(accountSaveKey(),JSON.stringify(S))}catch(e){}};
 function enterMap(){S.screen="map";render()}
 function newRun(){if(S.screen!=="title"&&!confirm("현재 진행 상황을 종료하고 부 선택 화면으로 돌아갈까?"))return;S=fresh();render()}
-function continueRun(){try{const raw=localStorage.getItem(accountSaveKey());if(!raw){alert("저장된 모험이 없어.");return}S=Object.assign(fresh(),JSON.parse(raw));migrateCardInstances();if(!S.selectedCharacter||!META.unlocked.includes(S.selectedCharacter))S.selectedCharacter=STARTER_CHARACTERS[clamp(S.chapter,0,STARTER_CHARACTERS.length-1)];if(!S.characterSkillGranted){const starter=getCharacter(S.selectedCharacter);if(!S.deck.some(ref=>baseCardId(ref)===starter.skill))S.deck.push(newCardRef(starter.skill));S.characterSkillGranted=true}if(S.chapter===4&&!S.horse)S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};if(S.spinMastery==null)S.spinMastery=0;if(S.balanceVersion!==2){const oldMax=S.maxHp||72;S.maxHp=Math.max(oldMax,90);S.hp=Math.min(S.maxHp,(S.hp||oldMax)+(S.maxHp-oldMax));S.earlyRescueCharges=2;S.balanceVersion=2}if(S.earlyRescueCharges==null)S.earlyRescueCharges=2;if(S.tuskAct==null)S.tuskAct=1;if(S.tuskUses==null)S.tuskUses=0;if(S.echoAct==null)S.echoAct=1;if(S.echoUses==null)S.echoUses=0;if(S.pucciAct==null)S.pucciAct=1;if(S.pucciUses==null)S.pucciUses=0;if(S.kiraAct==null)S.kiraAct=1;if(S.kiraUses==null)S.kiraUses=0;if(S.difficulty==null)S.difficulty=0;if(S.arrowFound==null)S.arrowFound=false;if(S.requiemAwakened==null)S.requiemAwakened=false;if(S.secretEventSeen==null)S.secretEventSeen=false;if(S.hiddenBossDefeated==null)S.hiddenBossDefeated=false;if(S.mapVersion!==5||!Array.isArray(S.mapNodes)||S.mapNodes.length<74){initializeMap();S.screen="map";S.enemy=null;S.activeNode=null;S.hand=[];S.draw=[];S.discard=[];S.exhaust=[];S.rewardCards=[]}render()}catch(e){alert("저장 데이터를 불러오지 못했어.")}}
+function continueRun(){try{const raw=localStorage.getItem(accountSaveKey());if(!raw){alert("저장된 모험이 없어.");return}S=Object.assign(fresh(),JSON.parse(raw));migrateCardInstances();if(!S.selectedCharacter||!META.unlocked.includes(S.selectedCharacter))S.selectedCharacter=STARTER_CHARACTERS[clamp(S.chapter,0,STARTER_CHARACTERS.length-1)];if(!S.characterSkillGranted){const starter=getCharacter(S.selectedCharacter);if(!S.deck.some(ref=>baseCardId(ref)===starter.skill))S.deck.push(newCardRef(starter.skill));S.characterSkillGranted=true}if(S.chapter===4&&!S.horse)S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};if(S.spinMastery==null)S.spinMastery=0;if(S.balanceVersion!==2){const oldMax=S.maxHp||72;S.maxHp=Math.max(oldMax,90);S.hp=Math.min(S.maxHp,(S.hp||oldMax)+(S.maxHp-oldMax));S.earlyRescueCharges=2;S.balanceVersion=2}if(S.earlyRescueCharges==null)S.earlyRescueCharges=2;if(S.tuskAct==null)S.tuskAct=1;if(S.tuskUses==null)S.tuskUses=0;if(S.echoAct==null)S.echoAct=1;if(S.echoUses==null)S.echoUses=0;if(S.pucciAct==null)S.pucciAct=1;if(S.pucciUses==null)S.pucciUses=0;if(S.kiraAct==null)S.kiraAct=1;if(S.kiraUses==null)S.kiraUses=0;if(S.difficulty==null)S.difficulty=0;if(S.arrowFound==null)S.arrowFound=false;if(S.requiemAwakened==null)S.requiemAwakened=false;if(S.secretEventSeen==null)S.secretEventSeen=false;if(S.hiddenBossDefeated==null)S.hiddenBossDefeated=false;upgradeRouteMap();if(S.mapVersion!==6||!Array.isArray(S.mapNodes)||S.mapNodes.length<74){initializeMap();S.screen="map";S.enemy=null;S.activeNode=null;S.hand=[];S.draw=[];S.discard=[];S.exhaust=[];S.rewardCards=[]}render()}catch(e){alert("저장 데이터를 불러오지 못했어.")}}
 function startRun(partIndex){if(S.screen!=="title"&&S.screen!=="victory"&&S.screen!=="defeat"&&S.screen!=="chapterClear"&&!confirm("현재 진행 상황을 종료하고 새 부를 시작할까?"))return;S=fresh();S.chapter=clamp(Number(partIndex)||0,0,chapters.length-1);S.difficulty=META.difficultySelected||0;S.selectedCharacter=STARTER_CHARACTERS[S.chapter];S.screen="characterSelect";render()}
 function seededMapRandom(seed){
  let a=seed>>>0;
@@ -950,6 +950,7 @@ function initializeMap(){
   if(types.filter(t=>t==="elite").length>1){let kept=false;types=types.map(t=>{if(t!=="elite")return t;if(!kept){kept=true;return t}return "battle"})}
   if(!types.includes("battle"))types[Math.floor(rnd()*4)]="battle";
   if(S.chapter===4&&[4,8,12,16].includes(r)){const raceIndex=Math.floor(rnd()*4);types[raceIndex]="race";if(!types.includes("battle"))types[(raceIndex+1)%4]="battle";}
+  if(r===6)types[1]="hiddenRouteA";if(r===13)types[2]="hiddenRouteB";if(!types.includes("battle"))types[3]="battle";
   rows[r]=[];
   for(let c=0;c<4;c++){const type=types[c],node={id:"r"+r+"c"+c,row:r,col:c,x:positions[c],type,name:nodeInfo[type][0]};S.mapNodes.push(node);rows[r].push(node)}
  }
@@ -969,8 +970,9 @@ function initializeMap(){
   next.forEach(to=>{if(!S.mapEdges.some(e=>e.to===to.id)){const nearest=prev.slice().sort((x,y)=>Math.abs(x.x-to.x)-Math.abs(y.x-to.x))[0];addEdge(nearest.id,to.id)}});
  }
  rows[floors].forEach(n=>addEdge(n.id,"boss"));
- S.mapVersion=5;S.mapRow=0;S.lastNode="start";S.activeNode=null;S.route=["start"];S.progress=0;
+ S.mapVersion=6;S.mapRow=0;S.lastNode="start";S.activeNode=null;S.route=["start"];S.progress=0;
 }
+function upgradeRouteMap(){if((S.mapVersion||0)>=6)return;[6,13].forEach((row,i)=>{if(row<=S.mapRow)return;const node=(S.mapNodes||[]).find(n=>n.row===row);if(node){node.type=i===0?"hiddenRouteA":"hiddenRouteB";node.name=nodeInfo[node.type][0]}});S.mapVersion=6}
 function availableNodeIds(){return S.mapEdges.filter(e=>e.from===S.lastNode).map(e=>e.to)}
 
 function addGold(n){S.gold=Math.max(0,S.gold+n)}
@@ -1155,6 +1157,8 @@ function chooseNode(nodeId){
  S.activeNode=node;
  const type=node.type;
  if(type==="battle"||type==="elite"||type==="boss"){startBattle(type);return}
+ if(type==="hiddenRouteA"){recordCodex("hidden_route_diego",false);startBattle("hiddenBossA");return}
+ if(type==="hiddenRouteB"){recordCodex("hidden_route_valentine",false);startBattle("hiddenBossB");return}
  if(type==="event"){openEvent();return}
  if(type==="shop"){openShop();return}
  if(type==="rest"){S.screen="rest";render();return}
@@ -1488,7 +1492,7 @@ let toastTimer=null;
 function showToast(message){const el=$("uiToast");if(!el){alert(message);return}el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1900)}
 function renderStats(){return '<div class="stats"><div class="stat"><label>체력</label><strong>'+S.hp+' / '+S.maxHp+'</strong></div><div class="stat"><label>골드</label><strong>◈ '+S.gold+'</strong></div><div class="stat"><label>덱</label><strong>'+S.deck.length+' 장</strong></div><div class="stat"><label>전투 승리</label><strong>'+S.wins+'</strong></div></div>'+(S.chapter===4&&S.horse?'<div class="map-progress" style="margin-bottom:12px">말 '+S.horse.stamina+'/'+S.horse.maxStamina+' · 스핀 숙련 '+(S.spinMastery||0)+'/3</div>':'')+'<div class="quick-tools"><button class="btn" onclick="window.openDeck()">내 덱 보기 · '+S.deck.length+'장</button><button class="btn ghost" onclick="window.saveNow()">지금 저장</button><span class="quick-note">운명 티켓 '+META.tickets+'장 · 진행 상황 자동 저장</span></div>'+deckModalHTML()+'<div class="ui-toast" id="uiToast" role="status" aria-live="polite"></div>'}
 function renderChapter(){let c=chapters[S.chapter],hero=S.selectedCharacter?getCharacter(S.selectedCharacter):null;return '<div class="chapter-banner"><div><div class="eyebrow">'+c.part+' · CHAPTER '+(S.chapter+1)+'</div><h2>'+c.title+'</h2><p>'+c.place+(hero?' · 선택 캐릭터 '+hero.name+' / '+hero.stand:'')+(S.chapter===4&&S.horse?' · 동행자 '+c.partner+' · 경주마 '+S.horse.name+' · 컨디션 '+S.horse.stamina+'/'+S.horse.maxStamina:'')+'</p><div class="relic-row">'+relicHTML()+'</div></div><div class="chapter-num">0'+(S.chapter+1)+'</div></div>'}
-const nodeInfo={start:["출발","여정이 시작되는 지점."],battle:["일반 전투","승리하면 골드와 카드 보상을 얻는다."],elite:["엘리트","강적이지만 유물을 얻을 수 있다."],event:["이벤트","예상치 못한 사건과 선택."],shop:["상점","골드로 카드 구매와 회복."],rest:["휴식","체력을 회복하거나 카드를 강화."],upgrade:["강화","카드 한 장을 개별 강화한다."],race:["레이스 체크포인트","말의 컨디션과 철구 회전 숙련도를 관리한다."],boss:["최종 보스","이 부의 마지막 결전."]};
+const nodeInfo={start:["출발","여정이 시작되는 지점."],battle:["일반 전투","승리하면 골드와 카드 보상을 얻는다."],elite:["엘리트","강적이지만 유물을 얻을 수 있다."],event:["이벤트","예상치 못한 사건과 선택."],shop:["상점","골드로 카드 구매와 회복."],rest:["휴식","체력을 회복하거나 카드를 강화."],upgrade:["강화","카드 한 장을 개별 강화한다."],race:["레이스 체크포인트","말의 컨디션과 철구 회전 숙련도를 관리한다."],hiddenRouteA:["비밀 루트 · 평행세계","평행세계의 강적에게 도전한다."],hiddenRouteB:["비밀 루트 · 러브 트레인","차원의 장벽 너머에 숨은 보스가 기다린다."],boss:["최종 보스","이 부의 마지막 결전."]};
 const sigilFrame='<path class="frame" d="M32 3 53 15v25L32 61 11 40V15Z"/><path class="ornament" d="M32 7 49 17v21L32 57 15 38V17Z"/><path class="ornament" d="M32 1v5M32 58v5M8 28h5M51 28h5"/><circle class="ornament" cx="32" cy="32" r="24"/><circle class="gem" cx="32" cy="7" r="1.4"/><circle class="gem" cx="32" cy="57" r="1.4"/>';
 const mapGlyphs={
  start:'<path class="core" d="M32 12 37 27 52 32 37 37 32 52 27 37 12 32 27 27Z"/><path d="M32 17 34 30 47 32 34 34 32 47 30 34 17 32 30 30Z"/><path class="ornament" d="M17 17 23 23M47 17 41 23M17 47 23 41M47 47 41 41"/><circle class="gem" cx="32" cy="32" r="3"/>',
@@ -1501,7 +1505,7 @@ const mapGlyphs={
  race:'<path class="core" d="M12 39q7-19 20-19t20 19L32 52Z"/><path d="M18 36q14-12 28 0M22 42q10-8 20 0"/><path class="ornament" d="M32 7v11M24 12l8-6 8 6M13 27l7-4M51 27l-7-4"/><circle class="gem" cx="32" cy="34" r="3"/>',
  boss:'<path class="core" d="M13 42q-2-24 19-31 21 7 19 31L32 53Z"/><path d="M20 34q12-17 24 0-12 14-24 0Z"/><circle class="gem" cx="32" cy="34" r="5"/><path class="ornament" d="M32 11V5M18 16l-5-5M46 16l5-5M32 47v7M24 43l8 4 8-4"/>'
 };
-function glyphHTML(type){return '<svg class="sigil" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+sigilFrame+(mapGlyphs[type]||mapGlyphs.start)+'</svg>'}
+function glyphHTML(type){const key=type==="hiddenRouteA"?"elite":type==="hiddenRouteB"?"boss":type;return '<svg class="sigil" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+sigilFrame+(mapGlyphs[key]||mapGlyphs.start)+'</svg>'}
 function mapXY(n){return{x:Number.isFinite(n.x)?n.x:(n.row===0||n.type==="boss"?450:[180,360,540,720][n.col]),y:1810-n.row*90}}
 function renderMap(){
  let c=chapters[S.chapter],available=new Set(availableNodeIds()),visited=new Set(S.route||["start"]),nodes=S.mapNodes||[];
@@ -1513,11 +1517,11 @@ function renderMap(){
  let points=nodes.map(n=>{
   let p=mapXY(n),ready=available.has(n.id),done=visited.has(n.id),info=nodeInfo[n.type],current=n.id===S.lastNode;
   let cls=done?"visited":ready?"available":"locked";
-  if(n.type==="elite")cls+=" elite";if(n.type==="rest")cls+=" rest";if(n.type==="upgrade")cls+=" upgrade";if(n.type==="race")cls+=" race";if(n.type==="boss")cls+=" boss";if(current)cls+=" current";
+  if(n.type==="elite")cls+=" elite";if(n.type==="rest")cls+=" rest";if(n.type==="upgrade")cls+=" upgrade";if(n.type==="race")cls+=" race";if(n.type==="boss")cls+=" boss";if(n.type==="hiddenRouteA"||n.type==="hiddenRouteB")cls+=" hidden-route";if(current)cls+=" current";
   let label=current&&n.type!=="start"?"현재 위치":info[0];
   return '<button '+(current?'id="current-position" ':'')+'class="map-point '+cls+'" style="left:'+(p.x/900*100)+'%;top:'+(p.y/1900*100)+'%" '+(ready?'onclick="window.chooseNode(\''+n.id+'\')"':'disabled')+' aria-label="'+esc(info[0]+". "+info[1])+'" title="'+esc(info[1])+'">'+glyphHTML(n.type)+'<b>'+label+'</b></button>';
  }).join("");
- const legend=[["battle","일반 전투"],["elite","엘리트"],["event","이벤트"],["shop","상점"],["rest","휴식"],["upgrade","강화"],["boss","보스"]];
+ const legend=[["battle","일반 전투"],["elite","엘리트"],["event","이벤트"],["shop","상점"],["rest","휴식"],["upgrade","강화"],["hiddenRouteA","비밀 루트 I"],["hiddenRouteB","비밀 루트 II"],["boss","보스"]];
  if(S.chapter===4)legend.splice(6,0,["race","레이스 체크포인트"]);
  const legendHTML=legend.map(([type,label])=>'<span class="legend-item">'+glyphHTML(type)+'<b>'+label+'</b></span>').join("");
  const progress=S.mapRow>=18?"최종 보스 앞":"진행 "+S.mapRow+" / 18";
