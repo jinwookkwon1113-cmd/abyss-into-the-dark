@@ -130,6 +130,76 @@ const RELICS=[
  {id:"heart",name:"황금 심장",desc:"최대 체력 8 증가, 체력 8 회복.",icon:"💛"},
  {id:"coin",name:"운명의 동전",desc:"전투 승리 보상이 8골드 증가한다.",icon:"🪙"}
 ];
+const STARTER_CHARACTERS=["jotaro","josuke","giorno","jolyne","johnny"];
+const CHARACTERS=[
+ {id:"jotaro",name:"쿠죠 죠타로",stand:"스타 플래티나",part:0,rarity:0,starter:true,skill:"starPlatinum",skillName:"스타 핑거"},
+ {id:"dio",name:"DIO",stand:"더 월드",part:0,rarity:5,skill:"theWorld",skillName:"더 월드"},
+ {id:"polnareff",name:"장 피에르 폴나레프",stand:"실버 채리엇",part:0,rarity:3,skill:"silverChariot",skillName:"실버 채리엇"},
+ {id:"kakyoin",name:"카쿄인 노리아키",stand:"하이에로펀트 그린",part:0,rarity:4,skill:"hierophant",skillName:"에메랄드 스플래시"},
+ {id:"josuke",name:"히가시카타 죠스케",stand:"크레이지 다이아몬드",part:1,rarity:0,starter:true,skill:"crazyDiamond",skillName:"도라아!"},
+ {id:"okuyasu",name:"니지무라 오쿠야스",stand:"더 핸드",part:1,rarity:3,skill:"theHand",skillName:"공간 삭제"},
+ {id:"rohan",name:"키시베 로한",stand:"헤븐즈 도어",part:1,rarity:4,skill:"heavensDoor",skillName:"헤븐즈 도어"},
+ {id:"giorno",name:"죠르노 죠바나",stand:"골드 익스피리언스",part:2,rarity:0,starter:true,skill:"goldExperience",skillName:"골드 익스피리언스"},
+ {id:"bruno",name:"브루노 부차라티",stand:"스티키 핑거즈",part:2,rarity:4,skill:"stickyFingers",skillName:"지퍼 기습"},
+ {id:"mista",name:"귀도 미스타",stand:"섹스 피스톨즈",part:2,rarity:3,skill:"sexPistols",skillName:"피스톨즈 연사"},
+ {id:"jolyne",name:"쿠죠 죠린",stand:"스톤 프리",part:3,rarity:0,starter:true,skill:"stoneFree",skillName:"스톤 프리"},
+ {id:"weather",name:"웨더 리포트",stand:"웨더 리포트",part:3,rarity:4,skill:"weatherReport",skillName:"기상 조작"},
+ {id:"ermes",name:"에르메스 코스텔로",stand:"키스",part:3,rarity:3,skill:"kiss",skillName:"스티커 분열"},
+ {id:"johnny",name:"죠니 죠스타",stand:"터스크",part:4,rarity:0,starter:true,skill:"tusk",skillName:"터스크 ACT 1"},
+ {id:"gyro",name:"자이로 체펠리",stand:"철구의 회전",part:4,rarity:4,skill:"gyroSpin",skillName:"황금장방형 스핀"},
+ {id:"diego",name:"디에고 브란도",stand:"스케어리 몬스터즈",part:4,rarity:5,skill:"scaryMonsters",skillName:"공룡화"}
+];
+const META_KEY="standChronicleMeta";
+function loadMeta(){
+ try{
+  const raw=localStorage.getItem(META_KEY);
+  if(raw){const data=JSON.parse(raw);return{unlocked:Array.from(new Set([...STARTER_CHARACTERS,...(data.unlocked||[])])),tickets:Math.max(0,data.tickets|0),shards:Math.max(0,data.shards|0),pity:Math.max(0,data.pity|0)}}
+ }catch(e){}
+ return{unlocked:STARTER_CHARACTERS.slice(),tickets:3,shards:0,pity:0};
+}
+let META=loadMeta();
+function saveMeta(){try{localStorage.setItem(META_KEY,JSON.stringify(META))}catch(e){}}
+function getCharacter(id){return CHARACTERS.find(c=>c.id===id)||CHARACTERS[0]}
+function grantRecruitTickets(amount){
+ META.tickets+=amount;saveMeta();
+ say("운명 티켓 "+amount+"장 획득! (보유 "+META.tickets+"장)");
+}
+function selectCharacter(id){
+ const c=getCharacter(id);
+ if(c.part!==S.chapter||!META.unlocked.includes(id))return;
+ S.selectedCharacter=id;render();
+}
+function confirmCharacter(){
+ const c=getCharacter(S.selectedCharacter);
+ if(c.part!==S.chapter||!META.unlocked.includes(c.id))return;
+ S.deck.push(newCardRef(c.skill));S.characterSkillGranted=true;
+ if(S.chapter===4){S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};S.spinMastery=0}
+ initializeMap();enterMap();
+}
+function openSummon(){
+ S.returnScreen=S.screen==="summon"?(S.returnScreen||"title"):S.screen;
+ S.screen="summon";S.lastSummons=[];render();
+}
+function closeSummon(){S.screen=S.returnScreen||"title";S.returnScreen=null;render()}
+function summonCharacters(count){
+ if(![1,10].includes(count)||META.tickets<count)return;
+ const results=[];
+ for(let i=0;i<count;i++){
+  let rarityRoll=Math.random(),rarity=rarityRoll<.10?5:rarityRoll<.35?4:3;
+  if(META.pity>=9)rarity=Math.max(4,rarity);
+  const pool=CHARACTERS.filter(c=>c.rarity===rarity);
+  const character=pick(pool);
+  if(character.rarity>=4)META.pity=0;else META.pity++;
+  if(META.unlocked.includes(character.id)){META.shards+=25;results.push({id:character.id,duplicate:true,shards:25})}
+  else{META.unlocked.push(character.id);results.push({id:character.id,duplicate:false,shards:0})}
+ }
+ META.tickets-=count;saveMeta();
+ S.lastSummons=results;S.screen="summon";render();
+}
+function exchangeShards(){
+ if(META.shards<100)return;
+ META.shards-=100;META.tickets++;saveMeta();render();
+}
 const fresh=()=>({screen:"title",chapter:0,progress:0,mapVersion:4,cardSchema:2,nextCardUid:10,mapNodes:[],mapEdges:[],mapRow:0,lastNode:"start",activeNode:null,route:["start"],hp:72,maxHp:72,gold:55,deck:["strike@1","strike@2","strike@3","strike@4","guard@5","guard@6","guard@7","guard@8","barrage@9","mend@10"],relics:[],upgrades:{},wins:0,turn:1,energy:3,block:0,hand:[],draw:[],discard:[],exhaust:[],enemy:null,player:{strength:0,weak:0,vulnerable:0,thorns:0,spin:0,thread:0},horse:null,spinMastery:0,log:[],mapChoices:[],rewardCards:[],shopCards:[],event:null,stageKind:"battle",bossFight:false,runSeed:Math.floor(Math.random()*900000+100000)});
 let S=fresh();
 const pick=a=>a[Math.floor(Math.random()*a.length)];
