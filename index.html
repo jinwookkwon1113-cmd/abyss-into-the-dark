@@ -121,7 +121,7 @@ const CARD={
  stop:{name:"시간 정지",cost:2,type:"공격",rarity:"희귀",effect:"time",val:15,desc:"15 피해. 적에게 약화 2, 방어도 5 획득."},
  restore:{name:"고쳐주겠어!",cost:1,type:"스킬",rarity:"희귀",effect:"restore",val:6,desc:"체력 6 회복, 방어도 5 획득."},
  crazy:{name:"크레이지 러시",cost:2,type:"공격",rarity:"희귀",effect:"multi",val:5,hits:4,desc:"5 피해를 4회 준다."},
- mend2:{name:"완전 수복",cost:2,type:"스킬",rarity:"희귀",effect:"heal",val:12,desc:"체력을 12 회복한다."},
+ mend2:{name:"완전 수복",cost:2,type:"스킬",rarity:"희귀",effect:"heal",val:7,desc:"체력을 7 회복한다."},
  life:{name:"생명의 파동",cost:1,type:"스킬",rarity:"희귀",effect:"thorns",val:7,desc:"방어도 7 획득. 이번 전투 동안 반격 2."},
  gold:{name:"골드 익스피리언스",cost:2,type:"공격",rarity:"희귀",effect:"poison",val:7,poison:4,desc:"7 피해. 적에게 독 4 부여."},
  rush:{name:"골드 러시",cost:2,type:"공격",rarity:"희귀",effect:"multi",val:4,hits:4,desc:"4 피해를 4회 준다."},
@@ -134,7 +134,7 @@ const CARD={
  spinAttack:{name:"무한의 회전",cost:1,type:"공격",rarity:"희귀",effect:"spinAttack",val:6,desc:"6 피해. 보유한 회전 충전마다 추가 피해 4."},
  horseCall:{name:"슬로 댄서와 호흡",cost:1,type:"스킬",rarity:"일반",effect:"horse",val:1,desc:"말의 체력 1 회복하고 카드 1장 뽑는다."},
  starPlatinum:{name:"스타 핑거",cost:1,type:"공격",rarity:"전용",effect:"time",val:12,desc:"12 피해. 적 약화 2, 방어도 5 획득."},
- theWorld:{name:"더 월드",cost:2,type:"공격",rarity:"전용",effect:"time",val:17,desc:"17 피해. 적 약화 2, 방어도 7 획득."},
+ theWorld:{name:"더 월드",cost:2,type:"공격",rarity:"전용",effect:"time",val:10,weak:1,block:4,desc:"10 피해. 적 약화 1, 방어도 4 획득."},
  silverChariot:{name:"실버 채리엇",cost:1,type:"공격",rarity:"전용",effect:"multi",val:5,hits:3,desc:"5 피해를 3회 준다."},
  hierophant:{name:"에메랄드 스플래시",cost:1,type:"공격",rarity:"전용",effect:"vuln",val:6,desc:"6 피해. 적에게 취약 2 부여."},
  crazyDiamond:{name:"도라아!",cost:1,type:"스킬",rarity:"전용",effect:"restore",val:7,desc:"체력 7 회복, 방어도 5 획득."},
@@ -148,7 +148,20 @@ const CARD={
  kiss:{name:"스티커 분열",cost:1,type:"공격",rarity:"전용",effect:"multi",val:5,hits:2,desc:"5 피해를 2회 준다."},
  tusk:{name:"터스크 ACT 1",cost:1,type:"공격",rarity:"전용",effect:"tusk",val:7,desc:"7 피해를 주고 스핀 충전 1 획득."},tusk2:{name:"터스크 ACT 2",cost:1,type:"공격",rarity:"전용",effect:"tusk2",val:10,desc:"10 피해. 적 약화 1, 스핀 충전 1."},tusk3:{name:"터스크 ACT 3",cost:1,type:"공격",rarity:"전용",effect:"tusk3",val:12,desc:"12 피해. 적 취약 1, 스핀 충전 2."},tusk4:{name:"터스크 ACT 4",cost:2,type:"공격",rarity:"전용",effect:"tusk4",val:20,desc:"20 피해. 적 취약 2와 약화 2, 스핀 충전 3."},
  gyroSpin:{name:"황금장방형 스핀",cost:1,type:"스킬",rarity:"전용",effect:"spin",val:2,desc:"철구의 회전 충전 2 획득."},
- scaryMonsters:{name:"공룡화",cost:1,type:"파워",rarity:"전용",effect:"strength",val:3,desc:"이번 전투 동안 힘 3 획득."}
+ scaryMonsters:{name:"공룡화",cost:1,type:"파워",rarity:"전용",effect:"strength",val:3,desc:"이번 전투 동안 힘 3 획득."},
+ hermitPurple:{name:"허밋 퍼플",cost:1,type:"스킬",rarity:"전용",effect:"draw",val:2,desc:"카드 2장을 뽑는다."},
+ magicianRed:{name:"크로스 파이어 허리케인",cost:1,type:"공격",rarity:"전용",effect:"multi",val:5,hits:2,desc:"5 피해를 2회 준다."},
+ theFool:{name:"더 풀",cost:1,type:"스킬",rarity:"전용",effect:"mobius",val:7,desc:"방어도 7과 반격 1을 얻는다."},
+ echoAct1:{name:"에코즈 ACT 1",cost:1,type:"공격",rarity:"전용",effect:"echo1",val:6,desc:"6 피해를 주고 카드 1장을 뽑는다."},
+ echoAct2:{name:"에코즈 ACT 2",cost:1,type:"공격",rarity:"전용",effect:"echo2",val:8,desc:"8 피해. 적에게 약화 1 부여."},
+ echoAct3:{name:"에코즈 ACT 3",cost:1,type:"공격",rarity:"전용",effect:"echo3",val:8,desc:"8 피해. 적에게 취약 2 부여."},
+ killerQueen:{name:"킬러 퀸",cost:1,type:"공격",rarity:"전용",effect:"killerBomb",val:8,bomb:10,desc:"8 피해. 적에게 시한폭탄 10 피해를 설치한다."},
+ aerosmith:{name:"에어로스미스",cost:1,type:"공격",rarity:"전용",effect:"multi",val:4,hits:3,desc:"4 피해를 3회 준다."},
+ purpleHaze:{name:"퍼플 헤이즈",cost:1,type:"공격",rarity:"전용",effect:"poison",val:6,poison:5,desc:"6 피해. 적에게 독 5 부여."},
+ diverDown:{name:"다이버 다운",cost:1,type:"공격",rarity:"전용",effect:"diver",val:8,block:5,desc:"8 피해를 주고 방어도 5 획득."},
+ whiteSnake:{name:"화이트스네이크",cost:1,type:"공격",rarity:"전용",effect:"whiteSnake",val:6,draw:2,desc:"6 피해. 카드 2장을 뽑고 적을 약화한다."},
+ creamStarter:{name:"크림 스타터",cost:1,type:"스킬",rarity:"전용",effect:"cream",val:5,heal:4,desc:"5 피해를 주고 체력 4 회복."},
+ mandom:{name:"맨덤",cost:1,type:"공격",rarity:"전용",effect:"time",val:8,weak:1,block:4,desc:"8 피해. 적 약화 1, 방어도 4 획득."}
 };
 const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:4,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1,starPlatinum:2,theWorld:3,silverChariot:1,hierophant:2,crazyDiamond:3,theHand:3,heavensDoor:1,goldExperience:3,stickyFingers:2,sexPistols:1,stoneFree:2,weatherReport:2,kiss:1,tusk:2,tusk2:2,tusk3:3,tusk4:4,gyroSpin:1,scaryMonsters:1};
 const CARD_UPGRADED_DESC={
@@ -196,7 +209,18 @@ const CHARACTERS=[
  {id:"ermes",name:"에르메스 코스텔로",stand:"키스",part:3,rarity:3,skill:"kiss",skillName:"스티커 분열"},
  {id:"johnny",name:"죠니 죠스타",stand:"터스크",part:4,rarity:0,starter:true,skill:"tusk",skillName:"터스크 ACT 1"},
  {id:"gyro",name:"자이로 체펠리",stand:"철구의 회전",part:4,rarity:4,skill:"gyroSpin",skillName:"황금장방형 스핀"},
- {id:"diego",name:"디에고 브란도",stand:"스케어리 몬스터즈",part:4,rarity:5,skill:"scaryMonsters",skillName:"공룡화"}
+ {id:"diego",name:"디에고 브란도",stand:"스케어리 몬스터즈",part:4,rarity:5,skill:"scaryMonsters",skillName:"공룡화"},
+ {id:"joseph",name:"죠셉 죠스타",stand:"허밋 퍼플",part:0,rarity:4,skill:"hermitPurple",skillName:"허밋 퍼플"},
+ {id:"avdol",name:"무함마드 압둘",stand:"매지션즈 레드",part:0,rarity:4,skill:"magicianRed",skillName:"크로스 파이어 허리케인"},
+ {id:"iggy",name:"이기",stand:"더 풀",part:0,rarity:3,skill:"theFool",skillName:"더 풀"},
+ {id:"koichi",name:"히로세 코이치",stand:"에코즈 ACT 1",part:1,rarity:4,skill:"echoAct1",skillName:"에코즈 ACT 1"},
+ {id:"kira",name:"키라 요시카게",stand:"킬러 퀸",part:1,rarity:5,skill:"killerQueen",skillName:"킬러 퀸"},
+ {id:"narancia",name:"나란차 길가",stand:"에어로스미스",part:2,rarity:4,skill:"aerosmith",skillName:"에어로스미스"},
+ {id:"fugo",name:"판나코타 푸고",stand:"퍼플 헤이즈",part:2,rarity:4,skill:"purpleHaze",skillName:"퍼플 헤이즈"},
+ {id:"anasui",name:"나르시소 아나수이",stand:"다이버 다운",part:3,rarity:4,skill:"diverDown",skillName:"다이버 다운"},
+ {id:"pucci",name:"엔리코 푸치",stand:"화이트스네이크",part:3,rarity:5,skill:"whiteSnake",skillName:"화이트스네이크"},
+ {id:"hotpants",name:"핫 팬츠",stand:"크림 스타터",part:4,rarity:3,skill:"creamStarter",skillName:"크림 스타터"},
+ {id:"ringo",name:"링고 로드어게인",stand:"맨덤",part:4,rarity:4,skill:"mandom",skillName:"맨덤"}
 ];
 const AUTH_DB_KEY="standChronicleAccountsV1",AUTH_SESSION_KEY="standChronicleSessionV1";
 function loadAuthUsers(){try{const x=JSON.parse(localStorage.getItem(AUTH_DB_KEY)||"[]");return Array.isArray(x)?x.filter(u=>u&&typeof u.id==="string"&&typeof u.username==="string"&&typeof u.hash==="string"&&typeof u.salt==="string"):[]}catch(e){return[]}}
