@@ -1163,11 +1163,128 @@ function chooseNode(nodeId){
 }
 
 function openEvent(){let events=[
- {title:"낡은 여행자의 가방",text:"길가에 놓인 가방에서 낡은 기록과 동전 몇 개를 발견했다.",a:"기록을 읽는다",b:"동전을 챙긴다",fx:"heal",fy:"gold"},
- {title:"수상한 점술가",text:"점술가는 운명의 대가로 무언가를 요구한다. 거래를 받아들일까?",a:"미래를 묻는다 (체력 6 소모, 유물)",b:"거절하고 떠난다 (골드 12)",fx:"relic",fy:"gold"},
- {title:"길 위의 휴식",text:"잠시 숨을 돌릴 수 있는 안전한 장소다.",a:"잠시 쉰다 (체력 10 회복)",b:"주변을 수색한다 (골드 20)",fx:"heal2",fy:"gold2"}
+ {
+  "title": "낡은 여행자의 가방",
+  "text": "길가에 놓인 가방에서 낡은 기록과 동전 몇 개를 발견했다.",
+  "a": "기록을 읽는다",
+  "b": "동전을 챙긴다",
+  "fx": "heal",
+  "fy": "gold"
+ },
+ {
+  "title": "수상한 점술가",
+  "text": "점술가는 운명의 대가로 무언가를 요구한다. 거래를 받아들일까?",
+  "a": "미래를 묻는다 (체력 6 소모, 유물)",
+  "b": "거절하고 떠난다 (골드 18)",
+  "fx": "relic",
+  "fy": "gold"
+ },
+ {
+  "title": "길 위의 휴식",
+  "text": "잠시 숨을 돌릴 수 있는 안전한 장소다.",
+  "a": "잠시 쉰다 (체력 10 회복)",
+  "b": "주변을 수색한다 (골드 20)",
+  "fx": "heal2",
+  "fy": "gold2"
+ },
+ {
+  "title": "부서진 마차",
+  "text": "길가의 마차에서 쓸 만한 보급품을 찾을 수 있다.",
+  "a": "보급품을 챙긴다 (골드 20)",
+  "b": "응급 처치를 한다 (체력 12 회복)",
+  "fx": "gold2",
+  "fy": "heal2"
+ },
+ {
+  "title": "버려진 스탠드 유물",
+  "text": "주인이 사라진 유물이 희미하게 빛나고 있다.",
+  "a": "유물을 조사한다",
+  "b": "골드를 챙긴다",
+  "fx": "relicFree",
+  "fy": "gold"
+ },
+ {
+  "title": "봉인된 편지",
+  "text": "편지에는 덱을 강화할 단서가 적혀 있다.",
+  "a": "새 카드 한 장을 얻는다",
+  "b": "소환 파편 25개를 얻는다",
+  "fx": "card",
+  "fy": "shards"
+ },
+ {
+  "title": "수련장의 허수아비",
+  "text": "카드 한 장을 더 날카롭게 다듬을 수 있다.",
+  "a": "카드 한 장 강화",
+  "b": "체력 10 회복",
+  "fx": "upgrade",
+  "fy": "heal2"
+ },
+ {
+  "title": "숨겨진 금고",
+  "text": "오래된 금고가 열려 있다. 안에는 동전이나 생명의 비밀이 있다.",
+  "a": "골드 30 획득",
+  "b": "최대 체력 5 증가",
+  "fx": "gold30",
+  "fy": "maxHp"
+ },
+ {
+  "title": "운명 티켓 중개인",
+  "text": "수수료를 요구하는 수상한 중개인이 티켓 한 장을 보여 준다.",
+  "a": "티켓을 받는다",
+  "b": "골드 20을 받는다",
+  "fx": "ticket",
+  "fy": "gold2"
+ },
+ {
+  "title": "불안정한 스탠드",
+  "text": "불안정한 에너지가 흘러나온다. 위험하지만 유물을 얻을 기회다.",
+  "a": "유물 획득",
+  "b": "체력 12 회복",
+  "fx": "relicFree",
+  "fy": "healSecret"
+ },
+ {
+  "title": "시간을 파는 상인",
+  "text": "상인은 시간을 대가로 카드의 완성도를 높여 준다.",
+  "a": "카드 한 장을 강화한다",
+  "b": "골드 18을 받는다",
+  "fx": "upgrade",
+  "fy": "gold"
+ },
+ {
+  "title": "돌가면 파편",
+  "text": "낡은 파편에서 생명력을 끌어내거나 기록을 얻을 수 있다.",
+  "a": "최대 체력 5 증가",
+  "b": "소환 파편 25개",
+  "fx": "maxHp",
+  "fy": "shards"
+ },
+ {
+  "title": "길가의 의사",
+  "text": "여행자를 돕는 의사가 짧은 진료를 제안한다.",
+  "a": "체력 16 회복",
+  "b": "유물을 조사한다",
+  "fx": "heal16",
+  "fy": "relicFree"
+ },
+ {
+  "title": "잃어버린 카드 상자",
+  "text": "오래된 카드 상자 안에 낯선 기술이 봉인되어 있다.",
+  "a": "새 카드 한 장 획득",
+  "b": "덱에서 카드 한 장 제거",
+  "fx": "card",
+  "fy": "remove"
+ },
+ {
+  "title": "성인의 유물 보관소",
+  "text": "희미한 빛이 감도는 보관소다. 손을 뻗을 가치가 있어 보인다.",
+  "a": "유물 획득",
+  "b": "운명 티켓 한 장 획득",
+  "fx": "relicFree",
+  "fy": "ticket"
+ }
 ];if(!S.arrowFound&&S.mapRow>=7&&Math.random()<.28)events.push({title:"스탠드 화살",text:"깊은 여정 끝에 드물게 나타나는 스탠드 화살이다. 화살을 손에 쥐려면 체력 12를 대가로 바쳐야 한다.",a:"체력 12를 바치고 화살을 얻는다",b:"화살을 봉인하고 골드 28을 받는다",fx:"arrow",fy:"gold28"});if(!S.secretEventSeen&&!S.hiddenBossDefeated&&S.mapRow>=5)events.push({title:"차원의 균열",text:"현실의 틈 사이로 낯선 생명체의 기척이 느껴진다. 들어가면 돌아오지 못할 수도 있다.",a:"균열 속으로 들어간다",b:"균열을 닫고 체력 12 회복",fx:"secretBoss",fy:"healSecret"});S.event=pick(events);if(S.event.fx==="secretBoss")S.secretEventSeen=true;S.screen="event";render()}
-function eventChoice(which){let fx=which==="a"?S.event.fx:S.event.fy;if(fx==="secretBoss"){startBattle("hiddenBoss");return}if(fx==="arrow")awardStandArrow();if(fx==="heal")heal(12);if(fx==="gold")addGold(18);if(fx==="relic"){if(S.hp>6){S.hp-=6;gainRelic()}else addGold(12)}if(fx==="heal2")heal(10);if(fx==="gold2")addGold(20);if(fx==="gold28")addGold(28);if(fx==="healSecret")heal(12);finishNode()}
+function eventChoice(which){const fx=which==="a"?S.event.fx:S.event.fy;if(fx==="secretBoss"){startBattle("hiddenBoss");return}if(fx==="arrow")awardStandArrow();if(fx==="heal")heal(12);if(fx==="heal2")heal(10);if(fx==="heal16")heal(16);if(fx==="gold")addGold(18);if(fx==="gold2")addGold(20);if(fx==="gold28")addGold(28);if(fx==="gold30")addGold(30);if(fx==="relic"||fx==="relicFree"){if(fx==="relic"&&S.hp>6)S.hp-=6;gainRelic()}if(fx==="healSecret")heal(12);if(fx==="shards"){META.shards+=25;saveMeta();say("소환 파편 25개 획득.")}if(fx==="ticket")grantRecruitTickets(1);if(fx==="maxHp"){S.maxHp+=5;heal(5);say("최대 체력 5 증가.")}if(fx==="card"){const id=randomCard();S.deck.push(newCardRef(id));rememberCard(id);say("새 카드 획득: "+getCard(id).name)}if(fx==="remove"&&S.deck.length>5){const idx=Math.floor(Math.random()*S.deck.length),id=S.deck.splice(idx,1)[0];delete S.upgrades[id];say(getCard(id).name+"을 덱에서 제거했다.")}if(fx==="upgrade"){const list=S.deck.filter(id=>cardUpgradeLevel(id)<3).sort((a,b)=>cardUpgradeLevel(a)-cardUpgradeLevel(b));if(list.length){const id=list[0];S.upgrades[id]=cardUpgradeLevel(id)+1;say(getCard(id).name+" 강화 완료.")}else addGold(12)}checkAchievements();saveMeta();finishNode()}
 function openShop(){S.shopCards=[randomCard(),randomCard(),randomCard()];S.screen="shop";render()}
 function buyCard(i){let id=S.shopCards[i];if(!id||S.gold<35)return;S.gold-=35;S.deck.push(newCardRef(id));S.shopCards[i]=null;render()}
 function shopHeal(){if(S.gold>=25&&S.hp<S.maxHp){S.gold-=25;heal(15);render()}}
