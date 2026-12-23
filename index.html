@@ -212,9 +212,13 @@ const CARD={
  bornThisWay:{name:"본 디스 웨이 · 냉기의 추격",cost:1,type:"공격",rarity:"전용",effect:"multi",val:7,hits:2,desc:"7 피해를 2회 준다."},
  nutKingCall:{name:"넛 킹 콜 · 나사 수복",cost:1,type:"스킬",rarity:"전용",effect:"restore",val:8,block:6,desc:"체력 8 회복, 방어도 6 획득."},
  kingNothing:{name:"킹 낫싱 · 흔적 추적",cost:1,type:"공격",rarity:"전용",effect:"zipper",val:9,draw:2,desc:"9 피해를 주고 카드 2장을 뽑는다."},
- wonderOfU:{name:"원더 오브 U · 재앙의 인도",cost:2,type:"공격",rarity:"전용",effect:"time",val:16,weak:3,block:8,desc:"16 피해. 적 약화 3, 방어도 8 획득."}
+ wonderOfU:{name:"원더 오브 U · 재앙의 인도",cost:2,type:"공격",rarity:"전용",effect:"time",val:16,weak:3,block:8,desc:"16 피해. 적 약화 3, 방어도 8 획득."},
+ ballBreaker:{name:"볼 브레이커",cost:2,type:"공격",rarity:"전용 · 각성",effect:"ballBreaker",val:15,spin:3,desc:"15 피해. 회전 숙련도에 비례해 추가 피해를 주고 회전 충전 3 획득."},
+ d4c:{name:"D4C · 차원의 이동",cost:1,type:"공격",rarity:"전용",effect:"d4c",val:12,block:5,desc:"12 피해. 차원을 이동해 방어도 5 획득."},
+ loveTrain:{name:"D4C · 러브 트레인",cost:2,type:"공격",rarity:"전용 · 각성",effect:"loveTrain",val:18,block:12,desc:"18 피해. 방어도 12와 다음 공격 1회 무효화를 얻는다."},
+ theWorldDiego:{name:"더 월드 · 평행세계 디에고",cost:2,type:"공격",rarity:"전용 · 각성",effect:"theWorldDiego",val:16,weak:2,block:7,desc:"16 피해. 적 약화 2, 방어도 7, 다음 공격 1회 회피."}
 };
-const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:1,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1,starPlatinum:2,theWorld:1,silverChariot:1,ger:3,scr:2,hierophant:2,crazyDiamond:3,theHand:3,heavensDoor:1,goldExperience:3,stickyFingers:2,sexPistols:1,stoneFree:2,weatherReport:2,kiss:1,tusk:2,tusk2:2,tusk3:3,tusk4:4,gyroSpin:1,scaryMonsters:1,hermitPurple:1,magicianRed:1,theFool:2,echoAct1:1,echoAct2:2,echoAct3:2,killerQueen:2,aerosmith:1,purpleHaze:1,diverDown:2,whiteSnake:1,cMoon:2,madeInHeaven:3,bitesDust:2,creamStarter:1,mandom:1,kingCrimson:2,softWet:2,paisleyPark:1,doggyStyle:2,speedKing:2,bornThisWay:1,nutKingCall:2,kingNothing:2,wonderOfU:3};
+const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:1,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1,starPlatinum:2,theWorld:1,silverChariot:1,ger:3,scr:2,hierophant:2,crazyDiamond:3,theHand:3,heavensDoor:1,goldExperience:3,stickyFingers:2,sexPistols:1,stoneFree:2,weatherReport:2,kiss:1,tusk:2,tusk2:2,tusk3:3,tusk4:4,gyroSpin:1,scaryMonsters:1,hermitPurple:1,magicianRed:1,theFool:2,echoAct1:1,echoAct2:2,echoAct3:2,killerQueen:2,aerosmith:1,purpleHaze:1,diverDown:2,whiteSnake:1,cMoon:2,madeInHeaven:3,bitesDust:2,creamStarter:1,mandom:1,kingCrimson:2,softWet:2,paisleyPark:1,doggyStyle:2,speedKing:2,bornThisWay:1,nutKingCall:2,kingNothing:2,wonderOfU:3,ballBreaker:3,d4c:2,loveTrain:4,theWorldDiego:4};
 const CARD_UPGRADED_DESC={
  strike:"적에게 9 피해.",guard:"방어도 8 획득.",impact:"적에게 18 피해.",read:"카드 3장을 뽑는다.",
  feint:"적에게 취약 3을 부여하고 6 피해.",weaken:"적에게 약화 3을 부여하고 7 피해.",
@@ -239,15 +243,404 @@ const POOL=[
  ["restore","crazy","impact","read","mend2","barrage","pierce","focus"],
  ["life","gold","rush","impact","read","mend","pierce","focus"],
  ["thread","mobius","heaven","read","feint","pierce","mend2","surge"],
- ["steelball","spin","spinAttack","horseCall","impact","pierce","barrage","focus","surge"],
+ ["steelball","spin","spinAttack","horseCall","d4c","impact","pierce","barrage","focus","surge"],
  ["impact","read","feint","weaken","mend","barrage","pierce","focus","surge","thread","mobius","heaven"]
 ];
 const RELICS=[
- {id:"arrow",name:"화살촉",desc:"매 턴 시작 시 카드 1장을 추가로 뽑는다.",icon:"🏹"},
- {id:"mask",name:"돌가면",desc:"전투 시작 시 힘 2를 얻는다.",icon:"🎭"},
- {id:"diary",name:"여행자의 기록",desc:"전투 시작 시 방어도 7을 얻는다.",icon:"📓"},
- {id:"heart",name:"황금 심장",desc:"최대 체력 8 증가, 체력 8 회복.",icon:"💛"},
- {id:"coin",name:"운명의 동전",desc:"전투 승리 보상이 8골드 증가한다.",icon:"🪙"}
+ {
+  "id": "arrow",
+  "name": "화살촉",
+  "desc": "매 턴 시작 시 카드 1장을 추가로 뽑는다.",
+  "icon": "🏹"
+ },
+ {
+  "id": "mask",
+  "name": "돌가면",
+  "desc": "전투 시작 시 힘 2를 얻는다.",
+  "icon": "🎭"
+ },
+ {
+  "id": "diary",
+  "name": "여행자의 기록",
+  "desc": "전투 시작 시 방어도 7을 얻는다.",
+  "icon": "📓"
+ },
+ {
+  "id": "heart",
+  "name": "황금 심장",
+  "desc": "최대 체력 8 증가, 체력 8 회복.",
+  "icon": "💛",
+  "effect": "maxHp",
+  "value": 8
+ },
+ {
+  "id": "coin",
+  "name": "운명의 동전",
+  "desc": "전투 승리 보상이 8골드 증가한다.",
+  "icon": "🪙",
+  "effect": "winGold",
+  "value": 8
+ },
+ {
+  "id": "battleStandard",
+  "name": "황금의 군기",
+  "desc": "전투 시작 시 힘 2 획득.",
+  "icon": "🚩",
+  "effect": "startStrength",
+  "value": 2
+ },
+ {
+  "id": "ironWall",
+  "name": "철벽의 파편",
+  "desc": "전투 시작 시 방어도 6 획득.",
+  "icon": "🛡️",
+  "effect": "startBlock",
+  "value": 6
+ },
+ {
+  "id": "silverLining",
+  "name": "은빛 수호",
+  "desc": "매 턴 시작 시 방어도 2 획득.",
+  "icon": "🌙",
+  "effect": "turnBlock",
+  "value": 2
+ },
+ {
+  "id": "redThread",
+  "name": "붉은 실타래",
+  "desc": "매 턴 시작 시 체력 1 회복.",
+  "icon": "🧵",
+  "effect": "turnHeal",
+  "value": 1
+ },
+ {
+  "id": "hourglass",
+  "name": "모래시계",
+  "desc": "전투 시작 시 카드 1장 추가 드로우.",
+  "icon": "⌛",
+  "effect": "startDraw",
+  "value": 1
+ },
+ {
+  "id": "greenBaby",
+  "name": "그린 베이비의 씨앗",
+  "desc": "획득 즉시 최대 체력 10 증가.",
+  "icon": "🌱",
+  "effect": "maxHp",
+  "value": 10
+ },
+ {
+  "id": "goldenSpur",
+  "name": "황금 박차",
+  "desc": "전투 시작 시 회전 충전 1 획득.",
+  "icon": "🐎",
+  "effect": "startSpin",
+  "value": 1
+ },
+ {
+  "id": "stoneFragment",
+  "name": "돌가면 조각",
+  "desc": "전투 시작 시 힘 1 획득.",
+  "icon": "🪨",
+  "effect": "startStrength",
+  "value": 1
+ },
+ {
+  "id": "crimsonBanner",
+  "name": "진홍의 깃발",
+  "desc": "모든 공격 피해 2 증가.",
+  "icon": "🏴",
+  "effect": "damageBonus",
+  "value": 2
+ },
+ {
+  "id": "blueHorizon",
+  "name": "푸른 지평선",
+  "desc": "매 턴 카드 1장 추가 드로우.",
+  "icon": "🌊",
+  "effect": "turnDraw",
+  "value": 1
+ },
+ {
+  "id": "whiteAlbumRelic",
+  "name": "화이트 앨범의 파편",
+  "desc": "받는 피해 2 감소.",
+  "icon": "❄️",
+  "effect": "damageReduction",
+  "value": 2
+ },
+ {
+  "id": "emeraldRing",
+  "name": "에메랄드 반지",
+  "desc": "공격이 적중할 때 체력 1 회복.",
+  "icon": "💍",
+  "effect": "lifeSteal",
+  "value": 1
+ },
+ {
+  "id": "zipperTag",
+  "name": "지퍼 문양",
+  "desc": "공격이 적중할 때 독 2 부여.",
+  "icon": "🧷",
+  "effect": "poisonOnHit",
+  "value": 2
+ },
+ {
+  "id": "invisibleHand",
+  "name": "보이지 않는 손",
+  "desc": "공격이 적중할 때 적 약화 1 부여.",
+  "icon": "🖐️",
+  "effect": "weakOnHit",
+  "value": 1
+ },
+ {
+  "id": "vampireFang",
+  "name": "흡혈귀의 송곳니",
+  "desc": "전투 승리 후 체력 3 추가 회복.",
+  "icon": "🧛",
+  "effect": "winHeal",
+  "value": 3
+ },
+ {
+  "id": "guardianStar",
+  "name": "수호의 별",
+  "desc": "전투 시작 시 반격 3 획득.",
+  "icon": "⭐",
+  "effect": "startThorns",
+  "value": 3
+ },
+ {
+  "id": "echoBell",
+  "name": "메아리 종",
+  "desc": "매 턴 에너지 1 추가 획득.",
+  "icon": "🔔",
+  "effect": "turnEnergy",
+  "value": 1
+ },
+ {
+  "id": "fortuneTag",
+  "name": "행운의 부적",
+  "desc": "전투 승리 시 운명 티켓 1장 추가 획득.",
+  "icon": "🍀",
+  "effect": "winTickets",
+  "value": 1
+ },
+ {
+  "id": "merchantSeal",
+  "name": "상인의 인장",
+  "desc": "상점 카드 가격 8골드 할인.",
+  "icon": "🪙",
+  "effect": "discount",
+  "value": 8
+ },
+ {
+  "id": "bossSlayer",
+  "name": "보스 사냥꾼의 문장",
+  "desc": "보스에게 주는 피해 3 증가.",
+  "icon": "⚔️",
+  "effect": "bossDamage",
+  "value": 3
+ },
+ {
+  "id": "eliteBounty",
+  "name": "정예 현상금",
+  "desc": "정예 전투 승리 시 골드 12 추가 획득.",
+  "icon": "💰",
+  "effect": "eliteGold",
+  "value": 12
+ },
+ {
+  "id": "thornCrown",
+  "name": "가시 왕관",
+  "desc": "전투 시작 시 반격 5 획득.",
+  "icon": "👑",
+  "effect": "startThorns",
+  "value": 5
+ },
+ {
+  "id": "poisonNeedle",
+  "name": "독침",
+  "desc": "공격이 적중할 때 독 3 부여.",
+  "icon": "🪡",
+  "effect": "poisonOnHit",
+  "value": 3
+ },
+ {
+  "id": "weakeningChain",
+  "name": "약화의 사슬",
+  "desc": "공격이 적중할 때 적 약화 2 부여.",
+  "icon": "⛓️",
+  "effect": "weakOnHit",
+  "value": 2
+ },
+ {
+  "id": "vulnerableLens",
+  "name": "취약 렌즈",
+  "desc": "공격이 적중할 때 적 취약 1 부여.",
+  "icon": "🔍",
+  "effect": "vulnerableOnHit",
+  "value": 1
+ },
+ {
+  "id": "healingLeaf",
+  "name": "생명의 잎",
+  "desc": "전투 시작 시 체력 8 회복.",
+  "icon": "🍃",
+  "effect": "startHeal",
+  "value": 8
+ },
+ {
+  "id": "recoveryKit",
+  "name": "회복 키트",
+  "desc": "전투 승리 후 체력 5 추가 회복.",
+  "icon": "🧰",
+  "effect": "winHeal",
+  "value": 5
+ },
+ {
+  "id": "energyCell",
+  "name": "에너지 셀",
+  "desc": "전투 시작 시 에너지 1 추가 획득.",
+  "icon": "🔋",
+  "effect": "startEnergy",
+  "value": 1
+ },
+ {
+  "id": "cardCompass",
+  "name": "카드 나침반",
+  "desc": "전투 시작 시 카드 2장 추가 드로우.",
+  "icon": "🧭",
+  "effect": "startDraw",
+  "value": 2
+ },
+ {
+  "id": "quickSilver",
+  "name": "퀵 실버",
+  "desc": "매 턴 에너지 1 추가 획득.",
+  "icon": "⚗️",
+  "effect": "turnEnergy",
+  "value": 1
+ },
+ {
+  "id": "timeDial",
+  "name": "시간의 다이얼",
+  "desc": "매 턴 시작 시 힘 1 획득.",
+  "icon": "🕰️",
+  "effect": "turnStrength",
+  "value": 1
+ },
+ {
+  "id": "calamityCharm",
+  "name": "재앙의 부적",
+  "desc": "숨겨진 보스에게 주는 피해 4 증가.",
+  "icon": "🌀",
+  "effect": "hiddenBonus",
+  "value": 4
+ },
+ {
+  "id": "saintCorpseEye",
+  "name": "성인의 유해 · 눈",
+  "desc": "획득 즉시 최대 체력 8 증가.",
+  "icon": "👁️",
+  "effect": "maxHp",
+  "value": 8
+ },
+ {
+  "id": "steelBallRelic",
+  "name": "철구",
+  "desc": "전투 시작 시 회전 충전 2 획득.",
+  "icon": "⚙️",
+  "effect": "startSpin",
+  "value": 2
+ },
+ {
+  "id": "horseShoe",
+  "name": "행운의 편자",
+  "desc": "매 턴 시작 시 방어도 3 획득.",
+  "icon": "🐴",
+  "effect": "turnBlock",
+  "value": 3
+ },
+ {
+  "id": "goldenRatio",
+  "name": "황금장방형 문양",
+  "desc": "모든 공격 피해 3 증가.",
+  "icon": "🔶",
+  "effect": "damageBonus",
+  "value": 3
+ },
+ {
+  "id": "heartOfStone",
+  "name": "돌의 심장",
+  "desc": "받는 피해 1 감소.",
+  "icon": "🫀",
+  "effect": "damageReduction",
+  "value": 1
+ },
+ {
+  "id": "mirrorFragment",
+  "name": "거울 파편",
+  "desc": "매 턴 카드 1장 추가 드로우.",
+  "icon": "🪞",
+  "effect": "turnDraw",
+  "value": 1
+ },
+ {
+  "id": "standBook",
+  "name": "스탠드 기록서",
+  "desc": "전투 시작 시 힘 2 획득.",
+  "icon": "📖",
+  "effect": "startStrength",
+  "value": 2
+ },
+ {
+  "id": "luckyCoin",
+  "name": "행운의 동전",
+  "desc": "전투 승리 시 골드 15 추가 획득.",
+  "icon": "🪙",
+  "effect": "winGold",
+  "value": 15
+ },
+ {
+  "id": "flameCore",
+  "name": "불꽃의 핵",
+  "desc": "매 턴 시작 시 힘 2 획득.",
+  "icon": "🔥",
+  "effect": "turnStrength",
+  "value": 2
+ },
+ {
+  "id": "frostCharm",
+  "name": "빙결의 부적",
+  "desc": "받는 피해 2 감소.",
+  "icon": "🧊",
+  "effect": "damageReduction",
+  "value": 2
+ },
+ {
+  "id": "shadowCloak",
+  "name": "그림자 망토",
+  "desc": "매 턴 시작 시 체력 2 회복.",
+  "icon": "🕶️",
+  "effect": "turnHeal",
+  "value": 2
+ },
+ {
+  "id": "requiemRelic",
+  "name": "레퀴엠의 잔광",
+  "desc": "보스에게 주는 피해 5 증가.",
+  "icon": "✨",
+  "effect": "bossDamage",
+  "value": 5
+ },
+ {
+  "id": "goldenMaskRelic",
+  "name": "황금 가면",
+  "desc": "정예 전투 승리 후 체력 6 추가 회복.",
+  "icon": "🎭",
+  "effect": "eliteHeal",
+  "value": 6
+ }
 ];
 const STARTER_CHARACTERS=["jotaro","josuke","giorno","jolyne","johnny","josuke8"];
 const CHARACTERS=[
@@ -268,6 +661,7 @@ const CHARACTERS=[
  {id:"johnny",name:"죠니 죠스타",stand:"터스크",part:4,rarity:0,starter:true,skill:"tusk",skillName:"터스크 ACT 1"},
  {id:"gyro",name:"자이로 체펠리",stand:"철구의 회전",part:4,rarity:4,skill:"gyroSpin",skillName:"황금장방형 스핀"},
  {id:"diego",name:"디에고 브란도",stand:"스케어리 몬스터즈",part:4,rarity:5,skill:"scaryMonsters",skillName:"공룡화"},
+ {id:"valentine",name:"퍼니 밸런타인",stand:"D4C · 더티 디즈 던",part:4,rarity:5,skill:"d4c",skillName:"차원의 이동"},
  {id:"joseph",name:"죠셉 죠스타",stand:"허밋 퍼플",part:0,rarity:4,skill:"hermitPurple",skillName:"허밋 퍼플"},
  {id:"avdol",name:"무함마드 압둘",stand:"매지션즈 레드",part:0,rarity:4,skill:"magicianRed",skillName:"크로스 파이어 허리케인"},
  {id:"iggy",name:"이기",stand:"더 풀",part:0,rarity:3,skill:"theFool",skillName:"더 풀"},
@@ -356,19 +750,111 @@ const META_KEY="standChronicleMeta";
 function loadMeta(){
  try{
   const raw=localStorage.getItem(accountMetaKey());
-  if(raw){const data=JSON.parse(raw);return{unlocked:Array.from(new Set([...STARTER_CHARACTERS,...(data.unlocked||[])])),tickets:Math.max(0,data.tickets|0),shards:Math.max(0,data.shards|0),pity:Math.max(0,data.pity|0),difficultyUnlocked:Array.from(new Set([0,...(Array.isArray(data.difficultyUnlocked)?data.difficultyUnlocked:[]).filter(x=>[1,2].includes(x))])),difficultySelected:[0,1,2].includes(data.difficultySelected)?data.difficultySelected:0,codexSeen:Array.isArray(data.codexSeen)?data.codexSeen:[],codexDefeated:Array.isArray(data.codexDefeated)?data.codexDefeated:[],redeemedCodes:Array.isArray(data.redeemedCodes)?data.redeemedCodes:[]}}
+  if(raw){const data=JSON.parse(raw);return{unlocked:Array.from(new Set([...STARTER_CHARACTERS,...(data.unlocked||[])])),tickets:Math.max(0,data.tickets|0),shards:Math.max(0,data.shards|0),pity:Math.max(0,data.pity|0),difficultyUnlocked:Array.from(new Set([0,...(Array.isArray(data.difficultyUnlocked)?data.difficultyUnlocked:[]).filter(x=>[1,2].includes(x))])),difficultySelected:[0,1,2].includes(data.difficultySelected)?data.difficultySelected:0,codexSeen:Array.isArray(data.codexSeen)?data.codexSeen:[],codexDefeated:Array.isArray(data.codexDefeated)?data.codexDefeated:[],redeemedCodes:Array.isArray(data.redeemedCodes)?data.redeemedCodes:[],achievements:Array.isArray(data.achievements)?data.achievements:[],cardsSeen:Array.isArray(data.cardsSeen)?data.cardsSeen:[],relicsSeen:Array.isArray(data.relicsSeen)?data.relicsSeen:[],campaignsCleared:Array.isArray(data.campaignsCleared)?data.campaignsCleared:[],stats:Object.assign({runs:0,wins:0,elites:0,relics:0,gold:0,summons:0,hiddenWins:0,chaptersCleared:0,cardsPlayed:0,evolutions:0,arrows:0,requiems:0,tusk4:0,echo3:0,madeInHeaven:0,bitesDust:0,nightmareClears:0},data.stats&&typeof data.stats==="object"?data.stats:{})}}
  }catch(e){}
- return{unlocked:STARTER_CHARACTERS.slice(),tickets:3,shards:0,pity:0,difficultyUnlocked:[0],difficultySelected:0,codexSeen:[],codexDefeated:[],redeemedCodes:[]};
+ return{unlocked:STARTER_CHARACTERS.slice(),tickets:3,shards:0,pity:0,difficultyUnlocked:[0],difficultySelected:0,codexSeen:[],codexDefeated:[],redeemedCodes:[],achievements:[],cardsSeen:[],relicsSeen:[],campaignsCleared:[],stats:{runs:0,wins:0,elites:0,relics:0,gold:0,summons:0,hiddenWins:0,chaptersCleared:0,cardsPlayed:0,evolutions:0,arrows:0,requiems:0,tusk4:0,echo3:0,madeInHeaven:0,bitesDust:0,nightmareClears:0}};
 }
 let META=loadMeta();
+const ACHIEVEMENTS=[
+ ["run_started","첫 걸음","첫 모험을 시작한다.","🧭"],["first_victory","첫 승리","첫 전투에서 승리한다.","⚔️"],["wins_10","전투의 달인","누적 전투 10회 승리.","🥉"],["wins_50","전설의 전사","누적 전투 50회 승리.","🏅"],["first_elite","강자와의 조우","정예 적을 처음 쓰러뜨린다.","👹"],["elites_10","정예 사냥꾼","정예 적 10회 격파.","🗡️"],["first_relic","첫 유물","유물을 처음 획득한다.","💎"],["relics_10","수집가","누적 유물 10개 획득.","📦"],["relics_50","유물 연구가","누적 유물 50개 획득.","🏺"],["relics_10_run","유물의 화신","한 번의 모험에서 유물 10개 보유.","✨"],["gold_100","작은 부자","한 번의 모험에서 골드 100 보유.","🪙"],["gold_500","황금의 길","누적 골드 500 획득.","💰"],["gold_2000","황금의 전설","누적 골드 2,000 획득.","👑"],["summons_10","운명의 인도","누적 소환 10회.","🎟️"],["summons_50","운명의 선택","누적 소환 50회.","🎴"],["complete_roster","모두와 함께","모든 캐릭터를 영입한다.","👥"],["hidden_found","숨겨진 길","숨겨진 보스 루트를 발견한다.","🕳️"],["hidden_1","차원의 정복자","숨겨진 보스 1회 격파.","🌌"],["hidden_3","균열의 지배자","숨겨진 보스 세 종류를 모두 격파한다.","🌠"],["first_clear","운명의 승리","캠페인 하나를 완주한다.","🏆"],["all_campaigns","모든 이야기","현재 제공되는 여섯 캠페인을 모두 완주한다.","📚"],["nightmare_unlock","악몽에 도전","악몽 난이도를 해금한다.","🔥"],["arrow_master","화살의 선택","스탠드 화살을 획득한다.","🏹"],["requiem","레퀴엠","레퀴엠 각성을 경험한다.","🌟"],["tusk_master","무한의 회전","터스크 ACT 4에 도달한다.","🐎"],["echo_master","세 번째 울림","에코즈 ACT 3에 도달한다.","🔊"],["heaven","천국의 가속","메이드 인 헤븐으로 각성한다.","⏳"],["bites","시간 역행","바이츠 더 더스트로 각성한다.","💣"],["stand_evolution_3","새로운 경지","신규 스탠드 진화를 세 번 달성한다.","🌀"],["cards_100","완성된 덱","카드를 누적 100회 사용한다.","🃏"]
+].map(([id,name,desc,icon])=>({id,name,desc,icon}));
+function checkAchievements(){
+ const st=META.stats||{},unlocked=META.achievements||(META.achievements=[]);
+ const checks={run_started:st.runs>=1,first_victory:st.wins>=1,wins_10:st.wins>=10,wins_50:st.wins>=50,first_elite:st.elites>=1,elites_10:st.elites>=10,first_relic:st.relics>=1,relics_10:st.relics>=10,relics_50:st.relics>=50,relics_10_run:(S.relics||[]).length>=10,gold_100:S.gold>=100,gold_500:st.gold>=500,gold_2000:st.gold>=2000,summons_10:st.summons>=10,summons_50:st.summons>=50,complete_roster:META.unlocked.length>=CHARACTERS.length,hidden_found:META.codexSeen.some(x=>x.indexOf("hidden_route_")===0),hidden_1:st.hiddenWins>=1,hidden_3:st.hiddenWins>=3,first_clear:st.chaptersCleared>=1,all_campaigns:META.campaignsCleared.length>=chapters.length,nightmare_unlock:META.difficultyUnlocked.includes(2),arrow_master:st.arrows>=1,requiem:st.requiems>=1,tusk_master:st.tusk4>=1,echo_master:st.echo3>=1,heaven:st.madeInHeaven>=1,bites:st.bitesDust>=1,stand_evolution_3:st.evolutions>=3,cards_100:st.cardsPlayed>=100};
+ let changed=false;ACHIEVEMENTS.forEach(a=>{if(checks[a.id]&&!unlocked.includes(a.id)){unlocked.push(a.id);changed=true;if(S&&S.log)say("업적 달성: "+a.name+"!")}});if(changed)saveMeta();
+}
 function saveMeta(){try{localStorage.setItem(accountMetaKey(),JSON.stringify(META))}catch(e){}}
 saveMeta();
 function getCharacter(id){return CHARACTERS.find(c=>c.id===id)||CHARACTERS[0]}
+function relicPower(effect){return (S.relics||[]).reduce((n,id)=>{const r=RELICS.find(x=>x.id===id);return n+(r&&r.effect===effect?(Number(r.value)||0):0)},0)}
+function rememberCard(id){const key=baseCardId(id);if(!META.cardsSeen.includes(key)){META.cardsSeen.push(key);saveMeta()}}
 function grantRecruitTickets(amount){
  META.tickets+=amount;saveMeta();
  say("운명 티켓 "+amount+"장 획득! (보유 "+META.tickets+"장)");
 }
 function recordCodex(key,defeated){if(!META.codexSeen.includes(key))META.codexSeen.push(key);if(defeated&&!META.codexDefeated.includes(key))META.codexDefeated.push(key);saveMeta()}
+const ELITE_ENEMIES=[
+ {
+  "name": "리조토 네로 · 암살 정예",
+  "icon": "⚫",
+  "hp": 104,
+  "damage": 13,
+  "skill": "poison",
+  "desc": "독을 누적시키며 전투를 길게 끌고 간다."
+ },
+ {
+  "name": "링고 로드어게인 · 시간 결투자",
+  "icon": "⌛",
+  "hp": 98,
+  "damage": 14,
+  "skill": "prediction",
+  "desc": "다음 공격을 읽어 공격 피해를 줄인다."
+ },
+ {
+  "name": "블랙모어 · 비의 사냥꾼",
+  "icon": "🌧️",
+  "hp": 100,
+  "damage": 13,
+  "skill": "weaken",
+  "desc": "비를 몰아쳐 플레이어의 공격력을 약화시킨다."
+ },
+ {
+  "name": "마젠트 마젠트 · 절대 방어",
+  "icon": "🛡️",
+  "hp": 116,
+  "damage": 11,
+  "skill": "shield",
+  "desc": "주기적으로 방어막을 두르고 전선을 유지한다."
+ },
+ {
+  "name": "핫 팬츠 · 회복의 추격자",
+  "icon": "🩹",
+  "hp": 108,
+  "damage": 12,
+  "skill": "regen",
+  "desc": "자신의 체력을 회복하며 장기전을 유도한다."
+ },
+ {
+  "name": "스포츠 맥스 · 언데드",
+  "icon": "💀",
+  "hp": 112,
+  "damage": 13,
+  "skill": "drain",
+  "desc": "공격과 동시에 자신의 체력을 회복한다."
+ },
+ {
+  "name": "웨카피포 · 회전의 명수",
+  "icon": "⚙️",
+  "hp": 106,
+  "damage": 14,
+  "skill": "heavy",
+  "desc": "강한 회전 공격으로 큰 피해를 노린다."
+ },
+ {
+  "name": "어반 게릴라 · 기습자",
+  "icon": "🦠",
+  "hp": 110,
+  "damage": 13,
+  "skill": "trap",
+  "desc": "기습과 표식으로 취약 상태를 만든다."
+ },
+ {
+  "name": "아이쇼 · 재앙의 감지자",
+  "icon": "🌬️",
+  "hp": 118,
+  "damage": 12,
+  "skill": "calamity",
+  "desc": "재앙의 흐름으로 공격을 점점 강화한다."
+ },
+ {
+  "name": "평행세계 암살자",
+  "icon": "🪞",
+  "hp": 114,
+  "damage": 14,
+  "skill": "dimension",
+  "desc": "차원 왜곡으로 공격 흐름을 끊는다."
+ }
+];
 const DIFFICULTIES=[{name:"보통",hp:1,damage:1,desc:"기본 난이도"},{name:"어려움",hp:1.24,damage:1.18,desc:"적 체력 +24% · 공격력 +18%"},{name:"악몽",hp:1.52,damage:1.38,desc:"적 체력 +52% · 공격력 +38%"}];
 function setDifficulty(level){level=Number(level);if(!META.difficultyUnlocked.includes(level)||!DIFFICULTIES[level])return;META.difficultySelected=level;saveMeta();render()}
 function unlockNextDifficulty(){const current=clamp(Number(S.difficulty)||0,0,2);if(current<2&&!META.difficultyUnlocked.includes(current+1)){META.difficultyUnlocked.push(current+1);say("난이도 해금: "+DIFFICULTIES[current+1].name+"!")}saveMeta()}
@@ -401,7 +887,7 @@ function summonCharacters(count){
   if(META.unlocked.includes(character.id)){META.shards+=25;results.push({id:character.id,duplicate:true,shards:25})}
   else{META.unlocked.push(character.id);results.push({id:character.id,duplicate:false,shards:0})}
  }
- META.tickets-=count;saveMeta();
+ META.tickets-=count;META.stats.summons=(META.stats.summons||0)+count;checkAchievements();saveMeta();
  S.lastSummons=results;S.screen="summon";render();
 }
 function redeemCode(){
@@ -558,7 +1044,7 @@ function progressEchoes(ref){
  const nextAct=act+1,nextId=ids[nextAct],uid=String(ref).split("@").slice(1).join("@"),nextRef=nextId+"@"+uid;
  ["deck","hand","draw","discard","exhaust"].forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===ref?nextRef:card)});
  if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}
- S.echoAct=nextAct;S.echoUses=0;
+ S.echoAct=nextAct;S.echoUses=0;if(nextAct===3){META.stats.echo3=(META.stats.echo3||0)+1;checkAchievements()}
  say("에코즈가 ACT "+nextAct+"로 진화했다!");
  return nextRef;
 }
@@ -572,7 +1058,7 @@ function progressTusk(ref){
  const nextAct=act+1,nextId=ids[nextAct],uid=String(ref).split("@").slice(1).join("@"),nextRef=nextId+"@"+uid;
  ["deck","hand","draw","discard","exhaust"].forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===ref?nextRef:card)});
  if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}
- S.tuskAct=nextAct;S.tuskUses=0;
+ S.tuskAct=nextAct;S.tuskUses=0;if(nextAct===4){META.stats.tusk4=(META.stats.tusk4||0)+1;checkAchievements()}
  say("터스크가 ACT "+nextAct+"로 진화했다! 전용 기술이 강화됐다.");
  return nextRef;
 }
@@ -586,7 +1072,7 @@ function progressPucci(ref){
  const nextAct=act+1,nextId=ids[nextAct],uid=String(ref).split("@").slice(1).join("@"),nextRef=nextId+"@"+uid;
  ["deck","hand","draw","discard","exhaust"].forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===ref?nextRef:card)});
  if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}
- S.pucciAct=nextAct;S.pucciUses=0;
+ S.pucciAct=nextAct;S.pucciUses=0;if(nextAct===3){META.stats.madeInHeaven=(META.stats.madeInHeaven||0)+1;checkAchievements()}
  say(nextAct===2?"화이트스네이크가 C-MOON으로 각성했다!":"C-MOON이 메이드 인 헤븐으로 각성했다!");
  return nextRef;
 }
@@ -598,17 +1084,25 @@ function progressKira(ref){
  const uid=String(ref).split("@").slice(1).join("@"),nextRef="bitesDust@"+uid;
  ["deck","hand","draw","discard","exhaust"].forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===ref?nextRef:card)});
  if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}
- S.kiraAct=2;S.kiraUses=0;
+ S.kiraAct=2;S.kiraUses=0;META.stats.bitesDust=(META.stats.bitesDust||0)+1;checkAchievements();
  say("킬러 퀸이 바이츠 더 더스트로 각성했다!");
  return nextRef;
 }
+function progressStandEvolution(ref){
+ const routes={gyro:{from:"gyroSpin",to:"ballBreaker",need:3,name:"자이로의 황금장방형"},diego:{from:"scaryMonsters",to:"theWorldDiego",need:4,name:"디에고의 평행세계 각성"},valentine:{from:"d4c",to:"loveTrain",need:4,name:"D4C · 러브 트레인"}};
+ const cfg=routes[S.selectedCharacter];if(!cfg||baseCardId(ref)!==cfg.from)return ref;
+ S.standEvolutionUses=S.standEvolutionUses||{};S.standEvolved=S.standEvolved||{};if(S.standEvolved[S.selectedCharacter])return ref;
+ S.standEvolutionUses[S.selectedCharacter]=(S.standEvolutionUses[S.selectedCharacter]||0)+1;const used=S.standEvolutionUses[S.selectedCharacter];if(used<cfg.need){say(cfg.name+" 숙련 "+used+"/"+cfg.need+".");return ref}
+ const uid=String(ref).split("@").slice(1).join("@"),nextRef=cfg.to+"@"+uid;["deck","hand","draw","discard","exhaust"].forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===ref?nextRef:card)});
+ if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}S.standEvolved[S.selectedCharacter]=true;META.stats.evolutions=(META.stats.evolutions||0)+1;checkAchievements();say(cfg.name+" 각성 완료! 전용 카드가 "+getCard(cfg.to).name+"으로 진화했다.");return nextRef;
+}
 function transformSignature(from,to){const keys=["deck","hand","draw","discard","exhaust"];let found=null;for(const key of keys){const list=S[key]||[];const ref=list.find(card=>baseCardId(card)===from);if(ref){found=ref;break}}if(!found)return false;const next=to+"@"+String(found).split("@").slice(1).join("@");keys.forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===found?next:card)});if(S.upgrades&&S.upgrades[found]){S.upgrades[next]=S.upgrades[found];delete S.upgrades[found]}return true}
-function awardStandArrow(){S.hp=Math.max(1,S.hp-12);S.arrowFound=true;say("화살의 대가로 체력 12를 잃었다.");if(S.selectedCharacter==="giorno"&&!S.requiemAwakened&&transformSignature("goldExperience","ger")){S.requiemAwakened=true;S.requiemForm="GER";recordCodex("requiem_ger",true);say("스탠드 화살이 반응했다! 골드 익스피리언스가 레퀴엠으로 각성했다.")}else if(S.selectedCharacter==="polnareff"&&!S.requiemAwakened&&transformSignature("silverChariot","scr")){S.requiemAwakened=true;S.requiemForm="SCR";recordCodex("requiem_scr",true);say("스탠드 화살이 반응했다! 실버 채리엇이 레퀴엠으로 각성했다.")}else if(!S.relics.includes("arrow")){S.relics.push("arrow");say("화살의 힘을 얻었다. 매 턴 카드 1장을 추가로 뽑는다.")}else{addGold(35);say("이미 화살촉을 가지고 있다. 대신 골드 35를 얻었다.")}}
+function awardStandArrow(){S.hp=Math.max(1,S.hp-12);S.arrowFound=true;META.stats.arrows=(META.stats.arrows||0)+1;checkAchievements();say("화살의 대가로 체력 12를 잃었다.");if(S.selectedCharacter==="giorno"&&!S.requiemAwakened&&transformSignature("goldExperience","ger")){S.requiemAwakened=true;S.requiemForm="GER";META.stats.requiems=(META.stats.requiems||0)+1;recordCodex("requiem_ger",true);checkAchievements();say("스탠드 화살이 반응했다! 골드 익스피리언스가 레퀴엠으로 각성했다.")}else if(S.selectedCharacter==="polnareff"&&!S.requiemAwakened&&transformSignature("silverChariot","scr")){S.requiemAwakened=true;S.requiemForm="SCR";META.stats.requiems=(META.stats.requiems||0)+1;recordCodex("requiem_scr",true);checkAchievements();say("스탠드 화살이 반응했다! 실버 채리엇이 레퀴엠으로 각성했다.")}else if(!S.relics.includes("arrow")){S.relics.push("arrow");say("화살의 힘을 얻었다. 매 턴 카드 1장을 추가로 뽑는다.")}else{addGold(35);say("이미 화살촉을 가지고 있다. 대신 골드 35를 얻었다.")}}
 function playCard(index){
  if(S.screen!=="battle"||!S.hand[index])return;
  let ref=S.hand[index];const base=baseCardId(ref),c=getCard(ref);
  if(c.cost>S.energy)return;
- S.energy-=c.cost;S.hand.splice(index,1);
+ S.energy-=c.cost;S.hand.splice(index,1);META.stats.cardsPlayed=(META.stats.cardsPlayed||0)+1;rememberCard(base);checkAchievements();
  const level=cardUpgradeLevel(ref),v=(c.val||0)+(CARD_UPGRADE_BONUS[base]||0)*level;
  switch(c.effect){
  case"attack":hitEnemy(v);break;case"pierce":hitEnemy(v,true);break;
@@ -632,12 +1126,17 @@ function playCard(index){
  case"spin":S.player.spin=Math.min(3,(S.player.spin||0)+v);say("철구의 회전 충전 "+S.player.spin+"/3.");break;
  case"spinAttack":const charge=S.player.spin||0,spinDamage=v+charge*4+(S.spinMastery||0)*2;S.player.spin=0;hitEnemy(spinDamage);say("회전을 실은 공격! 추가 회전 "+charge+" · 숙련 "+(S.spinMastery||0)+".");break;
  case"horse":if(S.horse)S.horse.stamina=Math.min(S.horse.maxStamina,S.horse.stamina+v);drawCards(1);say("말과 호흡을 맞췄다. 말의 체력 "+(S.horse?S.horse.stamina:0)+"/"+(S.horse?S.horse.maxStamina:0)+".");break;
+ case"ballBreaker":hitEnemy(v+(S.player.spin||0)*3+(S.spinMastery||0)*3);S.player.spin=Math.min(3,(S.player.spin||0)+(c.spin||2));say("볼 브레이커! 황금장방형 회전이 적을 관통했다.");break;
+ case"d4c":hitEnemy(v);if(S.screen==="battle"){S.block+=(c.block||5);S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,2);say("D4C가 차원을 이동해 빈틈을 만들었다.")}break;
+ case"loveTrain":hitEnemy(v);if(S.screen==="battle"){S.block+=(c.block||12);S.player.zeroCounter=1;say("러브 트레인! 다음 공격을 무효화한다.")}break;
+ case"theWorldDiego":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.weak=Math.max(S.enemy.weak||0,c.weak||2);S.block+=(c.block||7);S.player.zeroCounter=1;say("평행세계 디에고가 시간을 정지했다.")}break;
  case"zipper":hitEnemy(v);if(S.screen==="battle")drawCards((c.draw??1)+level);say("지퍼를 열어 공격 후 카드를 "+((c.draw??1)+level)+"장 뽑았다.");break;
  case"echo1":hitEnemy(v);if(S.screen==="battle")drawCards((c.draw??1)+level);ref=progressEchoes(ref);break;case"echo2":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0)S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??1)+level);ref=progressEchoes(ref);break;case"echo3":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0)S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,(c.vuln??2)+level);break;case"killerBomb":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.bomb=(S.enemy.bomb||0)+(c.bomb||10)+2*level;S.enemy.bombTimer=1;say("킬러 퀸의 폭탄을 설치했다. 다음 턴 이후 폭발한다.")}ref=progressKira(ref);break;case"diver":hitEnemy(v);if(S.screen==="battle")S.block+=(c.block||5)+2*level;break;case"whiteSnake":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0)S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??1)+level);if(S.screen==="battle")drawCards((c.draw??2)+level);ref=progressPucci(ref);break;
  case"cMoon":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak||2)+level);S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,(c.vuln||1)+level);S.block+=(c.block||6)+2*level;say("중력 반전! 약화·취약을 부여하고 방어도 "+((c.block||6)+2*level)+" 획득.")}ref=progressPucci(ref);break;
  case"madeInHeaven":hitEnemy(v);if(S.screen==="battle"){const energy=c.energy??1,draw=c.draw??2;S.energy+=energy;drawCards(draw+level);say("시간이 가속됐다! 에너지 "+energy+"과 카드 "+(draw+level)+"장을 얻는다.")}break;
  case"bitesDust":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.bomb=(S.enemy.bomb||0)+(c.bomb||18)+2*level;S.enemy.bombTimer=1;S.player.timeLoopArmed=true;say("바이츠 더 더스트 발동! 폭탄을 설치하고 시간 역행을 준비한다.")}break;case"cream":hitEnemy(v);if(S.screen==="battle")say("크림 스타터로 체력 "+heal((c.heal||4)+level)+" 회복.");break;case"tusk":hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+(c.spin??1)+level);ref=progressTusk(ref);break;case"tusk2":if(S.enemy&&S.enemy.hp>0)S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??1)+level);hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+(c.spin??1)+level);ref=progressTusk(ref);break;case"tusk3":if(S.enemy&&S.enemy.hp>0)S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,(c.vuln??1)+level);hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+(c.spin??2)+level);ref=progressTusk(ref);break;case"tusk4":if(S.enemy&&S.enemy.hp>0){S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,(c.vuln??2)+level);S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??2)+level)}hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+(c.spin??3));break;
  }
+ ref=progressStandEvolution(ref);
  if(S.screen==="battle"){S.discard.push(ref);render()}else{save()}
 }
 function endTurn(){if(S.screen!=="battle")return;S.discard.push(...S.hand);S.hand=[];let e=S.enemy;if(e.bomb>0&&e.bombTimer===0){let bomb=e.bomb;e.bomb=0;e.hp=Math.max(0,e.hp-bomb);say("킬러 퀸 폭탄 폭발! "+bomb+" 피해.");if(e.hp<=0){winBattle();return}}else if(e.bomb>0&&e.bombTimer>0)e.bombTimer--;if(e.poison>0){let p=e.poison;e.hp=Math.max(0,e.hp-p);e.poison=Math.max(0,e.poison-2);say("독 피해 "+p+".");if(e.hp<=0){winBattle();return}}
