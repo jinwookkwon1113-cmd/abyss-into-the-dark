@@ -23,7 +23,7 @@ p{color:#aaa7bd;line-height:1.6}
 </main>
 <script>
 (async()=>{
-  const files=['part-01.txt','part-02.txt','part-03.txt','part-04.txt','part-05.txt','part-06.txt'];
+  const files=['part-01.txt','part-02.txt','part-03.txt','part-04a.txt','part-04b.txt','part-04c.txt','part-04d1.txt','part-04d2.txt','part-05.txt','part-06.txt'];
   const responses=await Promise.all(files.map(name=>fetch('payload/'+name,{cache:'no-cache'})));
   if(responses.some(response=>!response.ok)) throw new Error('게임 데이터 파일을 불러오지 못했습니다. 저장소의 payload 폴더를 확인해 주세요.');
   const encoded=(await Promise.all(responses.map(response=>response.text()))).join('').trim();

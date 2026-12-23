@@ -41,5 +41,5 @@
 
 ## 배포 파일 구성
 
-- `index.html`: 로더 및 브라우저 실행 화면
-- `payload/part-01.txt` ~ `payload/part-06.txt`: 압축된 게임 데이터 조각
+- `index.html`: 브라우저 실행 화면
+- `payload/part-01.txt` ~ `part-03.txt`, `part-04a.txt` ~ `part-04d2.txt`, `part-05.txt` ~ `part-06.txt`: 압축된 게임 데이터 조각
