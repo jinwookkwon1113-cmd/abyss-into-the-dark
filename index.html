@@ -125,66 +125,66 @@ const chapters=[
 ];
 
 const CARD={
- strike:{name:"스탠드 타격",cost:1,type:"공격",rarity:"기본",effect:"attack",val:6,desc:"적에게 6 피해."},
- guard:{name:"정교한 방어",cost:1,type:"스킬",rarity:"기본",effect:"block",val:5,desc:"방어도 5 획득."},
- impact:{name:"강력한 일격",cost:2,type:"공격",rarity:"일반",effect:"attack",val:14,desc:"적에게 14 피해."},
- read:{name:"상황 파악",cost:1,type:"스킬",rarity:"일반",effect:"draw",val:2,desc:"카드 2장을 뽑는다."},
- feint:{name:"빈틈 포착",cost:1,type:"스킬",rarity:"일반",effect:"vuln",val:4,desc:"적에게 취약 2를 부여하고 4 피해."},
- weaken:{name:"압박",cost:1,type:"공격",rarity:"일반",effect:"weak",val:5,desc:"적에게 약화 2를 부여하고 5 피해."},
- focus:{name:"투지",cost:1,type:"파워",rarity:"희귀",effect:"strength",val:2,desc:"이번 전투 동안 힘 2 획득."},
- mend:{name:"응급 처치",cost:1,type:"스킬",rarity:"일반",effect:"heal",val:5,desc:"체력을 5 회복한다."},
- barrage:{name:"연속 공격",cost:1,type:"공격",rarity:"일반",effect:"multi",val:4,hits:2,desc:"4 피해를 2회 준다."},
- pierce:{name:"틈새 찌르기",cost:1,type:"공격",rarity:"일반",effect:"pierce",val:9,desc:"방어를 무시하고 9 피해."},
- ora:{name:"오라오라 러시",cost:1,type:"공격",rarity:"희귀",effect:"multi",val:4,hits:3,desc:"4 피해를 3회 준다."},
- stop:{name:"시간 정지",cost:2,type:"공격",rarity:"희귀",effect:"time",val:15,desc:"15 피해. 적에게 약화 2, 방어도 5 획득."},
- restore:{name:"고쳐주겠어!",cost:1,type:"스킬",rarity:"희귀",effect:"restore",val:6,desc:"체력 6 회복, 방어도 5 획득."},
- crazy:{name:"크레이지 러시",cost:2,type:"공격",rarity:"희귀",effect:"multi",val:5,hits:4,desc:"5 피해를 4회 준다."},
- mend2:{name:"완전 수복",cost:2,type:"스킬",rarity:"희귀",effect:"heal",val:7,desc:"체력을 7 회복한다."},
- life:{name:"생명의 파동",cost:1,type:"스킬",rarity:"희귀",effect:"thorns",val:7,desc:"방어도 7 획득. 이번 전투 동안 반격 2."},
- gold:{name:"골드 익스피리언스",cost:2,type:"공격",rarity:"희귀",effect:"poison",val:7,poison:4,desc:"7 피해. 적에게 독 4 부여."},
- rush:{name:"골드 러시",cost:2,type:"공격",rarity:"희귀",effect:"multi",val:4,hits:4,desc:"4 피해를 4회 준다."},
+ strike:{name:"스탠드 타격",cost:1,type:"공격",rarity:"기본",effect:"attack",val:7,desc:"적에게 7 피해."},
+ guard:{name:"정교한 방어",cost:1,type:"스킬",rarity:"기본",effect:"block",val:7,desc:"방어도 7 획득."},
+ impact:{name:"강력한 일격",cost:2,type:"공격",rarity:"일반",effect:"attack",val:16,desc:"적에게 16 피해."},
+ read:{name:"상황 파악",cost:1,type:"스킬",rarity:"일반",effect:"draw",val:3,desc:"카드 3장을 뽑는다."},
+ feint:{name:"빈틈 포착",cost:1,type:"스킬",rarity:"일반",effect:"vuln",val:5,vuln:3,desc:"적에게 취약 3을 부여하고 5 피해."},
+ weaken:{name:"압박",cost:1,type:"공격",rarity:"일반",effect:"weak",val:6,weak:3,desc:"적에게 약화 3을 부여하고 6 피해."},
+ focus:{name:"투지",cost:1,type:"파워",rarity:"희귀",effect:"strength",val:3,desc:"이번 전투 동안 힘 3 획득."},
+ mend:{name:"응급 처치",cost:1,type:"스킬",rarity:"일반",effect:"heal",val:7,desc:"체력을 7 회복한다."},
+ barrage:{name:"연속 공격",cost:1,type:"공격",rarity:"일반",effect:"multi",val:5,hits:2,desc:"5 피해를 2회 준다."},
+ pierce:{name:"틈새 찌르기",cost:1,type:"공격",rarity:"일반",effect:"pierce",val:11,desc:"방어를 무시하고 11 피해."},
+ ora:{name:"오라오라 러시",cost:1,type:"공격",rarity:"희귀",effect:"multi",val:5,hits:3,desc:"5 피해를 3회 준다."},
+ stop:{name:"시간 정지",cost:2,type:"공격",rarity:"희귀",effect:"time",val:17,weak:3,block:7,desc:"17 피해. 적에게 약화 3, 방어도 7 획득."},
+ restore:{name:"고쳐주겠어!",cost:1,type:"스킬",rarity:"희귀",effect:"restore",val:8,block:7,desc:"체력 8 회복, 방어도 7 획득."},
+ crazy:{name:"크레이지 러시",cost:2,type:"공격",rarity:"희귀",effect:"multi",val:6,hits:4,desc:"6 피해를 4회 준다."},
+ mend2:{name:"완전 수복",cost:2,type:"스킬",rarity:"희귀",effect:"heal",val:9,desc:"체력을 9 회복한다."},
+ life:{name:"생명의 파동",cost:1,type:"스킬",rarity:"희귀",effect:"thorns",val:9,thorns:3,desc:"방어도 9 획득. 이번 전투 동안 반격 3."},
+ gold:{name:"골드 익스피리언스",cost:2,type:"공격",rarity:"희귀",effect:"poison",val:9,poison:5,desc:"9 피해. 적에게 독 5 부여."},
+ rush:{name:"골드 러시",cost:2,type:"공격",rarity:"희귀",effect:"multi",val:5,hits:4,desc:"5 피해를 4회 준다."},
  surge:{name:"기합 충전",cost:0,type:"스킬",rarity:"희귀",effect:"energy",val:1,desc:"에너지 1 획득하고 카드 1장 뽑기."},
- thread:{name:"실의 포박",cost:1,type:"공격",rarity:"희귀",effect:"thread",val:7,desc:"7 피해. 적에게 약화 2를 부여한다."},
- mobius:{name:"뫼비우스의 띠",cost:1,type:"스킬",rarity:"희귀",effect:"mobius",val:8,desc:"방어도 8과 반격 1을 얻는다."},
- heaven:{name:"천국의 가속",cost:2,type:"공격",rarity:"희귀",effect:"time",val:18,desc:"18 피해. 적에게 약화 2를 부여하고 방어도 5 획득."},
- steelball:{name:"철구 투척",cost:1,type:"공격",rarity:"희귀",effect:"pierce",val:10,desc:"방어를 무시하고 10 피해."},
- spin:{name:"황금장방형의 회전",cost:1,type:"스킬",rarity:"희귀",effect:"spin",val:1,desc:"철구의 회전 충전 1 획득."},
- spinAttack:{name:"무한의 회전",cost:1,type:"공격",rarity:"희귀",effect:"spinAttack",val:6,desc:"6 피해. 보유한 회전 충전마다 추가 피해 4."},
+ thread:{name:"실의 포박",cost:1,type:"공격",rarity:"희귀",effect:"thread",val:9,weak:3,desc:"9 피해. 적에게 약화 3을 부여한다."},
+ mobius:{name:"뫼비우스의 띠",cost:1,type:"스킬",rarity:"희귀",effect:"mobius",val:10,thorns:2,desc:"방어도 10과 반격 2를 얻는다."},
+ heaven:{name:"천국의 가속",cost:2,type:"공격",rarity:"희귀",effect:"time",val:20,weak:3,block:7,desc:"20 피해. 적에게 약화 3을 부여하고 방어도 7 획득."},
+ steelball:{name:"철구 투척",cost:1,type:"공격",rarity:"희귀",effect:"pierce",val:12,desc:"방어를 무시하고 12 피해."},
+ spin:{name:"황금장방형의 회전",cost:1,type:"스킬",rarity:"희귀",effect:"spin",val:2,desc:"철구의 회전 충전 2 획득."},
+ spinAttack:{name:"무한의 회전",cost:1,type:"공격",rarity:"희귀",effect:"spinAttack",val:8,desc:"8 피해. 보유한 회전 충전마다 추가 피해 4."},
  horseCall:{name:"슬로 댄서와 호흡",cost:1,type:"스킬",rarity:"일반",effect:"horse",val:1,desc:"말의 체력 1 회복하고 카드 1장 뽑는다."},
- starPlatinum:{name:"스타 핑거",cost:1,type:"공격",rarity:"전용",effect:"time",val:12,desc:"12 피해. 적 약화 2, 방어도 5 획득."},
+ starPlatinum:{name:"스타 핑거",cost:1,type:"공격",rarity:"전용",effect:"time",val:14,weak:3,block:6,desc:"14 피해. 적 약화 3, 방어도 6 획득."},
  theWorld:{name:"더 월드",cost:2,type:"공격",rarity:"전용",effect:"time",val:10,weak:1,block:4,desc:"10 피해. 적 약화 1, 방어도 4 획득."},
- silverChariot:{name:"실버 채리엇",cost:1,type:"공격",rarity:"전용",effect:"multi",val:5,hits:3,desc:"5 피해를 3회 준다."},
- scr:{name:"실버 채리엇 레퀴엠",cost:2,type:"공격",rarity:"전용 · 레퀴엠",effect:"requiem",val:7,hits:3,desc:"7 피해를 3회 준다. 적을 약화시키고 방어도 8을 얻는다."},
- hierophant:{name:"에메랄드 스플래시",cost:1,type:"공격",rarity:"전용",effect:"vuln",val:6,desc:"6 피해. 적에게 취약 2 부여."},
- crazyDiamond:{name:"도라아!",cost:1,type:"스킬",rarity:"전용",effect:"restore",val:7,desc:"체력 7 회복, 방어도 5 획득."},
- theHand:{name:"공간 삭제",cost:1,type:"공격",rarity:"전용",effect:"pierce",val:13,desc:"방어를 무시하고 13 피해."},
- heavensDoor:{name:"헤븐즈 도어",cost:1,type:"스킬",rarity:"전용",effect:"draw",val:3,desc:"카드 3장을 뽑는다."},
- goldExperience:{name:"골드 익스피리언스",cost:1,type:"공격",rarity:"전용",effect:"poison",val:8,poison:3,desc:"8 피해. 적에게 독 3 부여."},
- ger:{name:"골드 익스피리언스 레퀴엠",cost:2,type:"공격",rarity:"전용 · 레퀴엠",effect:"returnZero",val:15,desc:"15 피해. 적의 다음 공격을 1회 무효화하고 카드 1장을 뽑는다."},
- stickyFingers:{name:"지퍼 기습",cost:1,type:"공격",rarity:"전용",effect:"zipper",val:8,desc:"8 피해를 주고 카드 1장을 뽑는다."},
- sexPistols:{name:"피스톨즈 연사",cost:1,type:"공격",rarity:"전용",effect:"multi",val:4,hits:3,desc:"4 피해를 3회 준다."},
- stoneFree:{name:"스톤 프리",cost:1,type:"공격",rarity:"전용",effect:"thread",val:8,desc:"8 피해. 적 약화 2. 세 번 사용하면 방어도 6."},
- weatherReport:{name:"기상 조작",cost:1,type:"공격",rarity:"전용",effect:"weak",val:7,desc:"7 피해. 적에게 약화 2 부여."},
- kiss:{name:"스티커 분열",cost:1,type:"공격",rarity:"전용",effect:"multi",val:5,hits:2,desc:"5 피해를 2회 준다."},
- tusk:{name:"터스크 ACT 1",cost:1,type:"공격",rarity:"전용",effect:"tusk",val:7,desc:"7 피해를 주고 스핀 충전 1 획득."},tusk2:{name:"터스크 ACT 2",cost:1,type:"공격",rarity:"전용",effect:"tusk2",val:10,desc:"10 피해. 적 약화 1, 스핀 충전 1."},tusk3:{name:"터스크 ACT 3",cost:1,type:"공격",rarity:"전용",effect:"tusk3",val:12,desc:"12 피해. 적 취약 1, 스핀 충전 2."},tusk4:{name:"터스크 ACT 4",cost:2,type:"공격",rarity:"전용",effect:"tusk4",val:20,desc:"20 피해. 적 취약 2와 약화 2, 스핀 충전 3."},
- gyroSpin:{name:"황금장방형 스핀",cost:1,type:"스킬",rarity:"전용",effect:"spin",val:2,desc:"철구의 회전 충전 2 획득."},
- scaryMonsters:{name:"공룡화",cost:1,type:"파워",rarity:"전용",effect:"strength",val:3,desc:"이번 전투 동안 힘 3 획득."},
- hermitPurple:{name:"허밋 퍼플",cost:1,type:"스킬",rarity:"전용",effect:"draw",val:2,desc:"카드 2장을 뽑는다."},
- magicianRed:{name:"크로스 파이어 허리케인",cost:1,type:"공격",rarity:"전용",effect:"multi",val:5,hits:2,desc:"5 피해를 2회 준다."},
- theFool:{name:"더 풀",cost:1,type:"스킬",rarity:"전용",effect:"mobius",val:7,desc:"방어도 7과 반격 1을 얻는다."},
- echoAct1:{name:"에코즈 ACT 1",cost:1,type:"공격",rarity:"전용",effect:"echo1",val:6,desc:"6 피해를 주고 카드 1장을 뽑는다."},
- echoAct2:{name:"에코즈 ACT 2",cost:1,type:"공격",rarity:"전용",effect:"echo2",val:8,desc:"8 피해. 적에게 약화 1 부여."},
- echoAct3:{name:"에코즈 ACT 3",cost:1,type:"공격",rarity:"전용",effect:"echo3",val:8,desc:"8 피해. 적에게 취약 2 부여."},
- killerQueen:{name:"킬러 퀸",cost:1,type:"공격",rarity:"전용",effect:"killerBomb",val:8,bomb:10,desc:"8 피해. 적에게 시한폭탄 10 피해를 설치한다."},
- aerosmith:{name:"에어로스미스",cost:1,type:"공격",rarity:"전용",effect:"multi",val:4,hits:3,desc:"4 피해를 3회 준다."},
- purpleHaze:{name:"퍼플 헤이즈",cost:1,type:"공격",rarity:"전용",effect:"poison",val:6,poison:5,desc:"6 피해. 적에게 독 5 부여."},
- diverDown:{name:"다이버 다운",cost:1,type:"공격",rarity:"전용",effect:"diver",val:8,block:5,desc:"8 피해를 주고 방어도 5 획득."},
- whiteSnake:{name:"화이트스네이크",cost:1,type:"공격",rarity:"전용",effect:"whiteSnake",val:6,draw:2,desc:"6 피해. 카드 2장을 뽑고 적을 약화한다."},
- cMoon:{name:"C-MOON",cost:1,type:"공격",rarity:"전용",effect:"cMoon",val:9,weak:2,vuln:1,block:6,desc:"9 피해. 적 약화 2·취약 1, 방어도 6 획득."},
- madeInHeaven:{name:"메이드 인 헤븐",cost:1,type:"공격",rarity:"전용",effect:"madeInHeaven",val:10,desc:"10 피해. 에너지 1 획득, 카드 2장 드로우."},
- bitesDust:{name:"바이츠 더 더스트",cost:1,type:"공격",rarity:"전용",effect:"bitesDust",val:7,bomb:18,desc:"7 피해. 시한폭탄 18 설치. 전투 중 처음 치명타를 받으면 체력 35%로 시간 역행."},
- creamStarter:{name:"크림 스타터",cost:1,type:"스킬",rarity:"전용",effect:"cream",val:5,heal:4,desc:"5 피해를 주고 체력 4 회복."},
- mandom:{name:"맨덤",cost:1,type:"공격",rarity:"전용",effect:"time",val:8,weak:1,block:4,desc:"8 피해. 적 약화 1, 방어도 4 획득."}
+ silverChariot:{name:"실버 채리엇",cost:1,type:"공격",rarity:"전용",effect:"multi",val:6,hits:3,desc:"6 피해를 3회 준다."},
+ scr:{name:"실버 채리엇 레퀴엠",cost:2,type:"공격",rarity:"전용 · 레퀴엠",effect:"requiem",val:8,hits:3,weak:3,block:10,desc:"8 피해를 3회 준다. 적 약화 3, 방어도 10 획득."},
+ hierophant:{name:"에메랄드 스플래시",cost:1,type:"공격",rarity:"전용",effect:"vuln",val:8,vuln:3,desc:"8 피해. 적에게 취약 3 부여."},
+ crazyDiamond:{name:"도라아!",cost:1,type:"스킬",rarity:"전용",effect:"restore",val:10,block:7,desc:"체력 10 회복, 방어도 7 획득."},
+ theHand:{name:"공간 삭제",cost:1,type:"공격",rarity:"전용",effect:"pierce",val:16,desc:"방어를 무시하고 16 피해."},
+ heavensDoor:{name:"헤븐즈 도어",cost:1,type:"스킬",rarity:"전용",effect:"draw",val:4,desc:"카드 4장을 뽑는다."},
+ goldExperience:{name:"골드 익스피리언스",cost:1,type:"공격",rarity:"전용",effect:"poison",val:10,poison:4,desc:"10 피해. 적에게 독 4 부여."},
+ ger:{name:"골드 익스피리언스 레퀴엠",cost:2,type:"공격",rarity:"전용 · 레퀴엠",effect:"returnZero",val:17,desc:"17 피해. 적의 다음 공격을 1회 무효화하고 카드 1장을 뽑는다."},
+ stickyFingers:{name:"지퍼 기습",cost:1,type:"공격",rarity:"전용",effect:"zipper",val:10,draw:2,desc:"10 피해를 주고 카드 2장을 뽑는다."},
+ sexPistols:{name:"피스톨즈 연사",cost:1,type:"공격",rarity:"전용",effect:"multi",val:5,hits:3,desc:"5 피해를 3회 준다."},
+ stoneFree:{name:"스톤 프리",cost:1,type:"공격",rarity:"전용",effect:"thread",val:10,weak:3,desc:"10 피해. 적 약화 3. 세 번 사용하면 방어도 6."},
+ weatherReport:{name:"기상 조작",cost:1,type:"공격",rarity:"전용",effect:"weak",val:9,weak:3,desc:"9 피해. 적에게 약화 3 부여."},
+ kiss:{name:"스티커 분열",cost:1,type:"공격",rarity:"전용",effect:"multi",val:6,hits:2,desc:"6 피해를 2회 준다."},
+ tusk:{name:"터스크 ACT 1",cost:1,type:"공격",rarity:"전용",effect:"tusk",val:9,spin:2,desc:"9 피해를 주고 스핀 충전 2 획득."},tusk2:{name:"터스크 ACT 2",cost:1,type:"공격",rarity:"전용",effect:"tusk2",val:12,weak:2,spin:2,desc:"12 피해. 적 약화 2, 스핀 충전 2."},tusk3:{name:"터스크 ACT 3",cost:1,type:"공격",rarity:"전용",effect:"tusk3",val:14,vuln:2,spin:3,desc:"14 피해. 적 취약 2, 스핀 충전 3."},tusk4:{name:"터스크 ACT 4",cost:2,type:"공격",rarity:"전용",effect:"tusk4",val:23,weak:3,vuln:3,spin:3,desc:"23 피해. 적 취약 3과 약화 3, 스핀 충전 3."},
+ gyroSpin:{name:"황금장방형 스핀",cost:1,type:"스킬",rarity:"전용",effect:"spin",val:3,desc:"철구의 회전 충전 3 획득."},
+ scaryMonsters:{name:"공룡화",cost:1,type:"파워",rarity:"전용",effect:"strength",val:4,desc:"이번 전투 동안 힘 4 획득."},
+ hermitPurple:{name:"허밋 퍼플",cost:1,type:"스킬",rarity:"전용",effect:"draw",val:3,desc:"카드 3장을 뽑는다."},
+ magicianRed:{name:"크로스 파이어 허리케인",cost:1,type:"공격",rarity:"전용",effect:"multi",val:6,hits:2,desc:"6 피해를 2회 준다."},
+ theFool:{name:"더 풀",cost:1,type:"스킬",rarity:"전용",effect:"mobius",val:9,thorns:2,desc:"방어도 9와 반격 2를 얻는다."},
+ echoAct1:{name:"에코즈 ACT 1",cost:1,type:"공격",rarity:"전용",effect:"echo1",val:8,draw:2,desc:"8 피해를 주고 카드 2장을 뽑는다."},
+ echoAct2:{name:"에코즈 ACT 2",cost:1,type:"공격",rarity:"전용",effect:"echo2",val:10,weak:2,desc:"10 피해. 적에게 약화 2 부여."},
+ echoAct3:{name:"에코즈 ACT 3",cost:1,type:"공격",rarity:"전용",effect:"echo3",val:10,vuln:3,desc:"10 피해. 적에게 취약 3 부여."},
+ killerQueen:{name:"킬러 퀸",cost:1,type:"공격",rarity:"전용",effect:"killerBomb",val:10,bomb:13,desc:"10 피해. 적에게 시한폭탄 13 피해를 설치한다."},
+ aerosmith:{name:"에어로스미스",cost:1,type:"공격",rarity:"전용",effect:"multi",val:5,hits:3,desc:"5 피해를 3회 준다."},
+ purpleHaze:{name:"퍼플 헤이즈",cost:1,type:"공격",rarity:"전용",effect:"poison",val:8,poison:6,desc:"8 피해. 적에게 독 6 부여."},
+ diverDown:{name:"다이버 다운",cost:1,type:"공격",rarity:"전용",effect:"diver",val:10,block:7,desc:"10 피해를 주고 방어도 7 획득."},
+ whiteSnake:{name:"화이트스네이크",cost:1,type:"공격",rarity:"전용",effect:"whiteSnake",val:8,draw:3,weak:2,desc:"8 피해. 카드 3장을 뽑고 적을 약화한다."},
+ cMoon:{name:"C-MOON",cost:1,type:"공격",rarity:"전용",effect:"cMoon",val:11,weak:3,vuln:2,block:8,desc:"11 피해. 적 약화 3·취약 2, 방어도 8 획득."},
+ madeInHeaven:{name:"메이드 인 헤븐",cost:1,type:"공격",rarity:"전용",effect:"madeInHeaven",val:13,energy:1,draw:3,desc:"13 피해. 에너지 1 획득, 카드 3장 드로우."},
+ bitesDust:{name:"바이츠 더 더스트",cost:1,type:"공격",rarity:"전용",effect:"bitesDust",val:9,bomb:20,desc:"9 피해. 시한폭탄 20 설치. 치명타를 받으면 체력 35%로 시간 역행."},
+ creamStarter:{name:"크림 스타터",cost:1,type:"스킬",rarity:"전용",effect:"cream",val:7,heal:6,desc:"7 피해를 주고 체력 6 회복."},
+ mandom:{name:"맨덤",cost:1,type:"공격",rarity:"전용",effect:"time",val:10,weak:2,block:6,desc:"10 피해. 적 약화 2, 방어도 6 획득."}
 };
 const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:1,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1,starPlatinum:2,theWorld:1,silverChariot:1,ger:3,scr:2,hierophant:2,crazyDiamond:3,theHand:3,heavensDoor:1,goldExperience:3,stickyFingers:2,sexPistols:1,stoneFree:2,weatherReport:2,kiss:1,tusk:2,tusk2:2,tusk3:3,tusk4:4,gyroSpin:1,scaryMonsters:1,hermitPurple:1,magicianRed:1,theFool:2,echoAct1:1,echoAct2:2,echoAct3:2,killerQueen:2,aerosmith:1,purpleHaze:1,diverDown:2,whiteSnake:1,cMoon:2,madeInHeaven:3,bitesDust:2,creamStarter:1,mandom:1};
 const CARD_UPGRADED_DESC={
@@ -456,43 +456,43 @@ function cardUpgradeLevel(ref){return clamp(Number(S.upgrades[ref])||0,0,3)}
 function cardText(id){
  const base=baseCardId(id),c=getCard(id),level=cardUpgradeLevel(id);
  if(!level)return c.desc;
- if(level===1&&CARD_UPGRADED_DESC[base])return CARD_UPGRADED_DESC[base];
+ // Rebalanced card descriptions are calculated from their live effect values.
  const v=(c.val||0)+(CARD_UPGRADE_BONUS[base]||0)*level;
  switch(c.effect){
   case"attack":return "적에게 "+v+" 피해.";
   case"pierce":return "방어를 무시하고 "+v+" 피해.";
   case"block":return "방어도 "+v+" 획득.";
   case"draw":return "카드 "+v+"장을 뽑는다.";
-  case"vuln":return "적에게 취약 "+(2+level)+"을 부여하고 "+v+" 피해.";
-  case"weak":return "적에게 약화 "+(2+level)+"를 부여하고 "+v+" 피해.";
+  case"vuln":return "적에게 취약 "+((c.vuln??2)+level)+"을 부여하고 "+v+" 피해.";
+  case"weak":return "적에게 약화 "+((c.weak??2)+level)+"를 부여하고 "+v+" 피해.";
   case"strength":return "이번 전투 동안 힘 "+v+" 획득.";
   case"heal":return "체력을 "+v+" 회복한다.";
   case"multi":return v+" 피해를 "+(c.hits||2)+"회 준다.";
   case"time":return v+" 피해. 적 약화 "+((c.weak??2)+level)+", 방어도 "+((c.block??5)+2*level)+" 획득.";
-  case"restore":return "체력 "+v+" 회복, 방어도 "+(5+2*level)+" 획득.";
-  case"thorns":return "방어도 "+v+" 획득. 이번 전투 동안 반격 "+(2+level)+".";
+  case"restore":return "체력 "+v+" 회복, 방어도 "+((c.block??5)+2*level)+" 획득.";
+  case"thorns":return "방어도 "+v+" 획득. 이번 전투 동안 반격 "+((c.thorns??2)+level)+".";
   case"poison":return v+" 피해. 적에게 독 "+((c.poison||4)+level)+" 부여.";
   case"energy":return "에너지 "+v+" 획득하고 카드 1장 뽑기.";
-  case"thread":return "적에게 약화 "+(2+level)+"를 부여하고 "+v+" 피해. 세 번 사용하면 방어도 6.";
-  case"mobius":return "방어도 "+v+"와 반격 "+(1+level)+"을 얻는다.";
+  case"thread":return "적에게 약화 "+((c.weak??2)+level)+"를 부여하고 "+v+" 피해. 세 번 사용하면 방어도 6.";
+  case"mobius":return "방어도 "+v+"와 반격 "+((c.thorns??1)+level)+"을 얻는다.";
   case"spin":return "철구의 회전 충전 "+Math.min(3,v)+" 획득.";
   case"spinAttack":return v+" 피해. 보유한 회전 충전마다 추가 피해 4.";
   case"horse":return "말의 체력 "+v+" 회복하고 카드 1장 뽑는다.";
-  case"zipper":return v+" 피해를 주고 카드 1장을 뽑는다.";
+  case"zipper":return v+" 피해를 주고 카드 "+((c.draw??1)+level)+"장을 뽑는다.";
   case"returnZero":return "적에게 "+v+" 피해. 다음 공격을 1회 무효화하고 카드 1장을 뽑는다.";
-  case"requiem":return v+" 피해를 "+(c.hits||3)+"회 준다. 적 약화 "+(2+level)+" 및 방어도 "+(8+level)+" 획득.";
-  case"tusk":return v+" 피해를 주고 스핀 충전 "+Math.min(3,1+level)+" 획득.";
-  case"tusk2":return v+" 피해. 적 약화 "+(1+level)+", 스핀 충전 "+Math.min(3,1+level)+".";
-  case"tusk3":return v+" 피해. 적 취약 "+(1+level)+", 스핀 충전 "+Math.min(3,2+level)+".";
-  case"tusk4":return v+" 피해. 적 취약 "+(2+level)+", 약화 "+(2+level)+", 스핀 충전 3.";
-  case"echo1":return v+" 피해를 주고 카드 1장을 뽑는다.";
-  case"echo2":return v+" 피해. 적에게 약화 "+(1+level)+" 부여.";
-  case"echo3":return v+" 피해. 적에게 취약 "+(2+level)+" 부여.";
+  case"requiem":return v+" 피해를 "+(c.hits||3)+"회 준다. 적 약화 "+((c.weak??2)+level)+" 및 방어도 "+((c.block??8)+level)+" 획득.";
+  case"tusk":return v+" 피해를 주고 스핀 충전 "+Math.min(3,(c.spin??1)+level)+" 획득.";
+  case"tusk2":return v+" 피해. 적 약화 "+((c.weak??1)+level)+", 스핀 충전 "+Math.min(3,(c.spin??1)+level)+".";
+  case"tusk3":return v+" 피해. 적 취약 "+((c.vuln??1)+level)+", 스핀 충전 "+Math.min(3,(c.spin??2)+level)+".";
+  case"tusk4":return v+" 피해. 적 취약 "+((c.vuln??2)+level)+", 약화 "+((c.weak??2)+level)+", 스핀 충전 "+Math.min(3,c.spin??3)+".";
+  case"echo1":return v+" 피해를 주고 카드 "+((c.draw??1)+level)+"장을 뽑는다.";
+  case"echo2":return v+" 피해. 적에게 약화 "+((c.weak??1)+level)+" 부여.";
+  case"echo3":return v+" 피해. 적에게 취약 "+((c.vuln??2)+level)+" 부여.";
   case"killerBomb":return v+" 피해. 적에게 시한폭탄 "+((c.bomb||10)+2*level)+" 피해를 설치한다.";
   case"diver":return v+" 피해를 주고 방어도 "+((c.block||5)+2*level)+" 획득.";
-  case"whiteSnake":return v+" 피해. 카드 "+((c.draw||2)+level)+"장을 뽑고 적을 약화한다.";
+  case"whiteSnake":return v+" 피해. 카드 "+((c.draw??2)+level)+"장을 뽑고 적 약화 "+((c.weak??1)+level)+"을 부여한다.";
   case"cMoon":return v+" 피해. 적 약화 "+((c.weak||2)+level)+"·취약 "+((c.vuln||1)+level)+", 방어도 "+((c.block||6)+2*level)+" 획득.";
-  case"madeInHeaven":return v+" 피해. 에너지 1 획득, 카드 2장 드로우.";
+  case"madeInHeaven":return v+" 피해. 에너지 "+(c.energy??1)+" 획득, 카드 "+((c.draw??2)+level)+"장 드로우.";
   case"bitesDust":return v+" 피해. 시한폭탄 "+((c.bomb||18)+2*level)+" 설치. 전투 중 처음 치명타를 받으면 체력 35%로 시간 역행.";
   case"cream":return v+" 피해를 주고 체력 "+((c.heal||4)+level)+" 회복.";
   default:return CARD_UPGRADED_DESC[base]||c.desc;
@@ -575,28 +575,28 @@ function playCard(index){
  case"attack":hitEnemy(v);break;case"pierce":hitEnemy(v,true);break;
  case"block":S.block+=v;say("방어도 "+v+" 획득.");break;
  case"draw":drawCards(v);say("카드 "+v+"장 드로우.");break;
- case"vuln":S.enemy.vulnerable=2+level;hitEnemy(v);say("적에게 취약 "+(2+level)+" 부여.");break;
- case"weak":S.enemy.weak=2+level;hitEnemy(v);say("적에게 약화 "+(2+level)+" 부여.");break;
+ case"vuln":S.enemy.vulnerable=(c.vuln??2)+level;hitEnemy(v);say("적에게 취약 "+((c.vuln??2)+level)+" 부여.");break;
+ case"weak":S.enemy.weak=(c.weak??2)+level;hitEnemy(v);say("적에게 약화 "+((c.weak??2)+level)+" 부여.");break;
  case"strength":S.player.strength+=v;say("힘이 "+v+" 증가.");break;
  case"heal":say("체력 "+heal(v)+" 회복.");break;
  case"multi":for(let k=0;k<(c.hits||2)&&S.enemy&&S.enemy.hp>0;k++)hitEnemy(v);break;
  case"time":hitEnemy(v);if(S.enemy&&S.enemy.hp>0)S.enemy.weak=(c.weak??2)+level;S.block+=(c.block??5)+2*level;say("시간의 틈을 읽어 방어도 "+((c.block??5)+2*level)+" 획득.");break;
- case"restore":say("체력 "+heal(v)+" 회복.");S.block+=5+2*level;break;
- case"thorns":S.block+=v;S.player.thorns+=2+level;say("방어도 "+v+" 및 반격 "+(2+level)+" 획득.");break;
+ case"restore":say("체력 "+heal(v)+" 회복.");S.block+=(c.block??5)+2*level;break;
+ case"thorns":S.block+=v;S.player.thorns+=(c.thorns??2)+level;say("방어도 "+v+" 및 반격 "+((c.thorns??2)+level)+" 획득.");break;
  case"poison":hitEnemy(v);let poison=(c.poison||4)+level;if(S.enemy&&S.enemy.hp>0)S.enemy.poison+=poison;say("적에게 독 "+poison+" 부여.");break;
  case"energy":S.energy+=v;drawCards(1);say("에너지 "+v+" 획득.");break;
  case"returnZero":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.player.zeroCounter=1;drawCards(1);say("적의 다음 공격을 0으로 되돌릴 준비를 마쳤다.")}break;
- case"requiem":for(let k=0;k<(c.hits||3)&&S.screen==="battle"&&S.enemy&&S.enemy.hp>0;k++)hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.weak=Math.max(S.enemy.weak||0,2+level);S.block+=8+level;say("레퀴엠의 빛이 적을 약화시키고 방어도 "+(8+level)+"을 만들었다.")}break;
- case"thread":hitEnemy(v);if(S.enemy&&S.enemy.hp>0)S.enemy.weak=2+level;S.player.thread=(S.player.thread||0)+1;if(S.player.thread>=3){S.player.thread=0;S.block+=6;say("세 가닥의 실이 연결됐다. 방어도 6 획득.")}break;
- case"mobius":S.block+=v;S.player.thorns+=1+level;say("뫼비우스의 결계: 방어도 "+v+", 반격 "+(1+level)+".");break;
+ case"requiem":for(let k=0;k<(c.hits||3)&&S.screen==="battle"&&S.enemy&&S.enemy.hp>0;k++)hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??2)+level);S.block+=(c.block??8)+level;say("레퀴엠의 빛이 적을 약화시키고 방어도 "+((c.block??8)+level)+"을 만들었다.")}break;
+ case"thread":hitEnemy(v);if(S.enemy&&S.enemy.hp>0)S.enemy.weak=(c.weak??2)+level;S.player.thread=(S.player.thread||0)+1;if(S.player.thread>=3){S.player.thread=0;S.block+=6;say("세 가닥의 실이 연결됐다. 방어도 6 획득.")}break;
+ case"mobius":S.block+=v;S.player.thorns+=(c.thorns??1)+level;say("뫼비우스의 결계: 방어도 "+v+", 반격 "+((c.thorns??1)+level)+".");break;
  case"spin":S.player.spin=Math.min(3,(S.player.spin||0)+v);say("철구의 회전 충전 "+S.player.spin+"/3.");break;
  case"spinAttack":const charge=S.player.spin||0,spinDamage=v+charge*4+(S.spinMastery||0)*2;S.player.spin=0;hitEnemy(spinDamage);say("회전을 실은 공격! 추가 회전 "+charge+" · 숙련 "+(S.spinMastery||0)+".");break;
  case"horse":if(S.horse)S.horse.stamina=Math.min(S.horse.maxStamina,S.horse.stamina+v);drawCards(1);say("말과 호흡을 맞췄다. 말의 체력 "+(S.horse?S.horse.stamina:0)+"/"+(S.horse?S.horse.maxStamina:0)+".");break;
- case"zipper":hitEnemy(v);if(S.screen==="battle")drawCards(1);say("지퍼를 열어 공격 후 카드를 1장 뽑았다.");break;
- case"echo1":hitEnemy(v);if(S.screen==="battle")drawCards(1);ref=progressEchoes(ref);break;case"echo2":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0)S.enemy.weak=Math.max(S.enemy.weak||0,1+level);ref=progressEchoes(ref);break;case"echo3":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0)S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,2+level);break;case"killerBomb":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.bomb=(S.enemy.bomb||0)+(c.bomb||10)+2*level;S.enemy.bombTimer=1;say("킬러 퀸의 폭탄을 설치했다. 다음 턴 이후 폭발한다.")}ref=progressKira(ref);break;case"diver":hitEnemy(v);if(S.screen==="battle")S.block+=(c.block||5)+2*level;break;case"whiteSnake":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0)S.enemy.weak=Math.max(S.enemy.weak||0,1+level);if(S.screen==="battle")drawCards((c.draw||2)+level);ref=progressPucci(ref);break;
+ case"zipper":hitEnemy(v);if(S.screen==="battle")drawCards((c.draw??1)+level);say("지퍼를 열어 공격 후 카드를 "+((c.draw??1)+level)+"장 뽑았다.");break;
+ case"echo1":hitEnemy(v);if(S.screen==="battle")drawCards((c.draw??1)+level);ref=progressEchoes(ref);break;case"echo2":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0)S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??1)+level);ref=progressEchoes(ref);break;case"echo3":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0)S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,(c.vuln??2)+level);break;case"killerBomb":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.bomb=(S.enemy.bomb||0)+(c.bomb||10)+2*level;S.enemy.bombTimer=1;say("킬러 퀸의 폭탄을 설치했다. 다음 턴 이후 폭발한다.")}ref=progressKira(ref);break;case"diver":hitEnemy(v);if(S.screen==="battle")S.block+=(c.block||5)+2*level;break;case"whiteSnake":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0)S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??1)+level);if(S.screen==="battle")drawCards((c.draw??2)+level);ref=progressPucci(ref);break;
  case"cMoon":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak||2)+level);S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,(c.vuln||1)+level);S.block+=(c.block||6)+2*level;say("중력 반전! 약화·취약을 부여하고 방어도 "+((c.block||6)+2*level)+" 획득.")}ref=progressPucci(ref);break;
- case"madeInHeaven":hitEnemy(v);if(S.screen==="battle"){S.energy+=1;drawCards(2);say("시간이 가속됐다! 에너지 1과 카드 2장을 얻는다.")}break;
- case"bitesDust":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.bomb=(S.enemy.bomb||0)+(c.bomb||18)+2*level;S.enemy.bombTimer=1;S.player.timeLoopArmed=true;say("바이츠 더 더스트 발동! 폭탄을 설치하고 시간 역행을 준비한다.")}break;case"cream":hitEnemy(v);if(S.screen==="battle")say("크림 스타터로 체력 "+heal((c.heal||4)+level)+" 회복.");break;case"tusk":hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+1+level);ref=progressTusk(ref);break;case"tusk2":if(S.enemy&&S.enemy.hp>0)S.enemy.weak=Math.max(S.enemy.weak||0,1+level);hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+1+level);ref=progressTusk(ref);break;case"tusk3":if(S.enemy&&S.enemy.hp>0)S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,1+level);hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+2+level);ref=progressTusk(ref);break;case"tusk4":if(S.enemy&&S.enemy.hp>0){S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,2+level);S.enemy.weak=Math.max(S.enemy.weak||0,2+level)}hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+3);break;
+ case"madeInHeaven":hitEnemy(v);if(S.screen==="battle"){const energy=c.energy??1,draw=c.draw??2;S.energy+=energy;drawCards(draw+level);say("시간이 가속됐다! 에너지 "+energy+"과 카드 "+(draw+level)+"장을 얻는다.")}break;
+ case"bitesDust":hitEnemy(v);if(S.screen==="battle"&&S.enemy&&S.enemy.hp>0){S.enemy.bomb=(S.enemy.bomb||0)+(c.bomb||18)+2*level;S.enemy.bombTimer=1;S.player.timeLoopArmed=true;say("바이츠 더 더스트 발동! 폭탄을 설치하고 시간 역행을 준비한다.")}break;case"cream":hitEnemy(v);if(S.screen==="battle")say("크림 스타터로 체력 "+heal((c.heal||4)+level)+" 회복.");break;case"tusk":hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+(c.spin??1)+level);ref=progressTusk(ref);break;case"tusk2":if(S.enemy&&S.enemy.hp>0)S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??1)+level);hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+(c.spin??1)+level);ref=progressTusk(ref);break;case"tusk3":if(S.enemy&&S.enemy.hp>0)S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,(c.vuln??1)+level);hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+(c.spin??2)+level);ref=progressTusk(ref);break;case"tusk4":if(S.enemy&&S.enemy.hp>0){S.enemy.vulnerable=Math.max(S.enemy.vulnerable||0,(c.vuln??2)+level);S.enemy.weak=Math.max(S.enemy.weak||0,(c.weak??2)+level)}hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+(c.spin??3));break;
  }
  if(S.screen==="battle"){S.discard.push(ref);render()}else{save()}
 }
