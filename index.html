@@ -163,19 +163,24 @@ const CARD={
  creamStarter:{name:"크림 스타터",cost:1,type:"스킬",rarity:"전용",effect:"cream",val:5,heal:4,desc:"5 피해를 주고 체력 4 회복."},
  mandom:{name:"맨덤",cost:1,type:"공격",rarity:"전용",effect:"time",val:8,weak:1,block:4,desc:"8 피해. 적 약화 1, 방어도 4 획득."}
 };
-const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:4,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1,starPlatinum:2,theWorld:3,silverChariot:1,hierophant:2,crazyDiamond:3,theHand:3,heavensDoor:1,goldExperience:3,stickyFingers:2,sexPistols:1,stoneFree:2,weatherReport:2,kiss:1,tusk:2,tusk2:2,tusk3:3,tusk4:4,gyroSpin:1,scaryMonsters:1};
+const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:1,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1,starPlatinum:2,theWorld:1,silverChariot:1,hierophant:2,crazyDiamond:3,theHand:3,heavensDoor:1,goldExperience:3,stickyFingers:2,sexPistols:1,stoneFree:2,weatherReport:2,kiss:1,tusk:2,tusk2:2,tusk3:3,tusk4:4,gyroSpin:1,scaryMonsters:1,hermitPurple:1,magicianRed:1,theFool:2,echoAct1:1,echoAct2:2,echoAct3:2,killerQueen:2,aerosmith:1,purpleHaze:1,diverDown:2,whiteSnake:1,creamStarter:1,mandom:1};
 const CARD_UPGRADED_DESC={
  strike:"적에게 9 피해.",guard:"방어도 8 획득.",impact:"적에게 18 피해.",read:"카드 3장을 뽑는다.",
  feint:"적에게 취약 3을 부여하고 6 피해.",weaken:"적에게 약화 3을 부여하고 7 피해.",
  focus:"이번 전투 동안 힘 3 획득.",mend:"체력을 8 회복한다.",barrage:"5 피해를 2회 준다.",
  pierce:"방어를 무시하고 12 피해.",ora:"5 피해를 3회 준다.",stop:"19 피해. 적에게 약화 3, 방어도 7 획득.",
- restore:"체력 9 회복, 방어도 7 획득.",crazy:"6 피해를 4회 준다.",mend2:"체력을 16 회복한다.",
+ restore:"체력 9 회복, 방어도 7 획득.",crazy:"6 피해를 4회 준다.",mend2:"체력을 8 회복한다.",
  life:"방어도 10 획득. 이번 전투 동안 반격 3.",gold:"10 피해. 적에게 독 5 부여.",
  rush:"5 피해를 4회 준다.",surge:"에너지 2 획득하고 카드 1장 뽑기.",
  thread:"적에게 약화 3을 부여하고 9 피해.",mobius:"방어도 11과 반격 2를 얻는다.",
  heaven:"22 피해. 적에게 약화 3을 부여하고 방어도 7 획득.",
  steelball:"방어를 무시하고 13 피해.",spin:"철구의 회전 충전 2 획득.",
- spinAttack:"8 피해. 보유한 회전 충전마다 추가 피해 4.",horseCall:"말의 체력 2 회복하고 카드 1장 뽑는다.",starPlatinum:"14 피해. 적 약화 3, 방어도 7 획득.",theWorld:"20 피해. 적 약화 3, 방어도 9 획득.",silverChariot:"6 피해를 3회 준다.",hierophant:"8 피해. 적에게 취약 3 부여.",crazyDiamond:"체력 10 회복, 방어도 7 획득.",theHand:"방어를 무시하고 16 피해.",heavensDoor:"카드 4장을 뽑는다.",goldExperience:"11 피해. 적에게 독 4 부여.",stickyFingers:"10 피해를 주고 카드 2장을 뽑는다.",sexPistols:"5 피해를 3회 준다.",stoneFree:"10 피해. 적 약화 3. 세 번 사용하면 방어도 6.",weatherReport:"9 피해. 적에게 약화 3 부여.",kiss:"6 피해를 2회 준다.",tusk:"9 피해를 주고 스핀 충전 2 획득.",tusk2:"12 피해. 적 약화 2, 스핀 충전 2.",tusk3:"15 피해. 적 취약 2, 스핀 충전 3.",tusk4:"24 피해. 적 취약 3과 약화 3, 스핀 충전 3.",gyroSpin:"철구의 회전 충전 3 획득.",scaryMonsters:"이번 전투 동안 힘 4 획득."
+ spinAttack:"8 피해. 보유한 회전 충전마다 추가 피해 4.",horseCall:"말의 체력 2 회복하고 카드 1장 뽑는다.",starPlatinum:"14 피해. 적 약화 3, 방어도 7 획득.",theWorld:"11 피해. 적 약화 2, 방어도 6 획득.",silverChariot:"6 피해를 3회 준다.",hierophant:"8 피해. 적에게 취약 3 부여.",crazyDiamond:"체력 10 회복, 방어도 7 획득.",theHand:"방어를 무시하고 16 피해.",heavensDoor:"카드 4장을 뽑는다.",goldExperience:"11 피해. 적에게 독 4 부여.",stickyFingers:"10 피해를 주고 카드 2장을 뽑는다.",sexPistols:"5 피해를 3회 준다.",stoneFree:"10 피해. 적 약화 3. 세 번 사용하면 방어도 6.",weatherReport:"9 피해. 적에게 약화 3 부여.",kiss:"6 피해를 2회 준다.",tusk:"9 피해를 주고 스핀 충전 2 획득.",tusk2:"12 피해. 적 약화 2, 스핀 충전 2.",tusk3:"15 피해. 적 취약 2, 스핀 충전 3.",tusk4:"24 피해. 적 취약 3과 약화 3, 스핀 충전 3.",gyroSpin:"철구의 회전 충전 3 획득.",scaryMonsters:"이번 전투 동안 힘 4 획득.",
+ hermitPurple:"카드 3장을 뽑는다.",magicianRed:"6 피해를 2회 준다.",theFool:"방어도 9와 반격 2를 얻는다.",
+ echoAct1:"7 피해를 주고 카드 1장을 뽑는다.",echoAct2:"10 피해. 적에게 약화 2 부여.",echoAct3:"10 피해. 적에게 취약 3 부여.",
+ killerQueen:"9 피해. 적에게 시한폭탄 12 피해를 설치한다.",aerosmith:"5 피해를 3회 준다.",purpleHaze:"7 피해. 적에게 독 6 부여.",
+ diverDown:"10 피해를 주고 방어도 7 획득.",whiteSnake:"7 피해. 카드 3장을 뽑고 적을 약화한다.",
+ creamStarter:"6 피해를 주고 체력 5 회복.",mandom:"9 피해. 적 약화 2, 방어도 6 획득."
 };
 const POOL=[
  ["impact","read","feint","weaken","mend","barrage","pierce","focus","surge"],
@@ -408,7 +413,47 @@ function availableNodeIds(){return S.mapEdges.filter(e=>e.from===S.lastNode).map
 function addGold(n){S.gold=Math.max(0,S.gold+n)}
 function heal(n){const before=S.hp;S.hp=Math.min(S.maxHp,S.hp+n);return S.hp-before}
 function getCard(id){return CARD[baseCardId(id)]||CARD.strike}
-function cardText(id){const base=baseCardId(id),c=getCard(id);return S.upgrades[id]?(CARD_UPGRADED_DESC[base]||c.desc):c.desc;}
+function cardUpgradeLevel(ref){return clamp(Number(S.upgrades[ref])||0,0,3)}
+function cardText(id){
+ const base=baseCardId(id),c=getCard(id),level=cardUpgradeLevel(id);
+ if(!level)return c.desc;
+ if(level===1&&CARD_UPGRADED_DESC[base])return CARD_UPGRADED_DESC[base];
+ const v=(c.val||0)+(CARD_UPGRADE_BONUS[base]||0)*level;
+ switch(c.effect){
+  case"attack":return "적에게 "+v+" 피해.";
+  case"pierce":return "방어를 무시하고 "+v+" 피해.";
+  case"block":return "방어도 "+v+" 획득.";
+  case"draw":return "카드 "+v+"장을 뽑는다.";
+  case"vuln":return "적에게 취약 "+(2+level)+"을 부여하고 "+v+" 피해.";
+  case"weak":return "적에게 약화 "+(2+level)+"를 부여하고 "+v+" 피해.";
+  case"strength":return "이번 전투 동안 힘 "+v+" 획득.";
+  case"heal":return "체력을 "+v+" 회복한다.";
+  case"multi":return v+" 피해를 "+(c.hits||2)+"회 준다.";
+  case"time":return v+" 피해. 적 약화 "+((c.weak??2)+level)+", 방어도 "+((c.block??5)+2*level)+" 획득.";
+  case"restore":return "체력 "+v+" 회복, 방어도 "+(5+2*level)+" 획득.";
+  case"thorns":return "방어도 "+v+" 획득. 이번 전투 동안 반격 "+(2+level)+".";
+  case"poison":return v+" 피해. 적에게 독 "+((c.poison||4)+level)+" 부여.";
+  case"energy":return "에너지 "+v+" 획득하고 카드 1장 뽑기.";
+  case"thread":return "적에게 약화 "+(2+level)+"를 부여하고 "+v+" 피해. 세 번 사용하면 방어도 6.";
+  case"mobius":return "방어도 "+v+"와 반격 "+(1+level)+"을 얻는다.";
+  case"spin":return "철구의 회전 충전 "+Math.min(3,v)+" 획득.";
+  case"spinAttack":return v+" 피해. 보유한 회전 충전마다 추가 피해 4.";
+  case"horse":return "말의 체력 "+v+" 회복하고 카드 1장 뽑는다.";
+  case"zipper":return v+" 피해를 주고 카드 1장을 뽑는다.";
+  case"tusk":return v+" 피해를 주고 스핀 충전 "+Math.min(3,1+level)+" 획득.";
+  case"tusk2":return v+" 피해. 적 약화 "+(1+level)+", 스핀 충전 "+Math.min(3,1+level)+".";
+  case"tusk3":return v+" 피해. 적 취약 "+(1+level)+", 스핀 충전 "+Math.min(3,2+level)+".";
+  case"tusk4":return v+" 피해. 적 취약 "+(2+level)+", 약화 "+(2+level)+", 스핀 충전 3.";
+  case"echo1":return v+" 피해를 주고 카드 1장을 뽑는다.";
+  case"echo2":return v+" 피해. 적에게 약화 "+(1+level)+" 부여.";
+  case"echo3":return v+" 피해. 적에게 취약 "+(2+level)+" 부여.";
+  case"killerBomb":return v+" 피해. 적에게 시한폭탄 "+((c.bomb||10)+2*level)+" 피해를 설치한다.";
+  case"diver":return v+" 피해를 주고 방어도 "+((c.block||5)+2*level)+" 획득.";
+  case"whiteSnake":return v+" 피해. 카드 "+((c.draw||2)+level)+"장을 뽑고 적을 약화한다.";
+  case"cream":return v+" 피해를 주고 체력 "+((c.heal||4)+level)+" 회복.";
+  default:return CARD_UPGRADED_DESC[base]||c.desc;
+ }
+}
 function availablePool(){return POOL[S.chapter+1]||POOL[1]}
 function randomCard(){return pick(availablePool())}
 function makeReward(){let pool=availablePool().slice(),cards=[];while(cards.length<3&&pool.length){let id=pick(pool);cards.push(id);pool=pool.filter(x=>x!==id)}S.rewardCards=cards}
@@ -439,7 +484,7 @@ function playCard(index){
  let ref=S.hand[index];const base=baseCardId(ref),c=getCard(ref);
  if(c.cost>S.energy)return;
  S.energy-=c.cost;S.hand.splice(index,1);
- const level=S.upgrades[ref]?1:0,v=(c.val||0)+(CARD_UPGRADE_BONUS[base]||0)*level;
+ const level=cardUpgradeLevel(ref),v=(c.val||0)+(CARD_UPGRADE_BONUS[base]||0)*level;
  switch(c.effect){
  case"attack":hitEnemy(v);break;case"pierce":hitEnemy(v,true);break;
  case"block":S.block+=v;say("방어도 "+v+" 획득.");break;
@@ -449,7 +494,7 @@ function playCard(index){
  case"strength":S.player.strength+=v;say("힘이 "+v+" 증가.");break;
  case"heal":say("체력 "+heal(v)+" 회복.");break;
  case"multi":for(let k=0;k<(c.hits||2)&&S.enemy&&S.enemy.hp>0;k++)hitEnemy(v);break;
- case"time":hitEnemy(v);if(S.enemy&&S.enemy.hp>0)S.enemy.weak=2+level;S.block+=5+2*level;say("시간의 틈을 읽어 방어도 "+(5+2*level)+" 획득.");break;
+ case"time":hitEnemy(v);if(S.enemy&&S.enemy.hp>0)S.enemy.weak=(c.weak??2)+level;S.block+=(c.block??5)+2*level;say("시간의 틈을 읽어 방어도 "+((c.block??5)+2*level)+" 획득.");break;
  case"restore":say("체력 "+heal(v)+" 회복.");S.block+=5+2*level;break;
  case"thorns":S.block+=v;S.player.thorns+=2+level;say("방어도 "+v+" 및 반격 "+(2+level)+" 획득.");break;
  case"poison":hitEnemy(v);let poison=(c.poison||4)+level;if(S.enemy&&S.enemy.hp>0)S.enemy.poison+=poison;say("적에게 독 "+poison+" 부여.");break;
@@ -500,7 +545,7 @@ function shopRemove(){if(S.gold>=50&&S.deck.length>5){S.gold-=50;S.screen="remov
 function removeCard(i){if(S.deck.length<=5)return;const ref=S.deck[i];delete S.upgrades[ref];S.deck.splice(i,1);finishNode()}
 function restHeal(){heal(18);finishNode()}
 function restUpgrade(){S.screen="upgrade";render()}
-function upgradeCard(i){let ref=S.deck[i];if(!ref||S.upgrades[ref])return;S.upgrades[ref]=1;finishNode()}
+function upgradeCard(i){let ref=S.deck[i],level=cardUpgradeLevel(ref);if(!ref||level>=3)return;S.upgrades[ref]=level+1;finishNode()}
 function raceChoice(choice){
  if(S.chapter!==4||!S.horse)return;
  if(choice==="rest"){S.horse.stamina=Math.min(S.horse.maxStamina,S.horse.stamina+3);heal(6);say("말을 쉬게 했다. 컨디션과 체력을 회복했다.")}
@@ -516,8 +561,8 @@ function loadAvailable(){try{return !!localStorage.getItem(accountSaveKey())}cat
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function statBar(label,val,max,cl){return '<div class="small muted">'+label+'</div><div class="bar '+(cl||"")+'"><i style="width:'+clamp(val/max*100,0,100)+'%"></i></div>'}
 function cardHTML(id,i,button){
- let c=getCard(id),u=!!S.upgrades[id],d=cardText(id);
- return '<button class="card '+(c.type==="스킬"?"skill":c.type==="파워"?"power":"")+(u?" upgraded":"")+'" '+(S.screen==="battle"&&c.cost>S.energy?"disabled ":"")+(button||'onclick="window.playCard('+i+')"')+'><span class="cost">'+c.cost+'</span><span class="rarity">'+esc(c.rarity)+'</span><strong>'+esc(c.name)+'</strong><span class="type">'+esc(c.type)+(u?' · 개별 강화':'')+'</span><span class="desc">'+esc(d)+'</span></button>';
+ let c=getCard(id),u=cardUpgradeLevel(id),d=cardText(id);
+ return '<button class="card '+(c.type==="스킬"?"skill":c.type==="파워"?"power":"")+(u>0?" upgraded":"")+'" '+(S.screen==="battle"&&c.cost>S.energy?"disabled ":"")+(button||'onclick="window.playCard('+i+')"')+'><span class="cost">'+c.cost+'</span><span class="rarity">'+esc(c.rarity)+'</span><strong>'+esc(c.name)+'</strong><span class="type">'+esc(c.type)+(u?' · 강화 '+u+'/3':'')+'</span><span class="desc">'+esc(d)+'</span></button>';
 }
 function relicHTML(){return S.relics.map(id=>{let r=RELICS.find(x=>x.id===id);return r?'<span class="relic" title="'+esc(r.desc)+'">'+r.icon+' '+esc(r.name)+'</span>':""}).join("")}
 function statusHTML(){let p=S.player||{},e=S.enemy||{};let a=[];if(p.strength)a.push('<span class="tag good">힘 '+p.strength+'</span>');if(p.weak)a.push('<span class="tag bad">약화 '+p.weak+'</span>');if(p.vulnerable)a.push('<span class="tag bad">취약 '+p.vulnerable+'</span>');if(p.thorns)a.push('<span class="tag good">반격 '+p.thorns+'</span>');if(p.thread)a.push('<span class="tag good">실 매듭 '+p.thread+'/3</span>');if(p.spin)a.push('<span class="tag good">회전 '+p.spin+'/3</span>');if(e.weak)a.push('<span class="tag bad">적 약화 '+e.weak+'</span>');if(e.vulnerable)a.push('<span class="tag bad">적 취약 '+e.vulnerable+'</span>');if(e.poison)a.push('<span class="tag good">독 '+e.poison+'</span>');return a.join("")}
@@ -547,8 +592,8 @@ function renderTitle(){
 }
 function deckModalHTML(){
  let order=S.deck.slice().sort((a,b)=>{const x=["공격","스킬","파워"].indexOf(getCard(a).type),y=["공격","스킬","파워"].indexOf(getCard(b).type);return x-y||getCard(a).name.localeCompare(getCard(b).name,"ko")||String(a).localeCompare(String(b))});
- let entries=order.map((ref,i)=>{let c=getCard(ref),up=!!S.upgrades[ref];return '<article class="deck-entry '+(up?'upgraded':'')+'"><strong>'+esc(c.name)+'</strong><span class="deck-meta">개별 카드 '+(i+1)+' · '+esc(c.type)+' · 에너지 '+c.cost+(up?' · 강화 완료':' · 미강화')+'</span><p>'+esc(cardText(ref))+'</p></article>'}).join("");
- return '<div class="deck-overlay" id="deckModal" aria-hidden="true" onclick="window.deckBackdrop(event)"><section class="deck-panel" role="dialog" aria-modal="true" aria-label="내 카드 덱" onclick="event.stopPropagation()"><div class="deck-panel-head"><div><h3>내 카드 덱</h3><small>총 '+S.deck.length+'장 · 강화는 카드별로 따로 적용됨</small></div><button class="btn" onclick="window.closeDeck()">닫기</button></div><div class="deck-list">'+entries+'</div></section></div>';
+ let entries=order.map((ref,i)=>{let c=getCard(ref),up=cardUpgradeLevel(ref);return '<article class="deck-entry '+(up>0?'upgraded':'')+'"><strong>'+esc(c.name)+'</strong><span class="deck-meta">개별 카드 '+(i+1)+' · '+esc(c.type)+' · 에너지 '+c.cost+(up?' · 강화 '+up+'/3':' · 미강화')+'</span><p>'+esc(cardText(ref))+'</p></article>'}).join("");
+ return '<div class="deck-overlay" id="deckModal" aria-hidden="true" onclick="window.deckBackdrop(event)"><section class="deck-panel" role="dialog" aria-modal="true" aria-label="내 카드 덱" onclick="event.stopPropagation()"><div class="deck-panel-head"><div><h3>내 카드 덱</h3><small>총 '+S.deck.length+'장 · 카드별 최대 3회 강화</small></div><button class="btn" onclick="window.closeDeck()">닫기</button></div><div class="deck-list">'+entries+'</div></section></div>';
 }
 let toastTimer=null;
 function showToast(message){const el=$("uiToast");if(!el){alert(message);return}el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1900)}
@@ -611,14 +656,13 @@ function renderRest(){return renderStats()+renderChapter()+'<section class="pane
 function renderUpgrade(remove){
  let title=remove?"제거할 카드를 선택하라":"강화할 카드를 선택하라";
  let deckCards=S.deck.map((id,i)=>{
-  const done=!!S.upgrades[id];
+  const level=cardUpgradeLevel(id),maxed=level>=3;
   const action=remove?"window.removeCard("+i+")":"window.upgradeCard("+i+")";
-  const label=remove?"제거":done?"강화 완료":"강화하기";
-  return '<div>'+cardHTML(id,i,'')+'<button class="btn '+(done&&!remove?'ghost':'')+'" '+(!remove&&done?'disabled':'')+' onclick="'+action+'">'+label+'</button></div>';
+  const label=remove?"제거":maxed?"최대 강화 (3/3)":"강화 "+level+"/3 → "+(level+1)+"/3";
+  return '<div>'+cardHTML(id,i,'')+'<button class="btn '+(maxed&&!remove?'ghost':'')+'" '+(!remove&&maxed?'disabled':'')+' onclick="'+action+'">'+label+'</button></div>';
  }).join("");
- return renderStats()+renderChapter()+'<section class="panel choice-panel"><div class="eyebrow">'+(remove?"DECK TRIM":"STAND FORGE · CARD UPGRADE")+'</div><h2>'+title+'</h2><p>'+(remove?"선택한 카드를 덱에서 영구히 제거한다.":"선택한 카드 한 장만 강화된다. 같은 이름의 카드가 여러 장 있어도 다른 사본에는 강화가 적용되지 않는다.")+'</p><div class="reward-grid">'+deckCards+'</div><div class="choice-actions"><button class="btn ghost" onclick="window.finishNode()">이번에는 건너뛰기</button></div></section>';
+ return renderStats()+renderChapter()+'<section class="panel choice-panel"><div class="eyebrow">'+(remove?"DECK TRIM":"STAND FORGE · CARD UPGRADE")+'</div><h2>'+title+'</h2><p>'+(remove?"선택한 카드를 덱에서 영구히 제거한다.":"카드 사본마다 최대 3회까지 강화할 수 있다. 강화할 때마다 해당 카드의 효과가 조금씩 강해진다.")+'</p><div class="reward-grid">'+deckCards+'</div><div class="choice-actions"><button class="btn ghost" onclick="window.finishNode()">이번에는 건너뛰기</button></div></section>';
 }
-
 function render(){let app=$("app");if(!app)return;if(!CURRENT_USER){document.body.classList.add("auth-locked");app.innerHTML=renderAuth();return}document.body.classList.remove("auth-locked");let body="";switch(S.screen){case"title":body=renderTitle();break;case"characterSelect":body=renderCharacterSelect();break;case"summon":body=renderSummon();break;case"map":body=renderMap();break;case"race":body=renderRace();break;case"battle":body=renderBattle();break;case"reward":body=renderReward();break;case"chapterClear":body=renderChapterClear();break;case"victory":body=renderVictory();break;case"defeat":body=renderDefeat();break;case"event":body=renderEvent();break;case"shop":body=renderShop();break;case"rest":body=renderRest();break;case"upgrade":body=renderUpgrade(false);break;case"remove":body=renderUpgrade(true);break;default:body=renderTitle()}app.innerHTML='<div class="account-bar"><span class="account-pill">로그인 계정 · '+esc(CURRENT_USER.username)+'</span><button class="mini-btn" onclick="window.logoutAccount()">로그아웃</button></div>'+body;save();if(S.screen==="map"){const sc=$("mapScroll"),board=$("mapBoard"),cur=$("current-position");if(sc&&board&&cur)sc.scrollTop=Math.max(0,board.offsetTop+cur.offsetTop-sc.clientHeight/2)}}
 window.authRegister=authRegister;window.authLogin=authLogin;window.setAuthMode=setAuthMode;window.logoutAccount=logoutAccount;window.startRun=startRun;window.newRun=newRun;window.goTitle=goTitle;window.selectCharacter=selectCharacter;window.confirmCharacter=confirmCharacter;window.openSummon=openSummon;window.closeSummon=closeSummon;window.summonCharacters=summonCharacters;window.exchangeShards=exchangeShards;window.restartPart=restartPart;window.continueRun=continueRun;window.saveNow=()=>{save();showToast("진행 상황을 저장했어.")};window.openDeck=()=>{const el=$("deckModal");if(el){el.classList.add("open");el.setAttribute("aria-hidden","false")}};window.closeDeck=()=>{const el=$("deckModal");if(el){el.classList.remove("open");el.setAttribute("aria-hidden","true")}};window.deckBackdrop=e=>{if(e&&e.target&&e.target.id==="deckModal")window.closeDeck()};window.chooseNode=chooseNode;window.playCard=playCard;window.endTurn=endTurn;window.takeCard=takeCard;window.skipReward=skipReward;window.chapterContinue=chapterContinue;window.eventChoice=eventChoice;window.buyCard=buyCard;window.shopHeal=shopHeal;window.shopRemove=shopRemove;window.removeCard=removeCard;window.finishNode=finishNode;window.restHeal=restHeal;window.restUpgrade=restUpgrade;window.upgradeCard=upgradeCard;window.raceChoice=raceChoice;
 render();
