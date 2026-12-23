@@ -300,7 +300,7 @@ let toastTimer=null;
 function showToast(message){const el=$("uiToast");if(!el){alert(message);return}el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1900)}
 function renderStats(){return '<div class="stats"><div class="stat"><label>체력</label><strong>'+S.hp+' / '+S.maxHp+'</strong></div><div class="stat"><label>골드</label><strong>◈ '+S.gold+'</strong></div><div class="stat"><label>덱</label><strong>'+S.deck.length+' 장</strong></div><div class="stat"><label>전투 승리</label><strong>'+S.wins+'</strong></div></div><div class="quick-tools"><button class="btn" onclick="window.openDeck()">내 덱 보기 · '+S.deck.length+'장</button><button class="btn ghost" onclick="window.saveNow()">지금 저장</button><span class="quick-note">진행 상황은 이 브라우저에 자동 저장됨</span></div>'+deckModalHTML()+'<div class="ui-toast" id="uiToast" role="status" aria-live="polite"></div>'}
 function renderChapter(){let c=chapters[S.chapter];return '<div class="chapter-banner"><div><div class="eyebrow">'+c.part+' · CHAPTER '+(S.chapter+1)+'</div><h2>'+c.title+'</h2><p>'+c.place+'</p><div class="relic-row">'+relicHTML()+'</div></div><div class="chapter-num">0'+(S.chapter+1)+'</div></div>'}
-const nodeInfo={start:["출발","여정이 시작되는 지점."],battle:["일반 전투","승리하면 골드와 카드 보상을 얻는다."],elite:["엘리트","강적이지만 유물을 얻을 수 있다."],event:["이벤트","예상치 못한 사건과 선택."],shop:["상점","골드로 카드 구매와 회복."],rest:["휴식","체력을 회복하거나 카드를 강화."],upgrade:["강화","카드 한 종류를 영구 강화한다."],boss:["최종 보스","이 부의 마지막 결전."]};
+const nodeInfo={start:["출발","여정이 시작되는 지점."],battle:["일반 전투","승리하면 골드와 카드 보상을 얻는다."],elite:["엘리트","강적이지만 유물을 얻을 수 있다."],event:["이벤트","예상치 못한 사건과 선택."],shop:["상점","골드로 카드 구매와 회복."],rest:["휴식","체력을 회복하거나 카드를 강화."],upgrade:["강화","카드 한 장을 개별 강화한다."],race:["레이스 체크포인트","말의 컨디션과 철구 회전 숙련도를 관리한다."],boss:["최종 보스","이 부의 마지막 결전."]};
 const sigilFrame='<path class="frame" d="M32 3 53 15v25L32 61 11 40V15Z"/><path class="ornament" d="M32 7 49 17v21L32 57 15 38V17Z"/><path class="ornament" d="M32 1v5M32 58v5M8 28h5M51 28h5"/><circle class="ornament" cx="32" cy="32" r="24"/><circle class="gem" cx="32" cy="7" r="1.4"/><circle class="gem" cx="32" cy="57" r="1.4"/>';
 const mapGlyphs={
  start:'<path class="core" d="M32 12 37 27 52 32 37 37 32 52 27 37 12 32 27 27Z"/><path d="M32 17 34 30 47 32 34 34 32 47 30 34 17 32 30 30Z"/><path class="ornament" d="M17 17 23 23M47 17 41 23M17 47 23 41M47 47 41 41"/><circle class="gem" cx="32" cy="32" r="3"/>',
@@ -310,10 +310,11 @@ const mapGlyphs={
  shop:'<path class="core" d="M20 16 32 10 44 16 44 43 32 51 20 43Z"/><path d="M24 21 32 17 40 21 40 39 32 44 24 39Z"/><path class="ornament" d="M17 21 12 26 17 31M47 21l5 5-5 5M32 17v27M24 30h16"/><circle class="gem" cx="32" cy="30" r="3"/>',
  rest:'<path class="core" d="M17 46V29q0-15 15-15t15 15v17"/><path d="M23 44V30q0-9 9-9t9 9v14"/><path class="ornament" d="M12 46h40M21 51h22M25 14l7-7 7 7"/><path d="M24 34q8-7 16 0M26 39q6-5 12 0"/><circle class="gem" cx="32" cy="12" r="2"/>',
  upgrade:'<path class="core" d="M16 43 24 35 32 39 44 21M38 21h6v6"/><path d="M16 17h8v8h-8zM28 9h8v8h-8zM38 39h8v8h-8z"/><path class="ornament" d="M20 25v8l9 5M32 17v17M24 21l8-4 8 13"/><circle class="gem" cx="44" cy="21" r="3"/>',
+ race:'<path class="core" d="M12 39q7-19 20-19t20 19L32 52Z"/><path d="M18 36q14-12 28 0M22 42q10-8 20 0"/><path class="ornament" d="M32 7v11M24 12l8-6 8 6M13 27l7-4M51 27l-7-4"/><circle class="gem" cx="32" cy="34" r="3"/>',
  boss:'<path class="core" d="M13 42q-2-24 19-31 21 7 19 31L32 53Z"/><path d="M20 34q12-17 24 0-12 14-24 0Z"/><circle class="gem" cx="32" cy="34" r="5"/><path class="ornament" d="M32 11V5M18 16l-5-5M46 16l5-5M32 47v7M24 43l8 4 8-4"/>'
 };
 function glyphHTML(type){return '<svg class="sigil" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+sigilFrame+(mapGlyphs[type]||mapGlyphs.start)+'</svg>'}
-function mapXY(n){return{x:n.row===0||n.row===13?450:[160,450,740][n.col],y:1080-n.row*78}}
+function mapXY(n){return{x:Number.isFinite(n.x)?n.x:(n.row===0||n.row===13?450:[160,450,740][n.col]),y:1080-n.row*78}}
 function renderMap(){
  let c=chapters[S.chapter],available=new Set(availableNodeIds()),visited=new Set(S.route||["start"]),nodes=S.mapNodes||[];
  let lines=(S.mapEdges||[]).map(e=>{
@@ -324,7 +325,7 @@ function renderMap(){
  let points=nodes.map(n=>{
   let p=mapXY(n),ready=available.has(n.id),done=visited.has(n.id),info=nodeInfo[n.type],current=n.id===S.lastNode;
   let cls=done?"visited":ready?"available":"locked";
-  if(n.type==="elite")cls+=" elite";if(n.type==="rest")cls+=" rest";if(n.type==="upgrade")cls+=" upgrade";if(n.type==="boss")cls+=" boss";if(current)cls+=" current";
+  if(n.type==="elite")cls+=" elite";if(n.type==="rest")cls+=" rest";if(n.type==="upgrade")cls+=" upgrade";if(n.type==="race")cls+=" race";if(n.type==="boss")cls+=" boss";if(current)cls+=" current";
   let label=current&&n.type!=="start"?"현재 위치":info[0];
   return '<button '+(current?'id="current-position" ':'')+'class="map-point '+cls+'" style="left:'+(p.x/900*100)+'%;top:'+(p.y/1140*100)+'%" '+(ready?'onclick="window.chooseNode(\''+n.id+'\')"':'disabled')+' aria-label="'+esc(info[0]+". "+info[1])+'" title="'+esc(info[1])+'">'+glyphHTML(n.type)+'<b>'+label+'</b></button>';
  }).join("");
