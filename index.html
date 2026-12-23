@@ -129,21 +129,7 @@ body.auth-locked .top-actions{display:none}
  <div class="brand"><div class="logo">★</div><div><h1>JOJO: STAND CHRONICLE</h1><small>THE ROAD OF FATE</small></div></div>
  <div class="top-actions"><button class="mini-btn" onclick="window.openSummon()">뽑기</button><button class="mini-btn" onclick="window.continueRun()">이어하기</button><button class="mini-btn" onclick="window.saveNow()">저장</button><button class="mini-btn" onclick="window.newRun()">새 게임</button></div>
 </header>
-<main id="app"><section class="panel" style="margin:24px auto;max-width:620px"><h2>STAND CHRONICLE</h2><p>게임을 불러오는 중...</p></section></main>
-<script>
-window.addEventListener("error",function(event){
- const app=document.getElementById("app");
- if(!app)return;
- const message=String(event&&event.message||"알 수 없는 오류");
- app.innerHTML='<section class="panel" style="margin:24px auto;max-width:620px"><div class="eyebrow">STARTUP ERROR · UPD 1.7.0</div><h2>게임을 시작하지 못했음</h2><p>초기 화면을 불러오는 중 오류가 발생했음.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#f0b4b4;font-size:12px">'+message.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})+'</pre><button class="btn gold" onclick="location.reload()">다시 불러오기</button></section>';
-});
-window.addEventListener("unhandledrejection",function(event){
- const app=document.getElementById("app");
- if(!app)return;
- const message=String(event&&event.reason&&event.reason.message||event.reason||"비동기 오류");
- app.innerHTML='<section class="panel" style="margin:24px auto;max-width:620px"><div class="eyebrow">STARTUP ERROR · UPD 1.7.0</div><h2>게임을 시작하지 못했음</h2><p>초기 데이터 처리 중 오류가 발생했음.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#f0b4b4;font-size:12px">'+message.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})+'</pre><button class="btn gold" onclick="location.reload()">다시 불러오기</button></section>';
-});
-</script>
+<main id="app"></main>
 <script>
 (function(){
 "use strict";
@@ -859,7 +845,7 @@ function renderAccountSettings(){
 }
 
 const UPDATE_LOG=[
- {version:"1.7.0",date:"2026.12.23",title:"죠죠리온 개막 · 시작 화면 안정화",items:["제8부 죠죠리온 캠페인과 최종 보스 토오루 · 원더 오브 U 추가.","히가시카타 죠스케(8부)를 기본 캐릭터로 추가하고 야스호, 라이, 죠빈, 케이, 죠슈, 노리스케, 토오루 등 7명을 소환 캐릭터로 추가.","8명 전용 기술 카드와 카드 보상 풀, 원더 오브 U의 재앙 패턴 추가.","모바일 부 선택 화면을 1열 레이아웃으로 조정."]},
+ {version:"1.7.0",date:"2026.12.23",title:"죠죠리온 개막",items:["제8부 죠죠리온 캠페인과 최종 보스 토오루 · 원더 오브 U 추가.","히가시카타 죠스케(8부)를 기본 캐릭터로 추가하고 야스호, 라이, 죠빈, 케이, 죠슈, 노리스케, 토오루 등 7명을 소환 캐릭터로 추가.","8명 전용 기술 카드와 카드 보상 풀, 원더 오브 U의 재앙 패턴 추가.","모바일 부 선택 화면을 1열 레이아웃으로 조정."]},
  {version:"1.6.0",date:"2026.12.23",title:"계정 보안",items:["계정 설정에서 현재 비밀번호 확인 후 새 비밀번호로 변경할 수 있도록 추가.","새 비밀번호는 새로운 salt와 PBKDF2 해시로 저장하며, 저장 실패 시 기존 인증 정보를 유지하도록 처리."]},
  {version:"1.5.0",date:"2026.12.23",title:"기계의 잔향",items:["업데이트 로그 화면 추가.","스탠드 화살 이벤트의 등장 시점과 출현 확률을 낮추고, 획득 시 체력 대가를 추가.","디아볼로와 킹 크림슨 전용 기술 카드 추가.","BGM 설정 추가: 오리지널 기계음 연주 7종, 음량 조절 및 재생/정지 지원."]},
  {version:"1.4.0",date:"2026.12.23",title:"운명의 재조정",items:["DIO를 제외한 캐릭터 전용 기술 및 공용 카드 밸런스 상향.","카드 강화 단계의 설명과 실제 효과가 일치하도록 수정."]}
