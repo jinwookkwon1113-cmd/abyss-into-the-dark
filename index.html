@@ -933,7 +933,7 @@ const save=()=>{try{if(["title","characterSelect","chapterClear","victory","defe
 function enterMap(){S.screen="map";render()}
 function newRun(){if(S.screen!=="title"&&!confirm("현재 진행 상황을 종료하고 부 선택 화면으로 돌아갈까?"))return;S=fresh();render()}
 function continueRun(){try{const raw=localStorage.getItem(accountSaveKey());if(!raw){alert("저장된 모험이 없어.");return}S=Object.assign(fresh(),JSON.parse(raw));migrateCardInstances();if(!S.selectedCharacter||!META.unlocked.includes(S.selectedCharacter))S.selectedCharacter=STARTER_CHARACTERS[clamp(S.chapter,0,STARTER_CHARACTERS.length-1)];if(!S.characterSkillGranted){const starter=getCharacter(S.selectedCharacter);if(!S.deck.some(ref=>baseCardId(ref)===starter.skill))S.deck.push(newCardRef(starter.skill));S.characterSkillGranted=true}if(S.chapter===4&&!S.horse)S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};if(S.spinMastery==null)S.spinMastery=0;if(S.balanceVersion!==2){const oldMax=S.maxHp||72;S.maxHp=Math.max(oldMax,90);S.hp=Math.min(S.maxHp,(S.hp||oldMax)+(S.maxHp-oldMax));S.earlyRescueCharges=2;S.balanceVersion=2}if(S.earlyRescueCharges==null)S.earlyRescueCharges=2;if(S.tuskAct==null)S.tuskAct=1;if(S.tuskUses==null)S.tuskUses=0;if(S.echoAct==null)S.echoAct=1;if(S.echoUses==null)S.echoUses=0;if(S.pucciAct==null)S.pucciAct=1;if(S.pucciUses==null)S.pucciUses=0;if(S.kiraAct==null)S.kiraAct=1;if(S.kiraUses==null)S.kiraUses=0;if(S.difficulty==null)S.difficulty=0;if(S.arrowFound==null)S.arrowFound=false;if(S.requiemAwakened==null)S.requiemAwakened=false;if(S.secretEventSeen==null)S.secretEventSeen=false;if(S.hiddenBossDefeated==null)S.hiddenBossDefeated=false;upgradeRouteMap();if(S.mapVersion!==6||!Array.isArray(S.mapNodes)||S.mapNodes.length<74){initializeMap();S.screen="map";S.enemy=null;S.activeNode=null;S.hand=[];S.draw=[];S.discard=[];S.exhaust=[];S.rewardCards=[]}render()}catch(e){alert("저장 데이터를 불러오지 못했어.")}}
-function startRun(partIndex){if(S.screen!=="title"&&S.screen!=="victory"&&S.screen!=="defeat"&&S.screen!=="chapterClear"&&!confirm("현재 진행 상황을 종료하고 새 부를 시작할까?"))return;S=fresh();S.chapter=clamp(Number(partIndex)||0,0,chapters.length-1);S.difficulty=META.difficultySelected||0;S.selectedCharacter=STARTER_CHARACTERS[S.chapter];S.screen="characterSelect";render()}
+function startRun(partIndex){if(S.screen!=="title"&&S.screen!=="victory"&&S.screen!=="defeat"&&S.screen!=="chapterClear"&&!confirm("현재 진행 상황을 종료하고 새 부를 시작할까?"))return;S=fresh();META.stats.runs=(META.stats.runs||0)+1;checkAchievements();saveMeta();S.chapter=clamp(Number(partIndex)||0,0,chapters.length-1);S.difficulty=META.difficultySelected||0;S.selectedCharacter=STARTER_CHARACTERS[S.chapter];S.screen="characterSelect";render()}
 function seededMapRandom(seed){
  let a=seed>>>0;
  return function(){a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
@@ -975,7 +975,7 @@ function initializeMap(){
 function upgradeRouteMap(){if((S.mapVersion||0)>=6)return;[6,13].forEach((row,i)=>{if(row<=S.mapRow)return;const node=(S.mapNodes||[]).find(n=>n.row===row);if(node){node.type=i===0?"hiddenRouteA":"hiddenRouteB";node.name=nodeInfo[node.type][0]}});S.mapVersion=6}
 function availableNodeIds(){return S.mapEdges.filter(e=>e.from===S.lastNode).map(e=>e.to)}
 
-function addGold(n){S.gold=Math.max(0,S.gold+n)}
+function addGold(n){S.gold=Math.max(0,S.gold+n);if(n>0){META.stats.gold=(META.stats.gold||0)+n;checkAchievements();saveMeta()}}
 function heal(n){const before=S.hp;S.hp=Math.min(S.maxHp,S.hp+n);return S.hp-before}
 function getCard(id){return CARD[baseCardId(id)]||CARD.strike}
 function cardUpgradeLevel(ref){return clamp(Number(S.upgrades[ref])||0,0,3)}
@@ -1067,7 +1067,7 @@ function progressEchoes(ref){
  const nextAct=act+1,nextId=ids[nextAct],uid=String(ref).split("@").slice(1).join("@"),nextRef=nextId+"@"+uid;
  ["deck","hand","draw","discard","exhaust"].forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===ref?nextRef:card)});
  if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}
- S.echoAct=nextAct;S.echoUses=0;if(nextAct===3){META.stats.echo3=(META.stats.echo3||0)+1;checkAchievements()}
+ S.echoAct=nextAct;S.echoUses=0;if(nextAct===3){META.stats.echo3=(META.stats.echo3||0)+1;checkAchievements();saveMeta()}
  say("에코즈가 ACT "+nextAct+"로 진화했다!");
  return nextRef;
 }
@@ -1081,7 +1081,7 @@ function progressTusk(ref){
  const nextAct=act+1,nextId=ids[nextAct],uid=String(ref).split("@").slice(1).join("@"),nextRef=nextId+"@"+uid;
  ["deck","hand","draw","discard","exhaust"].forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===ref?nextRef:card)});
  if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}
- S.tuskAct=nextAct;S.tuskUses=0;if(nextAct===4){META.stats.tusk4=(META.stats.tusk4||0)+1;checkAchievements()}
+ S.tuskAct=nextAct;S.tuskUses=0;if(nextAct===4){META.stats.tusk4=(META.stats.tusk4||0)+1;checkAchievements();saveMeta()}
  say("터스크가 ACT "+nextAct+"로 진화했다! 전용 기술이 강화됐다.");
  return nextRef;
 }
@@ -1095,7 +1095,7 @@ function progressPucci(ref){
  const nextAct=act+1,nextId=ids[nextAct],uid=String(ref).split("@").slice(1).join("@"),nextRef=nextId+"@"+uid;
  ["deck","hand","draw","discard","exhaust"].forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===ref?nextRef:card)});
  if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}
- S.pucciAct=nextAct;S.pucciUses=0;if(nextAct===3){META.stats.madeInHeaven=(META.stats.madeInHeaven||0)+1;checkAchievements()}
+ S.pucciAct=nextAct;S.pucciUses=0;if(nextAct===3){META.stats.madeInHeaven=(META.stats.madeInHeaven||0)+1;checkAchievements();saveMeta()}
  say(nextAct===2?"화이트스네이크가 C-MOON으로 각성했다!":"C-MOON이 메이드 인 헤븐으로 각성했다!");
  return nextRef;
 }
@@ -1107,7 +1107,7 @@ function progressKira(ref){
  const uid=String(ref).split("@").slice(1).join("@"),nextRef="bitesDust@"+uid;
  ["deck","hand","draw","discard","exhaust"].forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===ref?nextRef:card)});
  if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}
- S.kiraAct=2;S.kiraUses=0;META.stats.bitesDust=(META.stats.bitesDust||0)+1;checkAchievements();
+ S.kiraAct=2;S.kiraUses=0;META.stats.bitesDust=(META.stats.bitesDust||0)+1;checkAchievements();saveMeta();
  say("킬러 퀸이 바이츠 더 더스트로 각성했다!");
  return nextRef;
 }
@@ -1117,15 +1117,15 @@ function progressStandEvolution(ref){
  S.standEvolutionUses=S.standEvolutionUses||{};S.standEvolved=S.standEvolved||{};if(S.standEvolved[S.selectedCharacter])return ref;
  S.standEvolutionUses[S.selectedCharacter]=(S.standEvolutionUses[S.selectedCharacter]||0)+1;const used=S.standEvolutionUses[S.selectedCharacter];if(used<cfg.need){say(cfg.name+" 숙련 "+used+"/"+cfg.need+".");return ref}
  const uid=String(ref).split("@").slice(1).join("@"),nextRef=cfg.to+"@"+uid;["deck","hand","draw","discard","exhaust"].forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===ref?nextRef:card)});
- if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}S.standEvolved[S.selectedCharacter]=true;META.stats.evolutions=(META.stats.evolutions||0)+1;checkAchievements();say(cfg.name+" 각성 완료! 전용 카드가 "+getCard(cfg.to).name+"으로 진화했다.");return nextRef;
+ if(S.upgrades&&S.upgrades[ref]){S.upgrades[nextRef]=S.upgrades[ref];delete S.upgrades[ref]}S.standEvolved[S.selectedCharacter]=true;META.stats.evolutions=(META.stats.evolutions||0)+1;checkAchievements();saveMeta();say(cfg.name+" 각성 완료! 전용 카드가 "+getCard(cfg.to).name+"으로 진화했다.");return nextRef;
 }
 function transformSignature(from,to){const keys=["deck","hand","draw","discard","exhaust"];let found=null;for(const key of keys){const list=S[key]||[];const ref=list.find(card=>baseCardId(card)===from);if(ref){found=ref;break}}if(!found)return false;const next=to+"@"+String(found).split("@").slice(1).join("@");keys.forEach(key=>{if(Array.isArray(S[key]))S[key]=S[key].map(card=>card===found?next:card)});if(S.upgrades&&S.upgrades[found]){S.upgrades[next]=S.upgrades[found];delete S.upgrades[found]}return true}
-function awardStandArrow(){S.hp=Math.max(1,S.hp-12);S.arrowFound=true;META.stats.arrows=(META.stats.arrows||0)+1;checkAchievements();say("화살의 대가로 체력 12를 잃었다.");if(S.selectedCharacter==="giorno"&&!S.requiemAwakened&&transformSignature("goldExperience","ger")){S.requiemAwakened=true;S.requiemForm="GER";META.stats.requiems=(META.stats.requiems||0)+1;recordCodex("requiem_ger",true);checkAchievements();say("스탠드 화살이 반응했다! 골드 익스피리언스가 레퀴엠으로 각성했다.")}else if(S.selectedCharacter==="polnareff"&&!S.requiemAwakened&&transformSignature("silverChariot","scr")){S.requiemAwakened=true;S.requiemForm="SCR";META.stats.requiems=(META.stats.requiems||0)+1;recordCodex("requiem_scr",true);checkAchievements();say("스탠드 화살이 반응했다! 실버 채리엇이 레퀴엠으로 각성했다.")}else if(!S.relics.includes("arrow")){S.relics.push("arrow");say("화살의 힘을 얻었다. 매 턴 카드 1장을 추가로 뽑는다.")}else{addGold(35);say("이미 화살촉을 가지고 있다. 대신 골드 35를 얻었다.")}}
+function awardStandArrow(){S.hp=Math.max(1,S.hp-12);S.arrowFound=true;META.stats.arrows=(META.stats.arrows||0)+1;checkAchievements();saveMeta();say("화살의 대가로 체력 12를 잃었다.");if(S.selectedCharacter==="giorno"&&!S.requiemAwakened&&transformSignature("goldExperience","ger")){S.requiemAwakened=true;S.requiemForm="GER";META.stats.requiems=(META.stats.requiems||0)+1;recordCodex("requiem_ger",true);checkAchievements();saveMeta();say("스탠드 화살이 반응했다! 골드 익스피리언스가 레퀴엠으로 각성했다.")}else if(S.selectedCharacter==="polnareff"&&!S.requiemAwakened&&transformSignature("silverChariot","scr")){S.requiemAwakened=true;S.requiemForm="SCR";META.stats.requiems=(META.stats.requiems||0)+1;recordCodex("requiem_scr",true);checkAchievements();saveMeta();say("스탠드 화살이 반응했다! 실버 채리엇이 레퀴엠으로 각성했다.")}else if(!S.relics.includes("arrow")){S.relics.push("arrow");say("화살의 힘을 얻었다. 매 턴 카드 1장을 추가로 뽑는다.")}else{addGold(35);say("이미 화살촉을 가지고 있다. 대신 골드 35를 얻었다.")}}
 function playCard(index){
  if(S.screen!=="battle"||!S.hand[index])return;
  let ref=S.hand[index];const base=baseCardId(ref),c=getCard(ref);
  if(c.cost>S.energy)return;
- S.energy-=c.cost;S.hand.splice(index,1);META.stats.cardsPlayed=(META.stats.cardsPlayed||0)+1;rememberCard(base);checkAchievements();
+ S.energy-=c.cost;S.hand.splice(index,1);META.stats.cardsPlayed=(META.stats.cardsPlayed||0)+1;rememberCard(base);checkAchievements();saveMeta();
  const level=cardUpgradeLevel(ref),v=(c.val||0)+(CARD_UPGRADE_BONUS[base]||0)*level;
  switch(c.effect){
  case"attack":hitEnemy(v);break;case"pierce":hitEnemy(v,true);break;
@@ -1167,9 +1167,20 @@ if(e.hp<=0){winBattle();return}
 let d=e.damage+e.strength;if(e.weak>0)d=Math.floor(d*.75);if(e.move==="attack")damagePlayer(d);else if(e.move==="heavy")damagePlayer(d+4);else if(e.move==="weaken"){S.player.weak=2;say("적의 압박으로 약화 상태가 됐다.")}else if(e.move==="timeStop"){damagePlayer(d);if(S.screen==="battle")damagePlayer(d);if(S.screen==="battle")S.player.weak=2;say("DIO가 시간을 멈췄다!")}else if(e.move==="trap"){damagePlayer(d+3);if(S.screen==="battle")S.player.vulnerable=2;say("폭탄 표식이 폭발했다.")}else if(e.move==="prediction"){e.futureRead=1;say("디아볼로가 에피타프로 다음 공격을 읽었다.")}else if(e.move==="accelerate"){damagePlayer(d+4+(e.accelerations||0)*2);e.accelerations=(e.accelerations||0)+1;if(S.screen==="battle")S.player.weak=2;say("푸치의 시간 가속으로 공격이 빨라졌다.")}else if(e.move==="dimension"){damagePlayer(d);if(S.screen==="battle")S.player.weak=Math.max(S.player.weak||0,2);say("차원 장벽이 전장을 왜곡했다.")}else if(e.move==="calamity"){damagePlayer(d+3);if(S.screen==="battle")S.player.vulnerable=Math.max(S.player.vulnerable||0,1);e.strength+=1;say("재앙이 닥쳤다. 공격이 거세지고 취약 상태가 됐다.")}else if(e.move==="regen"){e.hp=Math.min(e.max,e.hp+10);damagePlayer(Math.max(1,d-2));say(e.name+"이(가) 상처를 회복했다.")}else if(e.move==="poison"){damagePlayer(d+2);if(S.screen==="battle")S.player.weak=Math.max(S.player.weak||0,1);say("독성 공격으로 약화됐다.")}else if(e.move==="shield"){e.block=(e.block||0)+10;damagePlayer(Math.ceil(d/2));say("적이 방어막 10을 얻었다.")}else if(e.move==="drain"){damagePlayer(d);if(S.screen==="battle"){e.hp=Math.min(e.max,e.hp+8);say("적이 생명력 8을 흡수했다.")}}else if(e.move==="evolve"){e.phase=Math.min(3,(e.phase||1)+1);e.strength+=3;e.damage+=2;e.hp=Math.min(e.max,e.hp+10);say("궁극생물 카즈가 "+e.phase+"단계로 진화했다!")}else{e.strength+=2;say(e.name+"의 힘이 증가했다.")}
 if(S.screen!=="battle")return;if(S.player.thorns>0&&e.move==="attack")e.hp=Math.max(0,e.hp-S.player.thorns),say("반격으로 적에게 "+S.player.thorns+" 피해.");if(e.hp<=0){winBattle();return}
 S.player.weak=Math.max(0,S.player.weak-1);S.player.vulnerable=Math.max(0,S.player.vulnerable-1);e.weak=Math.max(0,e.weak-1);e.vulnerable=Math.max(0,e.vulnerable-1);S.turn++;S.energy=3+relicPower("turnEnergy");S.block=relicPower("turnBlock");S.player.strength+=relicPower("turnStrength");if(relicPower("turnHeal"))heal(relicPower("turnHeal"));if(S.chapter===1)heal(2);if(S.chapter===2)e.poison+=1;if(S.chapter===4)S.player.spin=Math.min(3,(S.player.spin||0)+1+((S.spinMastery||0)>=2?1:0));drawCards(5+relicPower("turnDraw"));if(S.relics.includes("arrow"))drawCards(1);setIntent();render()}
-function winBattle(){if(S.screen!=="battle")return;S.wins++;grantRecruitTickets(S.stageKind==="hiddenBoss"?5:S.bossFight?3:S.stageKind==="elite"?2:1);addGold((S.bossFight?45:18)+(S.stageKind==="elite"?18:0)+(S.relics.includes("coin")?8:0));heal(S.wins<=3?14:4);if(S.stageKind==="elite")gainRelic();if(S.stageKind==="hiddenBoss"){S.hiddenBossDefeated=true;recordCodex("hidden_kars",true);addGold(60);gainRelic();say("숨겨진 보스 격파! 비밀 보상을 획득했다.");S.bossFight=false;finishNode();return}if(S.bossFight){recordCodex("boss_"+S.chapter,true);unlockNextDifficulty();S.screen="chapterClear";save();render();return}makeReward();S.screen="reward";say("전투 승리! 체력을 회복했다. 다음 보상을 선택하자.");save();render()}
-function gainRelic(){let choices=RELICS.filter(r=>!S.relics.includes(r.id));if(!choices.length)return;let r=pick(choices);S.relics.push(r.id);if(r.id==="heart"){S.maxHp+=8;heal(8)}say("유물 획득: "+r.name)}
-function takeCard(id){S.deck.push(newCardRef(id));S.screen="";finishNode()}
+function winBattle(){
+ if(S.screen!=="battle")return;
+ const hidden=String(S.stageKind).indexOf("hiddenBoss")===0;
+ S.wins++;META.stats.wins=(META.stats.wins||0)+1;if(S.stageKind==="elite")META.stats.elites=(META.stats.elites||0)+1;if(hidden)META.stats.hiddenWins=(META.stats.hiddenWins||0)+1;
+ grantRecruitTickets((hidden?5:S.bossFight?3:S.stageKind==="elite"?2:1)+relicPower("winTickets"));
+ const gold=(S.bossFight?45:18)+(S.stageKind==="elite"?18:0)+(S.relics.includes("coin")?8:0)+relicPower("winGold")+(S.stageKind==="elite"?relicPower("eliteGold"):0);
+ addGold(gold);heal((S.wins<=3?14:4)+relicPower("winHeal"));
+ if(S.stageKind==="elite"){gainRelic();if(relicPower("eliteHeal"))heal(relicPower("eliteHeal"))}
+ if(hidden){S.hiddenBossDefeated=true;recordCodex(S.enemy.codexKey||"hidden_kars",true);addGold(60);gainRelic();say("숨겨진 보스 격파! 비밀 보상을 획득했다.");checkAchievements();saveMeta();S.bossFight=false;finishNode();return}
+ if(S.bossFight){recordCodex("boss_"+S.chapter,true);if(!META.campaignsCleared.includes(S.chapter))META.campaignsCleared.push(S.chapter);META.stats.chaptersCleared=META.campaignsCleared.length;unlockNextDifficulty();checkAchievements();saveMeta();S.screen="chapterClear";save();render();return}
+ checkAchievements();saveMeta();makeReward();S.screen="reward";say("전투 승리! 다음 보상을 선택하자.");save();render()
+}
+function gainRelic(){let choices=RELICS.filter(r=>!S.relics.includes(r.id));if(!choices.length)return;let r=pick(choices);S.relics.push(r.id);if(!META.relicsSeen.includes(r.id))META.relicsSeen.push(r.id);META.stats.relics=(META.stats.relics||0)+1;if(r.effect==="maxHp"){S.maxHp+=r.value||0;heal(r.value||0)}say("유물 획득: "+r.name);checkAchievements();saveMeta()}
+function takeCard(id){S.deck.push(newCardRef(id));rememberCard(id);S.screen="";finishNode()}
 function skipReward(){finishNode()}
 function finishNode(){if(!S.activeNode)return;S.mapRow=Math.min(18,S.mapRow+1);S.progress=S.mapRow;S.lastNode=S.activeNode.id;S.route.push(S.activeNode.id);S.activeNode=null;S.enemy=null;S.hand=[];enterMap()}
 function chooseNode(nodeId){
@@ -1311,13 +1322,13 @@ function openEvent(){let events=[
 ];if(!S.arrowFound&&S.mapRow>=7&&Math.random()<.28)events.push({title:"스탠드 화살",text:"깊은 여정 끝에 드물게 나타나는 스탠드 화살이다. 화살을 손에 쥐려면 체력 12를 대가로 바쳐야 한다.",a:"체력 12를 바치고 화살을 얻는다",b:"화살을 봉인하고 골드 28을 받는다",fx:"arrow",fy:"gold28"});if(!S.secretEventSeen&&!S.hiddenBossDefeated&&S.mapRow>=5)events.push({title:"차원의 균열",text:"현실의 틈 사이로 낯선 생명체의 기척이 느껴진다. 들어가면 돌아오지 못할 수도 있다.",a:"균열 속으로 들어간다",b:"균열을 닫고 체력 12 회복",fx:"secretBoss",fy:"healSecret"});S.event=pick(events);if(S.event.fx==="secretBoss")S.secretEventSeen=true;S.screen="event";render()}
 function eventChoice(which){const fx=which==="a"?S.event.fx:S.event.fy;if(fx==="secretBoss"){startBattle("hiddenBoss");return}if(fx==="arrow")awardStandArrow();if(fx==="heal")heal(12);if(fx==="heal2")heal(10);if(fx==="heal16")heal(16);if(fx==="gold")addGold(18);if(fx==="gold2")addGold(20);if(fx==="gold28")addGold(28);if(fx==="gold30")addGold(30);if(fx==="relic"||fx==="relicFree"){if(fx==="relic"&&S.hp>6)S.hp-=6;gainRelic()}if(fx==="healSecret")heal(12);if(fx==="shards"){META.shards+=25;saveMeta();say("소환 파편 25개 획득.")}if(fx==="ticket")grantRecruitTickets(1);if(fx==="maxHp"){S.maxHp+=5;heal(5);say("최대 체력 5 증가.")}if(fx==="card"){const id=randomCard();S.deck.push(newCardRef(id));rememberCard(id);say("새 카드 획득: "+getCard(id).name)}if(fx==="remove"&&S.deck.length>5){const idx=Math.floor(Math.random()*S.deck.length),id=S.deck.splice(idx,1)[0];delete S.upgrades[id];say(getCard(id).name+"을 덱에서 제거했다.")}if(fx==="upgrade"){const list=S.deck.filter(id=>cardUpgradeLevel(id)<3).sort((a,b)=>cardUpgradeLevel(a)-cardUpgradeLevel(b));if(list.length){const id=list[0];S.upgrades[id]=cardUpgradeLevel(id)+1;say(getCard(id).name+" 강화 완료.")}else addGold(12)}checkAchievements();saveMeta();finishNode()}
 function openShop(){S.shopCards=[randomCard(),randomCard(),randomCard()];S.screen="shop";render()}
-function buyCard(i){let id=S.shopCards[i];if(!id||S.gold<35)return;S.gold-=35;S.deck.push(newCardRef(id));S.shopCards[i]=null;render()}
+function buyCard(i){let id=S.shopCards[i],cost=Math.max(5,35-relicPower("discount"));if(!id||S.gold<cost)return;S.gold-=cost;S.deck.push(newCardRef(id));rememberCard(id);S.shopCards[i]=null;render()}
 function shopHeal(){if(S.gold>=25&&S.hp<S.maxHp){S.gold-=25;heal(15);render()}}
 function shopRemove(){if(S.gold>=50&&S.deck.length>5){S.gold-=50;S.screen="remove";render()}}
 function removeCard(i){if(S.deck.length<=5)return;const ref=S.deck[i];delete S.upgrades[ref];S.deck.splice(i,1);finishNode()}
 function restHeal(){heal(18);finishNode()}
 function restUpgrade(){S.screen="upgrade";render()}
-function upgradeCard(i){let ref=S.deck[i],level=cardUpgradeLevel(ref);if(!ref||level>=3)return;S.upgrades[ref]=level+1;finishNode()}
+function upgradeCard(i){let ref=S.deck[i],level=cardUpgradeLevel(ref);if(!ref||level>=3)return;S.upgrades[ref]=level+1;checkAchievements();saveMeta();finishNode()}
 function raceChoice(choice){
  if(S.chapter!==4||!S.horse)return;
  if(choice==="rest"){S.horse.stamina=Math.min(S.horse.maxStamina,S.horse.stamina+3);heal(6);say("말을 쉬게 했다. 컨디션과 체력을 회복했다.")}
