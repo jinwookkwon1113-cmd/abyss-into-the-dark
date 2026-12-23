@@ -1377,13 +1377,14 @@ const BGM_TRACKS=[
  {name:"황금 바람의 작전",mood:"세련된 전투 · 재즈풍 전자 펄스",bpm:122,root:50,scale:[0,2,3,7,9],melody:[0,3,4,2,1,4,3,1,0,2,4,3,1,2,3,4],bass:[0,-1,3,-1,1,-1,4,-1,0,-1,3,-1,2,-1,4,-1]},
  {name:"중력의 궤도",mood:"우주적 긴장감 · 차가운 기계음",bpm:112,root:48,scale:[0,2,3,5,7,8,11],melody:[0,4,6,4,2,5,3,1,0,3,5,6,4,2,1,5],bass:[0,-1,-1,3,-1,2,-1,4,0,-1,3,-1,2,-1,5,-1]},
  {name:"강철의 질주",mood:"광활한 여정 · 추진력 있는 신스",bpm:132,root:53,scale:[0,2,4,6,7,9,11],melody:[0,2,5,4,2,6,5,3,0,3,5,6,4,2,3,1],bass:[0,-1,3,-1,4,-1,2,-1,0,-1,3,-1,5,-1,2,-1]},
- {name:"무한 회전",mood:"반복되는 회전 · 아르페지오 기계음",bpm:140,root:50,scale:[0,2,5,7,9],melody:[0,2,4,2,0,3,4,3,1,3,4,2,0,2,3,4],bass:[0,2,-1,2,0,3,-1,3,1,3,-1,3,0,2,-1,2]}
+ {name:"무한 회전",mood:"반복되는 회전 · 아르페지오 기계음",bpm:140,root:50,scale:[0,2,5,7,9],melody:[0,2,4,2,0,3,4,3,1,3,4,2,0,2,3,4],bass:[0,2,-1,2,0,3,-1,3,1,3,-1,3,0,2,-1,2]},
+ {name:"The Missing Hour",mood:"기묘한 분위기 · 보컬과 피아노 하이라이트",isVocal:true}
 ];
 function loadBgmPrefs(){
  try{const x=JSON.parse(localStorage.getItem("standChronicleBgmV1:"+(CURRENT_USER?.id||"guest"))||"{}");return{track:Number.isInteger(x.track)&&x.track>=0&&x.track<BGM_TRACKS.length?x.track:0,volume:typeof x.volume==="number"?clamp(x.volume,0,0.35):0.16}}catch(e){return{track:0,volume:0.16}}
 }
 let BGM_PREFS=loadBgmPrefs(),BGM_SETTINGS_OPEN=false;
-const BGM_AUDIO={ctx:null,master:null,timer:null,step:0,active:false,error:""};
+const BGM_AUDIO={ctx:null,master:null,timer:null,step:0,active:false,error:"",media:null,mediaUrl:null,mediaLoading:null};
 function saveBgmPrefs(){try{localStorage.setItem("standChronicleBgmV1:"+(CURRENT_USER?.id||"guest"),JSON.stringify(BGM_PREFS))}catch(e){}}
 function bgmHz(note){return 440*Math.pow(2,(note-69)/12)}
 function bgmTone(note,duration,wave,level){
@@ -1412,9 +1413,24 @@ function bgmKick(){
 }
 function bgmSnare(){bgmNoise(.105,.045,900);bgmTone(48,.075,"triangle",.025)}
 function bgmHat(){bgmNoise(.035,.016,5200)}
-BGM_TRACKS.forEach(track=>{const lead=track.melody.slice(),bass=track.bass.slice();const varied=lead.slice(8).concat(lead.slice(0,8)).map((n,k)=>n<0?n:(n+(k%4===0?1:0))%track.scale.length);track.melody=lead.concat(varied);track.bass=bass.concat(bass.slice(8).concat(bass.slice(0,8)));});
+BGM_TRACKS.filter(track=>!track.isVocal).forEach(track=>{const lead=track.melody.slice(),bass=track.bass.slice();const varied=lead.slice(8).concat(lead.slice(0,8)).map((n,k)=>n<0?n:(n+(k%4===0?1:0))%track.scale.length);track.melody=lead.concat(varied);track.bass=bass.concat(bass.slice(8).concat(bass.slice(0,8)));});
+async function preloadVocalBgm(){
+ if(BGM_AUDIO.mediaUrl)return BGM_AUDIO.mediaUrl;
+ if(BGM_AUDIO.mediaLoading)return BGM_AUDIO.mediaLoading;
+ BGM_AUDIO.error="보컬 트랙 불러오는 중…";
+ BGM_AUDIO.mediaLoading=(async()=>{
+  const parts=Array.from({length:21},(_,i)=>"assets/the-missing-hour/part-"+String(i+1).padStart(2,"0")+".b64");
+  const encoded=(await Promise.all(parts.map(async path=>{const response=await fetch(path,{cache:"force-cache"});if(!response.ok)throw new Error("audio part "+path+" "+response.status);return response.text()}))).join("").trim();
+  const binary=atob(encoded),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  BGM_AUDIO.mediaUrl=URL.createObjectURL(new Blob([bytes],{type:"audio/ogg; codecs=opus"}));
+  BGM_AUDIO.error="";return BGM_AUDIO.mediaUrl;
+ })().catch(error=>{BGM_AUDIO.mediaLoading=null;BGM_AUDIO.error="보컬 BGM 파일을 불러오지 못했음. 새로고침 후 다시 시도해야 함.";throw error});
+ return BGM_AUDIO.mediaLoading;
+}
 function bgmStep(){
- const track=BGM_TRACKS[BGM_PREFS.track]||BGM_TRACKS[0],i=BGM_AUDIO.step%track.melody.length,scale=track.scale,stepMs=60000/track.bpm/2;
+ const track=BGM_TRACKS[BGM_PREFS.track]||BGM_TRACKS[0];if(track.isVocal)return;
+ const i=BGM_AUDIO.step%track.melody.length,scale=track.scale,stepMs=60000/track.bpm/2;
  const degree=track.melody[i],bass=track.bass[i];
  if(degree>=0){const note=track.root+12+scale[degree%scale.length]+(degree>=scale.length?12:0);bgmTone(note,stepMs*.78,i%4===0?"sawtooth":"square",.052)}
  if(i%4===2&&degree>=0)bgmTone(track.root+19+scale[(degree+2)%scale.length],stepMs*.42,"triangle",.018);
@@ -1424,39 +1440,56 @@ function bgmStep(){
  BGM_AUDIO.step++;
 }
 async function startBgm(){
+ const track=BGM_TRACKS[BGM_PREFS.track]||BGM_TRACKS[0];
+ if(BGM_AUDIO.timer)clearInterval(BGM_AUDIO.timer);BGM_AUDIO.timer=null;
+ if(track.isVocal){
+  if(BGM_AUDIO.ctx&&BGM_AUDIO.master)BGM_AUDIO.master.gain.setTargetAtTime(0,BGM_AUDIO.ctx.currentTime,.025);
+  try{
+   const url=await preloadVocalBgm();
+   if(!BGM_AUDIO.media){BGM_AUDIO.media=new Audio();BGM_AUDIO.media.loop=true;BGM_AUDIO.media.preload="auto"}
+   if(BGM_AUDIO.media.src!==url)BGM_AUDIO.media.src=url;
+   BGM_AUDIO.media.volume=clamp(BGM_PREFS.volume/.35,0,1);
+   await BGM_AUDIO.media.play();BGM_AUDIO.active=true;BGM_AUDIO.error="";
+  }catch(e){BGM_AUDIO.active=false;if(!BGM_AUDIO.error)BGM_AUDIO.error="보컬 BGM 재생을 시작하지 못했음. 재생 버튼을 다시 눌러야 함."}
+  render();return;
+ }
+ if(BGM_AUDIO.media){BGM_AUDIO.media.pause();BGM_AUDIO.media.currentTime=0}
  const AudioCtx=window.AudioContext||window.webkitAudioContext;
  if(!AudioCtx){BGM_AUDIO.error="이 브라우저는 Web Audio를 지원하지 않음.";render();return}
  try{
   if(!BGM_AUDIO.ctx){BGM_AUDIO.ctx=new AudioCtx();BGM_AUDIO.master=BGM_AUDIO.ctx.createGain();BGM_AUDIO.master.connect(BGM_AUDIO.ctx.destination)}
   await BGM_AUDIO.ctx.resume();BGM_AUDIO.master.gain.setTargetAtTime(BGM_PREFS.volume,BGM_AUDIO.ctx.currentTime,.04);
-  if(BGM_AUDIO.timer)clearInterval(BGM_AUDIO.timer);
   BGM_AUDIO.step=0;BGM_AUDIO.error="";BGM_AUDIO.active=true;bgmStep();
-  BGM_AUDIO.timer=setInterval(bgmStep,60000/(BGM_TRACKS[BGM_PREFS.track].bpm)/2);
+  BGM_AUDIO.timer=setInterval(bgmStep,60000/(track.bpm)/2);
  }catch(e){BGM_AUDIO.error="BGM을 시작하지 못했음. 브라우저의 오디오 설정을 확인해야 함.";BGM_AUDIO.active=false}
  render();
 }
 function stopBgm(){
  if(BGM_AUDIO.timer)clearInterval(BGM_AUDIO.timer);
  BGM_AUDIO.timer=null;BGM_AUDIO.active=false;
+ if(BGM_AUDIO.media){BGM_AUDIO.media.pause();BGM_AUDIO.media.currentTime=0}
  if(BGM_AUDIO.master&&BGM_AUDIO.ctx)BGM_AUDIO.master.gain.setTargetAtTime(0,BGM_AUDIO.ctx.currentTime,.035);
 }
 async function toggleBgm(){if(BGM_AUDIO.active){stopBgm();render()}else await startBgm()}
 function chooseBgmTrack(value){
  const n=Number(value);if(!Number.isInteger(n)||!BGM_TRACKS[n])return;
+ const wasActive=BGM_AUDIO.active;if(wasActive)stopBgm();
  BGM_PREFS.track=n;saveBgmPrefs();
- if(BGM_AUDIO.active)startBgm();else render();
+ if(BGM_TRACKS[n].isVocal)preloadVocalBgm().then(()=>render()).catch(()=>render());
+ if(wasActive)startBgm();else render();
 }
 function setBgmVolume(value){
  BGM_PREFS.volume=clamp(Number(value)/100,0,.35);saveBgmPrefs();
  if(BGM_AUDIO.master&&BGM_AUDIO.ctx)BGM_AUDIO.master.gain.setTargetAtTime(BGM_PREFS.volume,BGM_AUDIO.ctx.currentTime,.04);
+ if(BGM_AUDIO.media)BGM_AUDIO.media.volume=clamp(BGM_PREFS.volume/.35,0,1);
  const label=$("bgmVolumeValue");if(label)label.textContent=Math.round(BGM_PREFS.volume*100)+"%";
 }
-function openBgmSettings(){BGM_SETTINGS_OPEN=true;render()}
+function openBgmSettings(){BGM_SETTINGS_OPEN=true;if(BGM_TRACKS[BGM_PREFS.track]?.isVocal)preloadVocalBgm().then(()=>render()).catch(()=>render());render()}
 function closeBgmSettings(){BGM_SETTINGS_OPEN=false;render()}
 function renderBgmSettings(){
  const options=BGM_TRACKS.map((t,i)=>'<option value="'+i+'" '+(BGM_PREFS.track===i?'selected':'')+'>'+esc(t.name)+' · '+t.bpm+' BPM</option>').join("");
  const track=BGM_TRACKS[BGM_PREFS.track];
- return '<div class="bgm-backdrop" onclick="window.closeBgmSettings()"><section class="panel bgm-panel" role="dialog" aria-modal="true" aria-label="BGM 설정" onclick="event.stopPropagation()"><div class="section-head"><div><div class="eyebrow">SYNTH MUSIC PLAYER</div><h2>BGM 설정</h2></div><button class="mini-btn" onclick="window.closeBgmSettings()">닫기</button></div><p class="muted small">보컬 없는 오리지널 기계음 트랙 7종. 각 트랙은 변주가 포함된 루프로 재생되며, 원곡 멜로디를 복제하지 않고 분위기만 새롭게 구성함.</p><label class="bgm-label">재생할 트랙<select id="bgmTrackSelect" onchange="window.chooseBgmTrack(this.value)">'+options+'</select></label><div class="bgm-track-info"><b>'+esc(track.name)+'</b><span>'+esc(track.mood)+'</span><small>'+track.bpm+' BPM · 기계음 신스 · 보컬 없음</small></div><label class="bgm-label">음량 <span id="bgmVolumeValue">'+Math.round(BGM_PREFS.volume*100)+'%</span><input type="range" min="0" max="35" value="'+Math.round(BGM_PREFS.volume*100)+'" oninput="window.setBgmVolume(this.value)"></label><div class="choice-actions"><button class="btn primary" onclick="window.toggleBgm()">'+(BGM_AUDIO.active?'■ 재생 중지':'▶ 재생')+'</button><button class="btn ghost" onclick="window.closeBgmSettings()">닫기</button></div><p class="small muted">'+(BGM_AUDIO.error?esc(BGM_AUDIO.error):BGM_AUDIO.active?'현재 재생 중 · 화면을 이동해도 음악이 계속 재생됨':'재생 버튼을 누르면 음악이 시작됨')+'</p></section></div>';
+ return '<div class="bgm-backdrop" onclick="window.closeBgmSettings()"><section class="panel bgm-panel" role="dialog" aria-modal="true" aria-label="BGM 설정" onclick="event.stopPropagation()"><div class="section-head"><div><div class="eyebrow">SYNTH MUSIC PLAYER</div><h2>BGM 설정</h2></div><button class="mini-btn" onclick="window.closeBgmSettings()">닫기</button></div><p class="muted small">오리지널 신스 BGM 7곡과 보컬·피아노가 포함된 The Missing Hour를 재생할 수 있음.</p><label class="bgm-label">재생할 트랙<select id="bgmTrackSelect" onchange="window.chooseBgmTrack(this.value)">'+options+'</select></label><div class="bgm-track-info"><b>'+esc(track.name)+'</b><span>'+esc(track.mood)+'</span><small>'+(track.isVocal?"보컬 포함 · 약 100초 · 피아노 하이라이트":track.bpm+" BPM · 기계음 신스")+'</small></div><label class="bgm-label">음량 <span id="bgmVolumeValue">'+Math.round(BGM_PREFS.volume*100)+'%</span><input type="range" min="0" max="35" value="'+Math.round(BGM_PREFS.volume*100)+'" oninput="window.setBgmVolume(this.value)"></label><div class="choice-actions"><button class="btn primary" onclick="window.toggleBgm()">'+(BGM_AUDIO.active?'■ 재생 중지':'▶ 재생')+'</button><button class="btn ghost" onclick="window.closeBgmSettings()">닫기</button></div><p class="small muted">'+(BGM_AUDIO.error?esc(BGM_AUDIO.error):BGM_AUDIO.active?'현재 재생 중 · 화면을 이동해도 음악이 계속 재생됨':'재생 버튼을 누르면 음악이 시작됨')+'</p></section></div>';
 }
 
 let ACCOUNT_SETTINGS_OPEN=false,ACCOUNT_SETTINGS_MESSAGE="";
