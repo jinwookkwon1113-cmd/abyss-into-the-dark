@@ -120,6 +120,9 @@ body.auth-locked .top-actions{display:none}
 .account-password-form input:focus{outline:2px solid #b38ad6;border-color:transparent}
 .account-settings-panel{max-width:520px}
 
+@media(max-width:850px){.part-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.part-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -842,6 +845,7 @@ function renderAccountSettings(){
 }
 
 const UPDATE_LOG=[
+ {version:"1.7.0",date:"2026.12.23",title:"죠죠리온 개막",items:["제8부 죠죠리온 캠페인과 최종 보스 토오루 · 원더 오브 U 추가.","히가시카타 죠스케(8부)를 기본 캐릭터로 추가하고 야스호, 라이, 죠빈, 케이, 죠슈, 노리스케, 토오루 등 7명을 소환 캐릭터로 추가.","8명 전용 기술 카드와 카드 보상 풀, 원더 오브 U의 재앙 패턴 추가.","모바일 부 선택 화면을 1열 레이아웃으로 조정."]},
  {version:"1.6.0",date:"2026.12.23",title:"계정 보안",items:["계정 설정에서 현재 비밀번호 확인 후 새 비밀번호로 변경할 수 있도록 추가.","새 비밀번호는 새로운 salt와 PBKDF2 해시로 저장하며, 저장 실패 시 기존 인증 정보를 유지하도록 처리."]},
  {version:"1.5.0",date:"2026.12.23",title:"기계의 잔향",items:["업데이트 로그 화면 추가.","스탠드 화살 이벤트의 등장 시점과 출현 확률을 낮추고, 획득 시 체력 대가를 추가.","디아볼로와 킹 크림슨 전용 기술 카드 추가.","BGM 설정 추가: 오리지널 기계음 연주 7종, 음량 조절 및 재생/정지 지원."]},
  {version:"1.4.0",date:"2026.12.23",title:"운명의 재조정",items:["DIO를 제외한 캐릭터 전용 기술 및 공용 카드 밸런스 상향.","카드 강화 단계의 설명과 실제 효과가 일치하도록 수정."]}
