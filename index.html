@@ -205,8 +205,10 @@ try{const sid=JSON.parse(localStorage.getItem(AUTH_SESSION_KEY)||"null");if(sid&
 function accountSaveKey(user=CURRENT_USER){return user?"standChronicleSave:"+user.id:"standChronicleSave"}
 function accountMetaKey(user=CURRENT_USER){return user?"standChronicleMeta:"+user.id:"standChronicleMeta"}
 function migrateLegacyAccountData(user){
+ const marker="standChronicleLegacyMigratedV1";if(localStorage.getItem(marker)==="1")return;
  const pairs=[["standChronicleSave",accountSaveKey(user)],["standChronicleMeta",accountMetaKey(user)]];
  for(const [oldKey,newKey] of pairs){try{if(!localStorage.getItem(newKey)&&localStorage.getItem(oldKey))localStorage.setItem(newKey,localStorage.getItem(oldKey))}catch(e){}}
+ try{localStorage.setItem(marker,"1")}catch(e){}
 }
 if(CURRENT_USER)migrateLegacyAccountData(CURRENT_USER);
 function persistAuthUsers(){localStorage.setItem(AUTH_DB_KEY,JSON.stringify(AUTH_USERS))}
