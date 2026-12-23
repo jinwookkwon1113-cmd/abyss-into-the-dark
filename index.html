@@ -171,7 +171,7 @@ function initializeMap(){
   let types=Array.from({length:3},()=>{const n=rnd();return n<.43?"battle":n<.57?"event":n<.68?"shop":n<.80?"rest":n<.92?"upgrade":"elite"});
   if(types.filter(t=>t==="elite").length>1){let kept=false;types=types.map(t=>{if(t!=="elite")return t;if(!kept){kept=true;return t}return "battle"})}
   if(!types.includes("battle"))types[Math.floor(rnd()*3)]="battle";
-  if(S.chapter===4&&[3,6,9,12].includes(r))types[Math.floor(rnd()*3)]="race";
+  if(S.chapter===4&&[3,6,9,12].includes(r)){const raceIndex=Math.floor(rnd()*3);types[raceIndex]="race";if(!types.includes("battle"))types[(raceIndex+1)%3]="battle";}
   rows[r]=[];
   for(let c=0;c<3;c++){const type=types[c],node={id:"r"+r+"c"+c,row:r,col:c,x:positions[c],type,name:nodeInfo[type][0]};S.mapNodes.push(node);rows[r].push(node)}
  }
@@ -182,6 +182,7 @@ function initializeMap(){
  for(let r=1;r<floors;r++){
   const prev=rows[r],next=rows[r+1];
   prev.forEach(from=>{const nearest=next.slice().sort((x,y)=>Math.abs(x.x-from.x)-Math.abs(y.x-from.x));addEdge(from.id,nearest[0].id);if(rnd()<.58)addEdge(from.id,nearest[1].id)});
+  const checkpoint=next.find(n=>n.type==="race");if(checkpoint)prev.forEach(from=>addEdge(from.id,checkpoint.id));
   next.forEach(to=>{if(!S.mapEdges.some(e=>e.to===to.id)){const nearest=prev.slice().sort((x,y)=>Math.abs(x.x-to.x)-Math.abs(y.x-to.x))[0];addEdge(nearest.id,to.id)}});
  }
  rows[floors].forEach(n=>addEdge(n.id,"boss"));
