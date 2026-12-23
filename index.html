@@ -284,7 +284,7 @@ async function passwordDigest(password,salt){
  return toHex(bits);
 }
 function activateAccount(user){
- CURRENT_USER=user;migrateLegacyAccountData(user);
+ CURRENT_USER=user;BGM_PREFS=loadBgmPrefs();BGM_SETTINGS_OPEN=false;migrateLegacyAccountData(user);
  localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify({id:user.id}));
  META=loadMeta();saveMeta();S=fresh();AUTH_ERROR="";render();
 }
@@ -320,7 +320,7 @@ async function authLogin(event){
 }
 function setAuthMode(mode){AUTH_MODE=mode==="register"?"register":"login";AUTH_ERROR="";render()}
 function logoutAccount(){
- save();localStorage.removeItem(AUTH_SESSION_KEY);CURRENT_USER=null;META=loadMeta();S=fresh();AUTH_MODE="login";AUTH_ERROR="";render();
+ save();stopBgm();BGM_SETTINGS_OPEN=false;localStorage.removeItem(AUTH_SESSION_KEY);CURRENT_USER=null;BGM_PREFS=loadBgmPrefs();META=loadMeta();S=fresh();AUTH_MODE="login";AUTH_ERROR="";render();
 }
 function renderAuth(){
  const register=AUTH_MODE==="register";
