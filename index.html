@@ -99,9 +99,25 @@ const CARD={
  steelball:{name:"철구 투척",cost:1,type:"공격",rarity:"희귀",effect:"pierce",val:10,desc:"방어를 무시하고 10 피해."},
  spin:{name:"황금장방형의 회전",cost:1,type:"스킬",rarity:"희귀",effect:"spin",val:1,desc:"철구의 회전 충전 1 획득."},
  spinAttack:{name:"무한의 회전",cost:1,type:"공격",rarity:"희귀",effect:"spinAttack",val:6,desc:"6 피해. 보유한 회전 충전마다 추가 피해 4."},
- horseCall:{name:"슬로 댄서와 호흡",cost:1,type:"스킬",rarity:"일반",effect:"horse",val:1,desc:"말의 체력 1 회복하고 카드 1장 뽑는다."}
+ horseCall:{name:"슬로 댄서와 호흡",cost:1,type:"스킬",rarity:"일반",effect:"horse",val:1,desc:"말의 체력 1 회복하고 카드 1장 뽑는다."},
+ starPlatinum:{name:"스타 핑거",cost:1,type:"공격",rarity:"전용",effect:"time",val:12,desc:"12 피해. 적 약화 2, 방어도 5 획득."},
+ theWorld:{name:"더 월드",cost:2,type:"공격",rarity:"전용",effect:"time",val:17,desc:"17 피해. 적 약화 2, 방어도 7 획득."},
+ silverChariot:{name:"실버 채리엇",cost:1,type:"공격",rarity:"전용",effect:"multi",val:5,hits:3,desc:"5 피해를 3회 준다."},
+ hierophant:{name:"에메랄드 스플래시",cost:1,type:"공격",rarity:"전용",effect:"vuln",val:6,desc:"6 피해. 적에게 취약 2 부여."},
+ crazyDiamond:{name:"도라아!",cost:1,type:"스킬",rarity:"전용",effect:"restore",val:7,desc:"체력 7 회복, 방어도 5 획득."},
+ theHand:{name:"공간 삭제",cost:1,type:"공격",rarity:"전용",effect:"pierce",val:13,desc:"방어를 무시하고 13 피해."},
+ heavensDoor:{name:"헤븐즈 도어",cost:1,type:"스킬",rarity:"전용",effect:"draw",val:3,desc:"카드 3장을 뽑는다."},
+ goldExperience:{name:"골드 익스피리언스",cost:1,type:"공격",rarity:"전용",effect:"poison",val:8,poison:3,desc:"8 피해. 적에게 독 3 부여."},
+ stickyFingers:{name:"지퍼 기습",cost:1,type:"공격",rarity:"전용",effect:"zipper",val:8,desc:"8 피해를 주고 카드 1장을 뽑는다."},
+ sexPistols:{name:"피스톨즈 연사",cost:1,type:"공격",rarity:"전용",effect:"multi",val:4,hits:3,desc:"4 피해를 3회 준다."},
+ stoneFree:{name:"스톤 프리",cost:1,type:"공격",rarity:"전용",effect:"thread",val:8,desc:"8 피해. 적 약화 2. 세 번 사용하면 방어도 6."},
+ weatherReport:{name:"기상 조작",cost:1,type:"공격",rarity:"전용",effect:"weak",val:7,desc:"7 피해. 적에게 약화 2 부여."},
+ kiss:{name:"스티커 분열",cost:1,type:"공격",rarity:"전용",effect:"multi",val:5,hits:2,desc:"5 피해를 2회 준다."},
+ tusk:{name:"터스크 ACT 1",cost:1,type:"공격",rarity:"전용",effect:"tusk",val:7,desc:"7 피해를 주고 스핀 충전 1 획득."},
+ gyroSpin:{name:"황금장방형 스핀",cost:1,type:"스킬",rarity:"전용",effect:"spin",val:2,desc:"철구의 회전 충전 2 획득."},
+ scaryMonsters:{name:"공룡화",cost:1,type:"파워",rarity:"전용",effect:"strength",val:3,desc:"이번 전투 동안 힘 3 획득."}
 };
-const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:4,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1};
+const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:4,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1,starPlatinum:2,theWorld:3,silverChariot:1,hierophant:2,crazyDiamond:3,theHand:3,heavensDoor:1,goldExperience:3,stickyFingers:2,sexPistols:1,stoneFree:2,weatherReport:2,kiss:1,tusk:2,gyroSpin:1,scaryMonsters:1};
 const CARD_UPGRADED_DESC={
  strike:"적에게 9 피해.",guard:"방어도 8 획득.",impact:"적에게 18 피해.",read:"카드 3장을 뽑는다.",
  feint:"적에게 취약 3을 부여하고 6 피해.",weaken:"적에게 약화 3을 부여하고 7 피해.",
@@ -113,7 +129,7 @@ const CARD_UPGRADED_DESC={
  thread:"적에게 약화 3을 부여하고 9 피해.",mobius:"방어도 11과 반격 2를 얻는다.",
  heaven:"22 피해. 적에게 약화 3을 부여하고 방어도 7 획득.",
  steelball:"방어를 무시하고 13 피해.",spin:"철구의 회전 충전 2 획득.",
- spinAttack:"8 피해. 보유한 회전 충전마다 추가 피해 4.",horseCall:"말의 체력 2 회복하고 카드 1장 뽑는다."
+ spinAttack:"8 피해. 보유한 회전 충전마다 추가 피해 4.",horseCall:"말의 체력 2 회복하고 카드 1장 뽑는다.",starPlatinum:"14 피해. 적 약화 3, 방어도 7 획득.",theWorld:"20 피해. 적 약화 3, 방어도 9 획득.",silverChariot:"6 피해를 3회 준다.",hierophant:"8 피해. 적에게 취약 3 부여.",crazyDiamond:"체력 10 회복, 방어도 7 획득.",theHand:"방어를 무시하고 16 피해.",heavensDoor:"카드 4장을 뽑는다.",goldExperience:"11 피해. 적에게 독 4 부여.",stickyFingers:"10 피해를 주고 카드 2장을 뽑는다.",sexPistols:"5 피해를 3회 준다.",stoneFree:"10 피해. 적 약화 3. 세 번 사용하면 방어도 6.",weatherReport:"9 피해. 적에게 약화 3 부여.",kiss:"6 피해를 2회 준다.",tusk:"9 피해를 주고 스핀 충전 2 획득.",gyroSpin:"철구의 회전 충전 3 획득.",scaryMonsters:"이번 전투 동안 힘 4 획득."
 };
 const POOL=[
  ["impact","read","feint","weaken","mend","barrage","pierce","focus","surge"],
