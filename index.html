@@ -66,10 +66,13 @@ button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:not-allo
 "use strict";
 const $=id=>document.getElementById(id);
 const chapters=[
- {part:"PART 03",title:"스타더스트 크루세이더즈",place:"일본에서 이집트까지, 운명을 건 여행",hero:"쿠죠 죠타로",stand:"스타 플래티나",symbol:"⭐",boss:"DIO",bossIcon:"🧛",theme:"시간을 멈추는 압도적인 힘",foes:[["그레이 플라이","🪰",26,7],["홀 호스","🔫",32,8],["엔야 할멈","🕯️",34,8],["은의 전차","⚔️",30,7],["은두르","🌊",42,9],["아누비스","🗡️",36,8],["바닐라 아이스","🕳️",44,10]],passive:"전투 시작 시 적에게 약점 1을 부여한다."},
- {part:"PART 04",title:"다이아몬드는 부서지지 않는다",place:"모리오초에 숨어든 스탠드 사용자들",hero:"히가시카타 죠스케",stand:"크레이지 다이아몬드",symbol:"💎",boss:"키라 요시카게",bossIcon:"💣",theme:"부수고, 고치고, 다시 일어선다",foes:[["니지무라 케이초","🏹",35,8],["야마기시 유카코","💇",34,8],["오토이시 아키라","🎸",38,9],["키시베 로한","✒️",36,8],["레드 핫 칠리 페퍼","⚡",42,9],["시어 하트 어택","💣",46,10],["훈가미 유야","🧟",40,9]],passive:"매 턴 시작 시 체력을 2 회복한다."},
- {part:"PART 05",title:"황금의 바람",place:"갱단의 정점으로 향하는 이탈리아의 여정",hero:"죠르노 죠바나",stand:"골드 익스피리언스",symbol:"🌱",boss:"디아볼로",bossIcon:"👑",theme:"생명의 힘으로 운명을 뒤집는다",foes:[["브루노 부차라티","🧵",39,9],["프로슈토","🚆",42,9],["페시","🎣",36,8],["기아초","❄️",45,10],["리조토 네로","⚫",46,10],["초콜라타","🌿",48,10],["세코","🟤",43,9]],passive:"매 턴 시작 시 적에게 독 1을 부여한다."}
+ {part:"PART 03",title:"스타더스트 크루세이더즈",place:"일본에서 이집트까지, 운명을 건 여행",hero:"쿠죠 죠타로",stand:"스타 플래티나",symbol:"⭐",boss:"DIO",bossIcon:"🧛",bossHp:143,bossDamage:13,theme:"시간을 멈추는 압도적인 힘",foes:[["그레이 플라이","🪰",26,7],["홀 호스","🔫",32,8],["엔야 할멈","🕯️",34,8],["은의 전차","⚔️",30,7],["은두르","🌊",42,9],["아누비스","🗡️",36,8],["바닐라 아이스","🕳️",44,10]],passive:"전투 시작 시 적에게 약점 1을 부여한다."},
+ {part:"PART 04",title:"다이아몬드는 부서지지 않는다",place:"모리오초에 숨어든 스탠드 사용자들",hero:"히가시카타 죠스케",stand:"크레이지 다이아몬드",symbol:"💎",boss:"키라 요시카게",bossIcon:"💣",bossHp:168,bossDamage:15,theme:"부수고, 고치고, 다시 일어선다",foes:[["니지무라 케이초","🏹",35,8],["야마기시 유카코","💇",34,8],["오토이시 아키라","🎸",38,9],["키시베 로한","✒️",36,8],["레드 핫 칠리 페퍼","⚡",42,9],["시어 하트 어택","💣",46,10],["훈가미 유야","🧟",40,9]],passive:"매 턴 시작 시 체력을 2 회복한다."},
+ {part:"PART 05",title:"황금의 바람",place:"갱단의 정점으로 향하는 이탈리아의 여정",hero:"죠르노 죠바나",stand:"골드 익스피리언스",symbol:"🌱",boss:"디아볼로",bossIcon:"👑",bossHp:193,bossDamage:17,theme:"생명의 힘으로 운명을 뒤집는다",foes:[["브루노 부차라티","🧵",39,9],["프로슈토","🚆",42,9],["페시","🎣",36,8],["기아초","❄️",45,10],["리조토 네로","⚫",46,10],["초콜라타","🌿",48,10],["세코","🟤",43,9]],passive:"매 턴 시작 시 적에게 독 1을 부여한다."},
+ {part:"PART 06",title:"스톤 오션",place:"그린 돌핀 스트리트 교도소에서 탈옥을 노리는 여정",hero:"쿠죠 죠린",stand:"스톤 프리",symbol:"🧵",boss:"엔리코 푸치",bossIcon:"⏳",bossHp:215,bossDamage:18,theme:"실을 풀고, 중력을 거슬러, 가속하는 운명",foes:[["존갈리 A","🎯",45,10],["스포츠 맥스","💀",47,10],["랑 랭글러","🪐",49,11],["비비아노 웨스트우드","🥊",52,11],["미우미우","🔒",50,12],["도나텔로 베르사스","🧩",54,12],["C-MOON","🌒",58,13]],passive:"전투 시작 시 적에게 약화 1을 부여한다. 실의 포박을 세 번 쓰면 방어도를 얻는다."},
+ {part:"PART 07",title:"스틸 볼 런",place:"북미 대륙을 가로지르는 장거리 승마 레이스. 말과 철구의 회전으로 결승선을 향하라.",hero:"죠니 죠스타",stand:"터스크",symbol:"🏇",boss:"퍼니 밸런타인",bossIcon:"🇺🇸",bossHp:238,bossDamage:19,theme:"말의 컨디션, 철구의 스핀, 대륙 횡단 레이스",horse:"슬로 댄서",routeStages:["출발선 · 샌디에이고","애리조나 황야","그랜드 캐니언","유타 협곡","로키 산맥","대평원","미시시피 강","동부 산악지대","애팔래치아","필라델피아 외곽","뉴저지 경유지","결승선 접근"],foes:[["핫 팬츠","🩹",50,11],["웨카피포","⚙️",52,11],["링고 로드어게인","⌛",54,12],["블랙모어","🌧️",57,12],["디에고 브란도","🦖",56,13],["마젠트 마젠트","🛡️",60,13],["액슬 RO","🚂",62,14]],passive:"매 전투마다 말의 체력을 1 소모해 첫 손패를 1장 늘린다. 매 턴 철구의 회전을 축적한다."}
 ];
+
 const CARD={
  strike:{name:"스탠드 타격",cost:1,type:"공격",rarity:"기본",effect:"attack",val:6,desc:"적에게 6 피해."},
  guard:{name:"정교한 방어",cost:1,type:"스킬",rarity:"기본",effect:"block",val:5,desc:"방어도 5 획득."},
@@ -89,9 +92,16 @@ const CARD={
  life:{name:"생명의 파동",cost:1,type:"스킬",rarity:"희귀",effect:"thorns",val:7,desc:"방어도 7 획득. 이번 전투 동안 반격 2."},
  gold:{name:"골드 익스피리언스",cost:2,type:"공격",rarity:"희귀",effect:"poison",val:7,poison:4,desc:"7 피해. 적에게 독 4 부여."},
  rush:{name:"골드 러시",cost:2,type:"공격",rarity:"희귀",effect:"multi",val:4,hits:4,desc:"4 피해를 4회 준다."},
- surge:{name:"기합 충전",cost:0,type:"스킬",rarity:"희귀",effect:"energy",val:1,desc:"에너지 1 획득하고 카드 1장 뽑기."}
+ surge:{name:"기합 충전",cost:0,type:"스킬",rarity:"희귀",effect:"energy",val:1,desc:"에너지 1 획득하고 카드 1장 뽑기."},
+ thread:{name:"실의 포박",cost:1,type:"공격",rarity:"희귀",effect:"thread",val:7,desc:"7 피해. 적에게 약화 2를 부여한다."},
+ mobius:{name:"뫼비우스의 띠",cost:1,type:"스킬",rarity:"희귀",effect:"mobius",val:8,desc:"방어도 8과 반격 1을 얻는다."},
+ heaven:{name:"천국의 가속",cost:2,type:"공격",rarity:"희귀",effect:"time",val:18,desc:"18 피해. 적에게 약화 2를 부여하고 방어도 5 획득."},
+ steelball:{name:"철구 투척",cost:1,type:"공격",rarity:"희귀",effect:"pierce",val:10,desc:"방어를 무시하고 10 피해."},
+ spin:{name:"황금장방형의 회전",cost:1,type:"스킬",rarity:"희귀",effect:"spin",val:1,desc:"철구의 회전 충전 1 획득."},
+ spinAttack:{name:"무한의 회전",cost:1,type:"공격",rarity:"희귀",effect:"spinAttack",val:6,desc:"6 피해. 보유한 회전 충전마다 추가 피해 4."},
+ horseCall:{name:"슬로 댄서와 호흡",cost:1,type:"스킬",rarity:"일반",effect:"horse",val:1,desc:"말의 체력 1 회복하고 카드 1장 뽑는다."}
 };
-const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:4,life:3,gold:3,rush:1,surge:1};
+const CARD_UPGRADE_BONUS={strike:3,guard:3,impact:4,read:1,feint:2,weaken:2,focus:1,mend:3,barrage:1,pierce:3,ora:1,stop:4,restore:3,crazy:1,mend2:4,life:3,gold:3,rush:1,surge:1,thread:2,mobius:3,heaven:4,steelball:3,spin:1,spinAttack:2,horseCall:1};
 const CARD_UPGRADED_DESC={
  strike:"적에게 9 피해.",guard:"방어도 8 획득.",impact:"적에게 18 피해.",read:"카드 3장을 뽑는다.",
  feint:"적에게 취약 3을 부여하고 6 피해.",weaken:"적에게 약화 3을 부여하고 7 피해.",
@@ -99,13 +109,19 @@ const CARD_UPGRADED_DESC={
  pierce:"방어를 무시하고 12 피해.",ora:"5 피해를 3회 준다.",stop:"19 피해. 적에게 약화 3, 방어도 7 획득.",
  restore:"체력 9 회복, 방어도 7 획득.",crazy:"6 피해를 4회 준다.",mend2:"체력을 16 회복한다.",
  life:"방어도 10 획득. 이번 전투 동안 반격 3.",gold:"10 피해. 적에게 독 5 부여.",
- rush:"5 피해를 4회 준다.",surge:"에너지 2 획득하고 카드 1장 뽑기."
+ rush:"5 피해를 4회 준다.",surge:"에너지 2 획득하고 카드 1장 뽑기.",
+ thread:"적에게 약화 3을 부여하고 9 피해.",mobius:"방어도 11과 반격 2를 얻는다.",
+ heaven:"22 피해. 적에게 약화 3을 부여하고 방어도 7 획득.",
+ steelball:"방어를 무시하고 13 피해.",spin:"철구의 회전 충전 2 획득.",
+ spinAttack:"8 피해. 보유한 회전 충전마다 추가 피해 4.",horseCall:"말의 체력 2 회복하고 카드 1장 뽑는다."
 };
 const POOL=[
  ["impact","read","feint","weaken","mend","barrage","pierce","focus","surge"],
  ["ora","stop","impact","read","feint","barrage","pierce","focus"],
  ["restore","crazy","impact","read","mend2","barrage","pierce","focus"],
- ["life","gold","rush","impact","read","mend","pierce","focus"]
+ ["life","gold","rush","impact","read","mend","pierce","focus"],
+ ["thread","mobius","heaven","read","feint","pierce","mend2","surge"],
+ ["steelball","spin","spinAttack","horseCall","impact","pierce","barrage","focus","surge"]
 ];
 const RELICS=[
  {id:"arrow",name:"화살촉",desc:"매 턴 시작 시 카드 1장을 추가로 뽑는다.",icon:"🏹"},
@@ -114,80 +130,115 @@ const RELICS=[
  {id:"heart",name:"황금 심장",desc:"최대 체력 8 증가, 체력 8 회복.",icon:"💛"},
  {id:"coin",name:"운명의 동전",desc:"전투 승리 보상이 8골드 증가한다.",icon:"🪙"}
 ];
-const fresh=()=>({screen:"title",chapter:0,progress:0,mapVersion:2,mapNodes:[],mapEdges:[],mapRow:0,lastNode:"start",activeNode:null,route:["start"],hp:72,maxHp:72,gold:55,deck:["strike","strike","strike","strike","guard","guard","guard","guard","barrage","mend"],relics:[],upgrades:{},wins:0,turn:1,energy:3,block:0,hand:[],draw:[],discard:[],exhaust:[],enemy:null,player:{strength:0,weak:0,vulnerable:0,thorns:0},log:[],mapChoices:[],rewardCards:[],shopCards:[],event:null,stageKind:"battle",bossFight:false,runSeed:Math.floor(Math.random()*900000+100000)});
+const fresh=()=>({screen:"title",chapter:0,progress:0,mapVersion:3,cardSchema:2,nextCardUid:10,mapNodes:[],mapEdges:[],mapRow:0,lastNode:"start",activeNode:null,route:["start"],hp:72,maxHp:72,gold:55,deck:["strike@1","strike@2","strike@3","strike@4","guard@5","guard@6","guard@7","guard@8","barrage@9","mend@10"],relics:[],upgrades:{},wins:0,turn:1,energy:3,block:0,hand:[],draw:[],discard:[],exhaust:[],enemy:null,player:{strength:0,weak:0,vulnerable:0,thorns:0,spin:0,thread:0},horse:null,spinMastery:0,log:[],mapChoices:[],rewardCards:[],shopCards:[],event:null,stageKind:"battle",bossFight:false,runSeed:Math.floor(Math.random()*900000+100000)});
 let S=fresh();
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const say=t=>{S.log.unshift(t);S.log=S.log.slice(0,3)};
+const baseCardId=ref=>String(ref||"").split("@")[0];
+function newCardRef(id){S.nextCardUid=(S.nextCardUid||0)+1;return baseCardId(id)+"@"+S.nextCardUid}
+function migrateCardInstances(){
+ if(S.cardSchema===2&&Array.isArray(S.deck)&&S.deck.every(x=>String(x).includes("@")))return;
+ const oldUpgrades=S.upgrades||{},oldDeck=S.deck||[];
+ S.nextCardUid=0;
+ const refs=oldDeck.map(id=>newCardRef(baseCardId(id))),available={};
+ refs.forEach(ref=>{const base=baseCardId(ref);(available[base]||(available[base]=[])).push(ref)});
+ S.deck=refs;
+ ["hand","draw","discard","exhaust"].forEach(key=>{
+  S[key]=(S[key]||[]).map(old=>{const base=baseCardId(old),pool=available[base];return pool&&pool.length?pool.shift():newCardRef(base)});
+ });
+ S.upgrades={};
+ Object.keys(oldUpgrades).forEach(base=>{const ref=refs.find(x=>baseCardId(x)===base);if(ref)S.upgrades[ref]=1});
+ S.cardSchema=2;
+}
+
 const save=()=>{try{if(!["title","chapterClear","victory","defeat"].includes(S.screen))localStorage.setItem("standChronicleSave",JSON.stringify(S))}catch(e){}};
 function enterMap(){S.screen="map";render()}
 function newRun(){if(S.screen!=="title"&&!confirm("현재 진행 상황을 종료하고 부 선택 화면으로 돌아갈까?"))return;S=fresh();render()}
-function continueRun(){try{const raw=localStorage.getItem("standChronicleSave");if(!raw){alert("저장된 모험이 없어.");return}S=Object.assign(fresh(),JSON.parse(raw));if(S.mapVersion!==2||!Array.isArray(S.mapNodes)||S.mapNodes.length<38)initializeMap();render()}catch(e){alert("저장 데이터를 불러오지 못했어.")}}
-function startRun(partIndex){if(S.screen!=="title"&&S.screen!=="victory"&&S.screen!=="defeat"&&S.screen!=="chapterClear"&&!confirm("현재 진행 상황을 종료하고 새 부를 시작할까?"))return;S=fresh();S.chapter=clamp(Number(partIndex)||0,0,2);initializeMap();enterMap()}
-function initializeMap(){
- const types=[
-  ["battle","battle","event"],["battle","elite","shop"],["event","battle","rest"],
-  ["battle","upgrade","event"],["shop","battle","rest"],["battle","elite","event"],
-  ["rest","battle","upgrade"],["battle","elite","shop"],["event","battle","rest"],
-  ["battle","elite","upgrade"],["shop","battle","rest"],["elite","battle","event"]
- ];
- const floors=12;
- S.mapNodes=[{id:"start",row:0,col:1,type:"start",name:"출발"}];
- for(let r=1;r<=floors;r++)for(let c=0;c<3;c++)S.mapNodes.push({id:"r"+r+"c"+c,row:r,col:c,type:types[r-1][c],name:nodeInfo[types[r-1][c]][0]});
- S.mapNodes.push({id:"boss",row:floors+1,col:1,type:"boss",name:chapters[S.chapter].boss});
- S.mapEdges=[];
- for(let c=0;c<3;c++)S.mapEdges.push({from:"start",to:"r1c"+c});
- for(let r=1;r<floors;r++)for(let c=0;c<3;c++){
-  S.mapEdges.push({from:"r"+r+"c"+c,to:"r"+(r+1)+"c"+c});
-  if(c===0||c===2)S.mapEdges.push({from:"r"+r+"c"+c,to:"r"+(r+1)+"c1"});
-  if(c===1){S.mapEdges.push({from:"r"+r+"c"+c,to:"r"+(r+1)+"c0"});S.mapEdges.push({from:"r"+r+"c"+c,to:"r"+(r+1)+"c2"});}
- }
- for(let c=0;c<3;c++)S.mapEdges.push({from:"r"+floors+"c"+c,to:"boss"});
- S.mapVersion=2;S.mapRow=0;S.lastNode="start";S.activeNode=null;S.route=["start"];S.progress=0;
+function continueRun(){try{const raw=localStorage.getItem("standChronicleSave");if(!raw){alert("저장된 모험이 없어.");return}S=Object.assign(fresh(),JSON.parse(raw));migrateCardInstances();if(S.chapter===4&&!S.horse)S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};if(S.spinMastery==null)S.spinMastery=0;if(S.mapVersion!==3||!Array.isArray(S.mapNodes)||S.mapNodes.length<38)initializeMap();render()}catch(e){alert("저장 데이터를 불러오지 못했어.")}}
+function startRun(partIndex){if(S.screen!=="title"&&S.screen!=="victory"&&S.screen!=="defeat"&&S.screen!=="chapterClear"&&!confirm("현재 진행 상황을 종료하고 새 부를 시작할까?"))return;S=fresh();S.chapter=clamp(Number(partIndex)||0,0,chapters.length-1);if(S.chapter===4){S.horse={name:"슬로 댄서",stamina:6,maxStamina:6};S.spinMastery=0}initializeMap();enterMap()}
+function seededMapRandom(seed){
+ let a=seed>>>0;
+ return function(){a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
 }
-
+function initializeMap(){
+ const rnd=seededMapRandom(S.runSeed||20261223),floors=12,lanes=[105,275,450,625,795];
+ S.mapNodes=[{id:"start",row:0,col:1,x:450,type:"start",name:"출발"}];
+ const rows={};
+ for(let r=1;r<=floors;r++){
+  const positions=lanes.slice().sort(()=>rnd()-.5).slice(0,3).sort((x,y)=>x-y);
+  let types=Array.from({length:3},()=>{const n=rnd();return n<.43?"battle":n<.57?"event":n<.68?"shop":n<.80?"rest":n<.92?"upgrade":"elite"});
+  if(types.filter(t=>t==="elite").length>1){let kept=false;types=types.map(t=>{if(t!=="elite")return t;if(!kept){kept=true;return t}return "battle"})}
+  if(!types.includes("battle"))types[Math.floor(rnd()*3)]="battle";
+  if(S.chapter===4&&[3,6,9,12].includes(r))types[Math.floor(rnd()*3)]="race";
+  rows[r]=[];
+  for(let c=0;c<3;c++){const type=types[c],node={id:"r"+r+"c"+c,row:r,col:c,x:positions[c],type,name:nodeInfo[type][0]};S.mapNodes.push(node);rows[r].push(node)}
+ }
+ S.mapNodes.push({id:"boss",row:floors+1,col:1,x:450,type:"boss",name:chapters[S.chapter].boss});
+ S.mapEdges=[];
+ const addEdge=(from,to)=>{if(!S.mapEdges.some(e=>e.from===from&&e.to===to))S.mapEdges.push({from,to})};
+ rows[1].forEach(n=>addEdge("start",n.id));
+ for(let r=1;r<floors;r++){
+  const prev=rows[r],next=rows[r+1];
+  prev.forEach(from=>{const nearest=next.slice().sort((x,y)=>Math.abs(x.x-from.x)-Math.abs(y.x-from.x));addEdge(from.id,nearest[0].id);if(rnd()<.58)addEdge(from.id,nearest[1].id)});
+  next.forEach(to=>{if(!S.mapEdges.some(e=>e.to===to.id)){const nearest=prev.slice().sort((x,y)=>Math.abs(x.x-to.x)-Math.abs(y.x-to.x))[0];addEdge(nearest.id,to.id)}});
+ }
+ rows[floors].forEach(n=>addEdge(n.id,"boss"));
+ S.mapVersion=3;S.mapRow=0;S.lastNode="start";S.activeNode=null;S.route=["start"];S.progress=0;
+}
 function availableNodeIds(){return S.mapEdges.filter(e=>e.from===S.lastNode).map(e=>e.to)}
 
 function addGold(n){S.gold=Math.max(0,S.gold+n)}
 function heal(n){const before=S.hp;S.hp=Math.min(S.maxHp,S.hp+n);return S.hp-before}
-function getCard(id){return CARD[id]||CARD.strike}
-function cardText(id){const c=getCard(id);return S.upgrades[id]?(CARD_UPGRADED_DESC[id]||c.desc):c.desc;}
+function getCard(id){return CARD[baseCardId(id)]||CARD.strike}
+function cardText(id){const base=baseCardId(id),c=getCard(id);return S.upgrades[id]?(CARD_UPGRADED_DESC[base]||c.desc):c.desc;}
 function availablePool(){return POOL[S.chapter+1]||POOL[1]}
 function randomCard(){return pick(availablePool())}
 function makeReward(){let pool=availablePool().slice(),cards=[];while(cards.length<3&&pool.length){let id=pick(pool);cards.push(id);pool=pool.filter(x=>x!==id)}S.rewardCards=cards}
-function makeEnemy(boss,elite){let ch=chapters[S.chapter];if(boss){let hp=[140,165,190][S.chapter];return{name:ch.boss,icon:ch.bossIcon,hp,max:hp,damage: [12,14,16][S.chapter],boss:true,elite:false,weak:0,vulnerable:0,poison:0,strength:0,move:"attack"}}let f=pick(ch.foes);let scale=1+S.progress*.035+(S.chapter*.15)+(elite?.45:0);return{name:elite?"강화된 "+f[0]:f[0],icon:f[1],hp:Math.round(f[2]*scale),max:Math.round(f[2]*scale),damage:Math.round(f[3]*scale)+(elite?3:0),boss:false,elite:!!elite,weak:0,vulnerable:0,poison:0,strength:0,move:"attack"}}
-function startBattle(kind){S.screen="battle";S.stageKind=kind;S.bossFight=kind==="boss";S.enemy=makeEnemy(S.bossFight,kind==="elite");S.turn=1;S.energy=3;S.block=0;S.hand=[];S.draw=shuffle(S.deck.slice());S.discard=[];S.exhaust=[];S.player={strength:0,weak:0,vulnerable:0,thorns:0};if(S.relics.includes("mask"))S.player.strength+=2;if(S.bossFight)S.enemy.hp+=12,S.enemy.max+=12;if(S.chapter===0)S.enemy.vulnerable=1;if(S.relics.includes("diary"))S.block=7;drawCards(5);if(S.relics.includes("arrow"))drawCards(1);say(chapters[S.chapter].hero+"의 "+chapters[S.chapter].stand+"이(가) 전투에 돌입했다.");setIntent();render()}
+function makeEnemy(boss,elite){let ch=chapters[S.chapter];if(boss){let hp=ch.bossHp;return{name:ch.boss,icon:ch.bossIcon,hp,max:hp,damage:ch.bossDamage,boss:true,elite:false,weak:0,vulnerable:0,poison:0,strength:0,move:"attack"}}let f=pick(ch.foes);let scale=1.07+S.progress*.04+(S.chapter*.12)+(elite?.5:0);return{name:elite?"강화된 "+f[0]:f[0],icon:f[1],hp:Math.round(f[2]*scale),max:Math.round(f[2]*scale),damage:Math.round(f[3]*scale)+1+(elite?3:0),boss:false,elite:!!elite,weak:0,vulnerable:0,poison:0,strength:0,move:"attack"}}
+function startBattle(kind){S.screen="battle";S.stageKind=kind;S.bossFight=kind==="boss";S.enemy=makeEnemy(S.bossFight,kind==="elite");S.turn=1;S.energy=3;S.block=0;S.hand=[];S.draw=shuffle(S.deck.slice());S.discard=[];S.exhaust=[];S.player={strength:0,weak:0,vulnerable:0,thorns:0,spin:0,thread:0};if(S.relics.includes("mask"))S.player.strength+=2;if(S.bossFight)S.enemy.hp+=12,S.enemy.max+=12;if(S.chapter===0)S.enemy.vulnerable=1;if(S.chapter===3)S.enemy.weak=1;if(S.relics.includes("diary"))S.block=7;if(S.chapter===4&&S.horse&&S.horse.stamina>0){S.horse.stamina--;S.player.raceDraw=1}drawCards(5);if(S.player.raceDraw)drawCards(1);if(S.relics.includes("arrow"))drawCards(1);say(chapters[S.chapter].hero+"의 "+chapters[S.chapter].stand+"이(가) 전투에 돌입했다.");setIntent();render()}
 function drawCards(n){for(let i=0;i<n;i++){if(!S.draw.length){if(!S.discard.length)return;S.draw=shuffle(S.discard.splice(0))}if(S.draw.length)S.hand.push(S.draw.pop())}}
 function setIntent(){const e=S.enemy;if(!e)return;const r=Math.random();if(e.boss&&S.turn%3===0)e.move="buff";else if(r<.68)e.move="attack";else if(r<.84)e.move="heavy";else if(r<.93)e.move="weaken";else e.move="buff"}
 function intentText(){let e=S.enemy;if(!e)return"";if(e.move==="attack")return"공격 "+(e.damage+e.strength);if(e.move==="heavy")return"강공격 "+(e.damage+e.strength+4);if(e.move==="weaken")return"약화 부여";return"힘 증가"}
 function hitEnemy(base,piercing){let e=S.enemy;if(!e)return;let n=base+S.player.strength;if(S.player.weak>0)n=Math.floor(n*.75);if(e.vulnerable>0)n=Math.ceil(n*1.5);n=Math.max(0,n);e.hp=Math.max(0,e.hp-n);say(e.name+"에게 "+n+" 피해!");if(e.hp<=0)winBattle()}
 function damagePlayer(base){let n=base;if(S.player.vulnerable>0)n=Math.ceil(n*1.5);let blocked=Math.min(S.block,n);S.block-=blocked;n-=blocked;S.hp=Math.max(0,S.hp-n);say("공격을 받아 방어 "+blocked+", 체력 "+n+" 피해.");if(S.hp<=0){S.screen="defeat";localStorage.removeItem("standChronicleSave");render()}}
-function playCard(index){if(S.screen!=="battle"||!S.hand[index])return;let id=S.hand[index],c=getCard(id);if(c.cost>S.energy)return;S.energy-=c.cost;S.hand.splice(index,1);let level=S.upgrades[id]||0;let v=(c.val||0)+(CARD_UPGRADE_BONUS[id]||0)*level;switch(c.effect){
-case"attack":hitEnemy(v);break;
-case"pierce":hitEnemy(v,true);break;
-case"block":S.block+=v;say("방어도 "+v+" 획득.");break;
-case"draw":drawCards(v);say("카드 "+v+"장 드로우.");break;
-case"vuln":S.enemy.vulnerable=2+level;hitEnemy(v);say("적에게 취약 "+(2+level)+" 부여.");break;
-case"weak":S.enemy.weak=2+level;hitEnemy(v);say("적에게 약화 "+(2+level)+" 부여.");break;
-case"strength":S.player.strength+=v;say("힘이 "+v+" 증가.");break;
-case"heal":say("체력 "+heal(v)+" 회복.");break;
-case"multi":for(let k=0;k<(c.hits||2)&&S.enemy&&S.enemy.hp>0;k++)hitEnemy(v);break;
-case"time":hitEnemy(v);if(S.enemy&&S.enemy.hp>0)S.enemy.weak=2+level;S.block+=5+2*level;say("시간의 틈을 읽어 방어도 "+(5+2*level)+" 획득.");break;
-case"restore":say("체력 "+heal(v)+" 회복.");S.block+=5+2*level;break;
-case"thorns":S.block+=v;S.player.thorns+=2+level;say("방어도 "+v+" 및 반격 "+(2+level)+" 획득.");break;
-case"poison":hitEnemy(v);let poison=(c.poison||4)+level;if(S.enemy&&S.enemy.hp>0)S.enemy.poison+=poison;say("적에게 독 "+poison+" 부여.");break;
-case"energy":S.energy+=v;drawCards(1);say("에너지 "+v+" 획득.");break;
+function playCard(index){
+ if(S.screen!=="battle"||!S.hand[index])return;
+ const ref=S.hand[index],base=baseCardId(ref),c=getCard(ref);
+ if(c.cost>S.energy)return;
+ S.energy-=c.cost;S.hand.splice(index,1);
+ const level=S.upgrades[ref]?1:0,v=(c.val||0)+(CARD_UPGRADE_BONUS[base]||0)*level;
+ switch(c.effect){
+ case"attack":hitEnemy(v);break;case"pierce":hitEnemy(v,true);break;
+ case"block":S.block+=v;say("방어도 "+v+" 획득.");break;
+ case"draw":drawCards(v);say("카드 "+v+"장 드로우.");break;
+ case"vuln":S.enemy.vulnerable=2+level;hitEnemy(v);say("적에게 취약 "+(2+level)+" 부여.");break;
+ case"weak":S.enemy.weak=2+level;hitEnemy(v);say("적에게 약화 "+(2+level)+" 부여.");break;
+ case"strength":S.player.strength+=v;say("힘이 "+v+" 증가.");break;
+ case"heal":say("체력 "+heal(v)+" 회복.");break;
+ case"multi":for(let k=0;k<(c.hits||2)&&S.enemy&&S.enemy.hp>0;k++)hitEnemy(v);break;
+ case"time":hitEnemy(v);if(S.enemy&&S.enemy.hp>0)S.enemy.weak=2+level;S.block+=5+2*level;say("시간의 틈을 읽어 방어도 "+(5+2*level)+" 획득.");break;
+ case"restore":say("체력 "+heal(v)+" 회복.");S.block+=5+2*level;break;
+ case"thorns":S.block+=v;S.player.thorns+=2+level;say("방어도 "+v+" 및 반격 "+(2+level)+" 획득.");break;
+ case"poison":hitEnemy(v);let poison=(c.poison||4)+level;if(S.enemy&&S.enemy.hp>0)S.enemy.poison+=poison;say("적에게 독 "+poison+" 부여.");break;
+ case"energy":S.energy+=v;drawCards(1);say("에너지 "+v+" 획득.");break;
+ case"thread":hitEnemy(v);if(S.enemy&&S.enemy.hp>0)S.enemy.weak=2+level;S.player.thread=(S.player.thread||0)+1;if(S.player.thread>=3){S.player.thread=0;S.block+=6;say("세 가닥의 실이 연결됐다. 방어도 6 획득.")}break;
+ case"mobius":S.block+=v;S.player.thorns+=1+level;say("뫼비우스의 결계: 방어도 "+v+", 반격 "+(1+level)+".");break;
+ case"spin":S.player.spin=Math.min(3,(S.player.spin||0)+v);say("철구의 회전 충전 "+S.player.spin+"/3.");break;
+ case"spinAttack":const charge=S.player.spin||0,spinDamage=v+charge*4+(S.spinMastery||0)*2;S.player.spin=0;hitEnemy(spinDamage);say("회전을 실은 공격! 추가 회전 "+charge+" · 숙련 "+(S.spinMastery||0)+".");break;
+ case"horse":if(S.horse)S.horse.stamina=Math.min(S.horse.maxStamina,S.horse.stamina+v);drawCards(1);say("말과 호흡을 맞췄다. 말의 체력 "+(S.horse?S.horse.stamina:0)+"/"+(S.horse?S.horse.maxStamina:0)+".");break;
+ }
+ if(S.screen==="battle"){S.discard.push(ref);render()}
 }
-if(S.screen==="battle"){S.discard.push(id);render()}}
 function endTurn(){if(S.screen!=="battle")return;S.discard.push(...S.hand);S.hand=[];let e=S.enemy;if(e.poison>0){let p=e.poison;e.hp=Math.max(0,e.hp-p);e.poison=Math.max(0,e.poison-2);say("독 피해 "+p+".");if(e.hp<=0){winBattle();return}}
 if(e.hp<=0){winBattle();return}
 let d=e.damage+e.strength;if(e.weak>0)d=Math.floor(d*.75);if(e.move==="attack")damagePlayer(d);else if(e.move==="heavy")damagePlayer(d+4);else if(e.move==="weaken"){S.player.weak=2;say("적의 압박으로 약화 상태가 됐다.")}else{e.strength+=2;say(e.name+"의 힘이 증가했다.")}
 if(S.screen!=="battle")return;if(S.player.thorns>0&&e.move==="attack")e.hp=Math.max(0,e.hp-S.player.thorns),say("반격으로 적에게 "+S.player.thorns+" 피해.");if(e.hp<=0){winBattle();return}
-S.player.weak=Math.max(0,S.player.weak-1);S.player.vulnerable=Math.max(0,S.player.vulnerable-1);e.weak=Math.max(0,e.weak-1);e.vulnerable=Math.max(0,e.vulnerable-1);S.turn++;S.energy=3;S.block=0;if(S.chapter===1)heal(2);if(S.chapter===2)e.poison+=1;drawCards(5);if(S.relics.includes("arrow"))drawCards(1);setIntent();render()}
+S.player.weak=Math.max(0,S.player.weak-1);S.player.vulnerable=Math.max(0,S.player.vulnerable-1);e.weak=Math.max(0,e.weak-1);e.vulnerable=Math.max(0,e.vulnerable-1);S.turn++;S.energy=3;S.block=0;if(S.chapter===1)heal(2);if(S.chapter===2)e.poison+=1;if(S.chapter===4)S.player.spin=Math.min(3,(S.player.spin||0)+1+((S.spinMastery||0)>=2?1:0));drawCards(5);if(S.relics.includes("arrow"))drawCards(1);setIntent();render()}
 function winBattle(){if(S.screen!=="battle")return;S.wins++;addGold((S.bossFight?45:18)+(S.stageKind==="elite"?18:0)+(S.relics.includes("coin")?8:0));if(S.stageKind==="elite")gainRelic();if(S.bossFight){S.screen="chapterClear";save();render();return}makeReward();S.screen="reward";say("전투 승리! 다음 보상을 선택하자.");save();render()}
 function gainRelic(){let choices=RELICS.filter(r=>!S.relics.includes(r.id));if(!choices.length)return;let r=pick(choices);S.relics.push(r.id);if(r.id==="heart"){S.maxHp+=8;heal(8)}say("유물 획득: "+r.name)}
-function takeCard(id){S.deck.push(id);S.screen="";finishNode()}
+function takeCard(id){S.deck.push(newCardRef(id));S.screen="";finishNode()}
 function skipReward(){finishNode()}
 function finishNode(){if(!S.activeNode)return;S.mapRow=Math.min(13,S.mapRow+1);S.progress=S.mapRow;S.lastNode=S.activeNode.id;S.route.push(S.activeNode.id);S.activeNode=null;S.enemy=null;S.hand=[];enterMap()}
 function chooseNode(nodeId){
@@ -209,13 +260,20 @@ function openEvent(){let events=[
 ];S.event=pick(events);S.screen="event";render()}
 function eventChoice(which){let fx=which==="a"?S.event.fx:S.event.fy;if(fx==="heal")heal(12);if(fx==="gold")addGold(18);if(fx==="relic"){if(S.hp>6){S.hp-=6;gainRelic()}else addGold(12)}if(fx==="heal2")heal(10);if(fx==="gold2")addGold(20);finishNode()}
 function openShop(){S.shopCards=[randomCard(),randomCard(),randomCard()];S.screen="shop";render()}
-function buyCard(i){let id=S.shopCards[i];if(!id||S.gold<35)return;S.gold-=35;S.deck.push(id);S.shopCards[i]=null;render()}
+function buyCard(i){let id=S.shopCards[i];if(!id||S.gold<35)return;S.gold-=35;S.deck.push(newCardRef(id));S.shopCards[i]=null;render()}
 function shopHeal(){if(S.gold>=25&&S.hp<S.maxHp){S.gold-=25;heal(15);render()}}
 function shopRemove(){if(S.gold>=50&&S.deck.length>5){S.gold-=50;S.screen="remove";render()}}
 function removeCard(i){if(S.deck.length<=5)return;S.deck.splice(i,1);finishNode()}
 function restHeal(){heal(18);finishNode()}
 function restUpgrade(){S.screen="upgrade";render()}
-function upgradeCard(i){let id=S.deck[i];if(!id||S.upgrades[id])return;S.upgrades[id]=1;finishNode()}
+function upgradeCard(i){let ref=S.deck[i];if(!ref||S.upgrades[ref])return;S.upgrades[ref]=1;finishNode()}
+function raceChoice(choice){
+ if(S.chapter!==4||!S.horse)return;
+ if(choice==="rest"){S.horse.stamina=Math.min(S.horse.maxStamina,S.horse.stamina+3);heal(6);say("말을 쉬게 했다. 컨디션과 체력을 회복했다.")}
+ else if(choice==="spin"){S.spinMastery=Math.min(3,(S.spinMastery||0)+1);S.horse.stamina=Math.min(S.horse.maxStamina,S.horse.stamina+1);say("철구의 회전 숙련도가 "+S.spinMastery+"이 됐다.")}
+ else if(choice==="sprint"){S.horse.stamina=Math.max(0,S.horse.stamina-2);addGold(26);say("전력 질주로 보급품을 앞질렀다. 골드 26 획득.")}
+ finishNode();
+}
 function chapterContinue(){S.screen="chapterClear";localStorage.removeItem("standChronicleSave");render()}
 function restartPart(){startRun(S.chapter)}
 function goTitle(){localStorage.removeItem("standChronicleSave");S=fresh();render()}
