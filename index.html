@@ -1419,13 +1419,13 @@ async function preloadVocalBgm(){
  if(BGM_AUDIO.mediaLoading)return BGM_AUDIO.mediaLoading;
  BGM_AUDIO.error="보컬 트랙 불러오는 중…";
  BGM_AUDIO.mediaLoading=(async()=>{
-  const response=await fetch("assets/The_Missing_Hour.ogg",{cache:"force-cache"});
+  const response=await fetch("assets/The_Missing_Hour.mp3",{cache:"force-cache"});
   if(!response.ok)throw new Error("audio "+response.status);
   const blob=await response.blob();
   BGM_AUDIO.mediaUrl=URL.createObjectURL(blob);
   BGM_AUDIO.error="";
   return BGM_AUDIO.mediaUrl;
- })().catch(error=>{BGM_AUDIO.mediaLoading=null;BGM_AUDIO.error="보컬 BGM 파일을 불러오지 못했음. assets/The_Missing_Hour.ogg 파일을 저장소에 추가해야 함.";throw error});
+ })().catch(error=>{BGM_AUDIO.mediaLoading=null;BGM_AUDIO.error="보컬 BGM 파일을 불러오지 못했음. assets/The_Missing_Hour.mp3 파일을 저장소에 추가해야 함.";throw error});
  return BGM_AUDIO.mediaLoading;
 }
 function bgmStep(){
