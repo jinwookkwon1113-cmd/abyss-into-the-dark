@@ -315,6 +315,8 @@ function playCard(index){
  case"spin":S.player.spin=Math.min(3,(S.player.spin||0)+v);say("철구의 회전 충전 "+S.player.spin+"/3.");break;
  case"spinAttack":const charge=S.player.spin||0,spinDamage=v+charge*4+(S.spinMastery||0)*2;S.player.spin=0;hitEnemy(spinDamage);say("회전을 실은 공격! 추가 회전 "+charge+" · 숙련 "+(S.spinMastery||0)+".");break;
  case"horse":if(S.horse)S.horse.stamina=Math.min(S.horse.maxStamina,S.horse.stamina+v);drawCards(1);say("말과 호흡을 맞췄다. 말의 체력 "+(S.horse?S.horse.stamina:0)+"/"+(S.horse?S.horse.maxStamina:0)+".");break;
+ case"zipper":hitEnemy(v);if(S.screen==="battle")drawCards(1);say("지퍼를 열어 공격 후 카드를 1장 뽑았다.");break;
+ case"tusk":hitEnemy(v);S.player.spin=Math.min(3,(S.player.spin||0)+1+level);say("터스크의 탄환이 회전을 축적했다. 스핀 "+S.player.spin+"/3.");break;
  }
  if(S.screen==="battle"){S.discard.push(ref);render()}
 }
